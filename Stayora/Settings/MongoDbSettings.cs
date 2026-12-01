@@ -1,13 +1,15 @@
-﻿namespace Stayora.Settings;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Stayora.Settings;
 
 public class MongoDbSettings
 {
-    public string ConnectionString { get; set; } = string.Empty;
-    public string DatabaseName { get; set; } = string.Empty;
-    public string CategoryCollectionName { get; set; } = string.Empty;
-    public string CityCollectionName { get; set; } = string.Empty;
-    public string HouseCollectionName { get; set; } = string.Empty;
-    public string AppUserCollectionName { get; set; } = string.Empty;
-    public string ReservationCollectionName { get; set; } = string.Empty;
-    public string ReviewCollectionName { get; set; } = string.Empty;
+    [Required] public string ConnectionString { get; set; } = string.Empty;
+    [Required] public string DatabaseName { get; set; } = string.Empty;
+    [Required] public string CategoryCollectionName { get; set; } = string.Empty;
+    [Required] public string CityCollectionName { get; set; } = string.Empty;
+    [Required] public string HouseCollectionName { get; set; } = string.Empty;
+    [Required] public string AppUserCollectionName { get; set; } = string.Empty;
+    [Required] public string ReservationCollectionName { get; set; } = string.Empty;
+    [Required] public string ReviewCollectionName { get; set; } = string.Empty;
 }
