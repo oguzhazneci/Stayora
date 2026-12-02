@@ -35,6 +35,7 @@ builder.Services.AddSingleton<IMongoDatabase>(sp =>
 // Servisler (her HTTP isteği için bir örnek)
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IHouseService, HouseService>();
+builder.Services.AddScoped<ICityService, CityService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

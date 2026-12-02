@@ -1,0 +1,21 @@
+﻿@* Paylaşılan silme onayı. Açan düğmede data-delete-url ve data-delete-name olmalı; doldurma işi admin.js'te. *@
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" asp-antiforgery="true">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="deleteConfirmTitle">Silme onayı</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-1">“<strong data-delete-name></strong>” kalıcı olarak silinecek.</p>
+                    <p class="text-body-secondary mb-0">Bu işlem geri alınamaz.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-danger">Sil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

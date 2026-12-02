@@ -15,12 +15,14 @@ public class GeneralMapping : Profile
         CreateMap<UpdateCategoryDto, Category>();
         CreateMap<Category, ResultCategoryDto>();
         CreateMap<Category, GetByIdCategoryDto>();
+        CreateMap<GetByIdCategoryDto, UpdateCategoryDto>();   // güncelleme formunu doldurmak için
 
         // City
         CreateMap<CreateCityDto, City>();
         CreateMap<UpdateCityDto, City>();
         CreateMap<City, ResultCityDto>();
         CreateMap<City, GetByIdCityDto>();
+        CreateMap<GetByIdCityDto, UpdateCityDto>();   // güncelleme formunu doldurmak için
 
         // House
         CreateMap<CreateHouseDto, House>();

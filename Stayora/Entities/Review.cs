@@ -14,4 +14,7 @@ public class Review
     public int Rating { get; set; }
     public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
     public bool IsActive { get; set; } = true;
+
+    [BsonRepresentation(BsonType.String)]
+    public ReviewStatus Status { get; set; } = ReviewStatus.Pending;
 }

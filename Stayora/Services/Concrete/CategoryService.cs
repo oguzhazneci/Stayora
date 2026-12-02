@@ -37,14 +37,16 @@ public class CategoryService : ICategoryService
         await _categoryCollection.InsertOneAsync(category);
     }
 
-    public async Task UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto)
+    public async Task<bool> UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto)
     {
         var category = _mapper.Map<Category>(updateCategoryDto);
-        await _categoryCollection.ReplaceOneAsync(x => x.CategoryId == updateCategoryDto.CategoryId, category);
+        var result = await _categoryCollection.ReplaceOneAsync(x => x.CategoryId == updateCategoryDto.CategoryId, category);
+        return result.MatchedCount > 0;
     }
 
-    public async Task DeleteCategoryAsync(string id)
+    public async Task<bool> DeleteCategoryAsync(string id)
     {
-        await _categoryCollection.DeleteOneAsync(x => x.CategoryId == id);
+        var result = await _categoryCollection.DeleteOneAsync(x => x.CategoryId == id);
+        return result.DeletedCount > 0;
     }
 }

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using MongoDB.Bson;
 using Stayora.Dtos.CategoryDtos;
 using Stayora.Models.Admin;
 using Stayora.Services.Abstract;
@@ -8,10 +10,12 @@ namespace Stayora.Controllers;
 public class CategoryController : Controller
 {
     private readonly ICategoryService _categoryService;
+    private readonly IMapper _mapper;
 
-    public CategoryController(ICategoryService categoryService)
+    public CategoryController(ICategoryService categoryService, IMapper mapper)
     {
         _categoryService = categoryService;
+        _mapper = mapper;
     }
 
     public async Task<IActionResult> CategoryList()
@@ -30,7 +34,6 @@ public class CategoryController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
     {
-        // [Required] sadece "boş değil" der; anahtarın katalogda olup olmadığını burada kontrol ediyoruz
         if (!string.IsNullOrEmpty(createCategoryDto.Icon) && !CategoryIcons.IsValid(createCategoryDto.Icon))
         {
             ModelState.AddModelError(nameof(CreateCategoryDto.Icon), "Lütfen listeden geçerli bir ikon seçin.");
@@ -43,6 +46,75 @@ public class CategoryController : Controller
 
         await _categoryService.CreateCategoryAsync(createCategoryDto);
         TempData["Success"] = $"“{createCategoryDto.CategoryName}” kategorisi eklendi.";
+        return RedirectToAction(nameof(CategoryList));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> UpdateCategory(string id)
+    {
+        if (!ObjectId.TryParse(id, out _))
+        {
+            return NotFound();
+        }
+
+        var category = await _categoryService.GetByIdCategoryAsync(id);
+        if (category is null)
+        {
+            return NotFound();
+        }
+
+        return View(_mapper.Map<UpdateCategoryDto>(category));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
+    {
+        if (!ObjectId.TryParse(updateCategoryDto.CategoryId, out _))
+        {
+            return NotFound();
+        }
+
+        if (!string.IsNullOrEmpty(updateCategoryDto.Icon) && !CategoryIcons.IsValid(updateCategoryDto.Icon))
+        {
+            ModelState.AddModelError(nameof(UpdateCategoryDto.Icon), "Lütfen listeden geçerli bir ikon seçin.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(updateCategoryDto);
+        }
+
+        var updated = await _categoryService.UpdateCategoryAsync(updateCategoryDto);
+        if (!updated)
+        {
+            TempData["Error"] = "Kategori bulunamadı; başka biri tarafından silinmiş olabilir.";
+            return RedirectToAction(nameof(CategoryList));
+        }
+
+        TempData["Success"] = $"“{updateCategoryDto.CategoryName}” kategorisi güncellendi.";
+        return RedirectToAction(nameof(CategoryList));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteCategory(string id)
+    {
+        if (!ObjectId.TryParse(id, out _))
+        {
+            return NotFound();
+        }
+
+        var deleted = await _categoryService.DeleteCategoryAsync(id);
+        if (deleted)
+        {
+            TempData["Success"] = "Kategori silindi.";
+        }
+        else
+        {
+            TempData["Error"] = "Kategori bulunamadı; zaten silinmiş olabilir.";
+        }
+
         return RedirectToAction(nameof(CategoryList));
     }
 }

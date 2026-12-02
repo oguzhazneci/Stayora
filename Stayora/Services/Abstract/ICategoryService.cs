@@ -7,6 +7,6 @@ public interface ICategoryService
     Task<List<ResultCategoryDto>> GetAllCategoriesAsync();
     Task<GetByIdCategoryDto?> GetByIdCategoryAsync(string id);
     Task CreateCategoryAsync(CreateCategoryDto createCategoryDto);
-    Task UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto);
-    Task DeleteCategoryAsync(string id);
+    Task<bool> UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto);
+    Task<bool> DeleteCategoryAsync(string id);
 }

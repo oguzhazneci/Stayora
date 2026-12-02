@@ -30,7 +30,8 @@
                     <tr>
                         <th scope="col" class="ps-4">Kategori</th>
                         <th scope="col">Açıklama</th>
-                        <th scope="col" class="pe-4 text-end">Durum</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col" class="pe-4 text-end">İşlemler</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -46,7 +47,7 @@
                                 </div>
                             </td>
                             <td class="text-body-secondary">@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</td>
-                            <td class="pe-4 text-end">
+                            <td>
                                 @if (item.IsActive)
                                 {
                                     <span class="st-badge st-badge-active">Aktif</span>
@@ -56,6 +57,15 @@
                                     <span class="st-badge st-badge-passive">Pasif</span>
                                 }
                             </td>
+                            <td class="pe-4 text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="UpdateCategory" asp-route-id="@item.CategoryId">Düzenle</a>
+                                <button type="button" class="btn btn-sm btn-outline-danger ms-1"
+                                        data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
+                                        data-delete-url="@Url.Action("DeleteCategory", new { id = item.CategoryId })"
+                                        data-delete-name="@item.CategoryName">
+                                    Sil
+                                </button>
+                            </td>
                         </tr>
                     }
                 </tbody>
@@ -63,3 +73,5 @@
         </div>
     }
 </div>
+
+<partial name="_DeleteConfirmModal" />
