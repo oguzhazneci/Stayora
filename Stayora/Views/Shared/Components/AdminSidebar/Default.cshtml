@@ -1,0 +1,28 @@
+﻿@model List<Stayora.Models.Admin.AdminMenuGroup>
+
+<div class="admin-brand w-100">
+    <span class="admin-brand-mark" aria-hidden="true">S</span>
+    <div>
+        <strong id="adminSidebarLabel">Stayora</strong>
+        <small>Yönetim Paneli</small>
+    </div>
+    <button type="button" class="btn-close d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Menüyü kapat"></button>
+</div>
+
+<nav class="admin-nav" aria-label="Yönetim menüsü">
+    @foreach (var group in Model)
+    {
+        <span class="admin-nav-label">@group.Label</span>
+
+        @foreach (var item in group.Items)
+        {
+            <a class="admin-nav-link @(item.IsActive ? "active" : null)"
+               asp-controller="@item.Controller"
+               asp-action="@item.Action"
+               aria-current="@(item.IsActive ? "page" : null)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(item.IconSvg)</svg>
+                <span>@item.Label</span>
+            </a>
+        }
+    }
+</nav>

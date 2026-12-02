@@ -1,0 +1,342 @@
+﻿/* Stayora yönetim paneli teması (Bootstrap 5.3 üzerine) */
+
+:root {
+    /* Stayora renkleri */
+    --st-primary: #0F8B8D; /* marka rengi: vurgu, odak halkası */
+    --st-primary-strong: #0B7A7C; /* metin ve düğme zemini (beyaza karşı 5.14:1) */
+    --st-primary-hover: #0A6E70;
+    --st-primary-active: #095F61;
+    --st-primary-soft: #E6F3F3; /* aktif menü zemini */
+    --st-bg: #F4F6F8;
+    --st-surface: #FFFFFF;
+    --st-border: #E3E8EE;
+    --st-text: #1F2933;
+    --st-muted: #52606D;
+    --st-radius: .75rem;
+    --st-sidebar-width: 15.5rem;
+    /* Bootstrap değişkenlerinin Stayora değerleri */
+    --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-body-bg: var(--st-bg);
+    --bs-body-color: var(--st-text);
+    --bs-border-color: var(--st-border);
+    --bs-secondary-color: var(--st-muted);
+    --bs-primary: var(--st-primary-strong);
+    --bs-primary-rgb: 11, 122, 124;
+    --bs-link-color: var(--st-primary-strong);
+    --bs-link-color-rgb: 11, 122, 124;
+    --bs-link-hover-color: var(--st-primary-active);
+    --bs-link-hover-color-rgb: 9, 95, 97;
+}
+
+/* ---------- Düğmeler ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--st-primary-strong);
+    --bs-btn-border-color: var(--st-primary-strong);
+    --bs-btn-hover-bg: var(--st-primary-hover);
+    --bs-btn-hover-border-color: var(--st-primary-hover);
+    --bs-btn-active-bg: var(--st-primary-active);
+    --bs-btn-active-border-color: var(--st-primary-active);
+    --bs-btn-disabled-bg: var(--st-primary-strong);
+    --bs-btn-disabled-border-color: var(--st-primary-strong);
+    --bs-btn-focus-shadow-rgb: 15, 139, 141;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--st-primary-strong);
+    --bs-btn-border-color: var(--st-primary-strong);
+    --bs-btn-hover-bg: var(--st-primary-strong);
+    --bs-btn-hover-border-color: var(--st-primary-strong);
+    --bs-btn-active-bg: var(--st-primary-hover);
+    --bs-btn-active-border-color: var(--st-primary-hover);
+    --bs-btn-focus-shadow-rgb: 15, 139, 141;
+}
+
+/* ---------- Form odak ve seçim renkleri ---------- */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--st-primary);
+    box-shadow: 0 0 0 .25rem rgba(15, 139, 141, .2);
+}
+
+.form-check-input:checked {
+    background-color: var(--st-primary-strong);
+    border-color: var(--st-primary-strong);
+}
+
+/* ---------- Kart ---------- */
+.card {
+    --bs-card-border-color: var(--st-border);
+    --bs-card-border-radius: var(--st-radius);
+    --bs-card-inner-border-radius: calc(var(--st-radius) - 1px);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+}
+
+/* ---------- İskelet ---------- */
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Bootstrap, offcanvas-lg'nin genişlik ve zeminini geniş ekranda !important ile ayarlıyor.
+   Bu yüzden ölçüleri dıştaki .admin-sidebar sarmalayıcısına veriyoruz. */
+.admin-sidebar .offcanvas-lg {
+    --bs-offcanvas-bg: var(--st-surface);
+    --bs-offcanvas-width: var(--st-sidebar-width);
+}
+
+@media (min-width: 992px) {
+    .admin-sidebar {
+        width: var(--st-sidebar-width);
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: var(--st-surface);
+        border-right: 1px solid var(--st-border);
+    }
+}
+
+.admin-main {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem 1.5rem;
+    background: var(--st-surface);
+    border-bottom: 1px solid var(--st-border);
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.admin-page-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.admin-content {
+    padding: 1.5rem;
+}
+
+@media (min-width: 992px) {
+    .admin-content {
+        padding: 2rem;
+    }
+}
+
+/* ---------- Marka ---------- */
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1.25rem 1.25rem 1rem;
+}
+
+.admin-brand-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .6rem;
+    background: var(--st-primary-strong);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.admin-brand strong {
+    display: block;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.admin-brand small {
+    color: var(--st-muted);
+}
+
+/* ---------- Menü ---------- */
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: .125rem;
+    width: 100%;
+    padding: .5rem .75rem 1.5rem;
+}
+
+.admin-nav-label {
+    padding: 1rem .75rem .375rem;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--st-muted);
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    padding: .55rem .75rem;
+    border-radius: .5rem;
+    color: var(--st-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .admin-nav-link svg {
+        width: 1.15rem;
+        height: 1.15rem;
+        flex-shrink: 0;
+        color: var(--st-muted);
+    }
+
+    .admin-nav-link:hover {
+        background: var(--st-bg);
+        color: var(--st-text);
+    }
+
+    .admin-nav-link.active {
+        background: var(--st-primary-soft);
+        color: var(--st-primary-hover);
+    }
+
+        .admin-nav-link.active svg {
+            color: var(--st-primary-hover);
+        }
+/* ---------- Tablo ---------- */
+.st-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--st-bg);
+}
+
+    .st-table thead th {
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--st-muted);
+        background: var(--st-bg);
+        border-bottom-color: var(--st-border);
+        padding-top: .75rem;
+        padding-bottom: .75rem;
+    }
+
+    .st-table td {
+        padding-top: .875rem;
+        padding-bottom: .875rem;
+        border-bottom-color: var(--st-border);
+    }
+
+    .st-table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+/* ---------- İkon kutusu ---------- */
+.st-icon-chip {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: .6rem;
+    background: var(--st-primary-soft);
+    color: var(--st-primary-hover);
+}
+
+    .st-icon-chip svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+/* ---------- Durum rozetleri ---------- */
+.st-badge {
+    display: inline-block;
+    padding: .25rem .625rem;
+    border-radius: 999px;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.st-badge-active {
+    background: var(--st-primary-soft);
+    color: var(--st-primary-hover);
+}
+
+.st-badge-passive {
+    background: #EEF1F4;
+    color: var(--st-muted);
+}
+
+/* ---------- Boş durum ---------- */
+.st-empty {
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+/* ---------- Form ---------- */
+.st-form-card {
+    max-width: 46rem;
+}
+
+/* jQuery Validation ve tag helper'ların hata sınıflarını Bootstrap renklerine bağlama */
+.form-control.input-validation-error {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.field-validation-error {
+    display: block;
+    margin-top: .25rem;
+    font-size: .875rem;
+    color: var(--bs-form-invalid-color);
+}
+
+/* ---------- İkon seçici ---------- */
+.st-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: .625rem;
+}
+
+.st-icon-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .375rem;
+    padding: .875rem .5rem;
+    border: 1px solid var(--st-border);
+    border-radius: .6rem;
+    background: var(--st-surface);
+    color: var(--st-muted);
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+}
+
+    .st-icon-option svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .st-icon-option:hover {
+        border-color: var(--st-primary);
+    }
+
+.btn-check:checked + .st-icon-option {
+    border-color: var(--st-primary-strong);
+    background: var(--st-primary-soft);
+    color: var(--st-primary-hover);
+}
+
+.btn-check:focus-visible + .st-icon-option {
+    box-shadow: 0 0 0 .25rem rgba(15, 139, 141, .25);
+}
