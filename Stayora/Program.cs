@@ -36,6 +36,7 @@ builder.Services.AddSingleton<IMongoDatabase>(sp =>
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IHouseService, HouseService>();
 builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

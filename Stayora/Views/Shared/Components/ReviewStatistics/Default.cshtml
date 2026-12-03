@@ -1,0 +1,60 @@
+﻿@using System.Globalization
+@using Stayora.Dtos.ReviewDtos
+@model ReviewStatisticsDto
+@{
+    var turkish = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl">
+        <div class="card st-stat h-100">
+            <span class="st-stat-label">Toplam yorum</span>
+            <span class="st-stat-value">@Model.TotalCount</span>
+        </div>
+    </div>
+    <div class="col-6 col-xl">
+        <div class="card st-stat h-100">
+            <span class="st-stat-label">Yayında</span>
+            <span class="st-stat-value">@Model.PublishedCount</span>
+        </div>
+    </div>
+    <div class="col-6 col-xl">
+        <a class="card st-stat h-100 text-decoration-none @(Model.PendingCount > 0 ? "st-stat-alert" : null)"
+           asp-controller="Review" asp-action="ReviewList" asp-route-filter="@ReviewFilter.Pending">
+            <span class="st-stat-label">Onay bekleyen</span>
+            <span class="st-stat-value">@Model.PendingCount</span>
+        </a>
+    </div>
+    <div class="col-6 col-xl">
+        <div class="card st-stat h-100">
+            <span class="st-stat-label">Ortalama puan</span>
+            <span class="st-stat-value">
+                @(Model.PublishedCount == 0 ? "—" : Model.AverageRating.ToString("0.0", turkish))
+                <small>/ 5</small>
+            </span>
+        </div>
+    </div>
+    <div class="col-12 col-xl">
+        <div class="card st-stat h-100">
+            <span class="st-stat-label">Son 30 gün</span>
+            <span class="st-stat-value">@Model.Last30DaysCount</span>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <h2 class="h6 mb-3">Puan dağılımı <small class="text-body-secondary fw-normal">(yayındaki yorumlar)</small></h2>
+        @foreach (var (stars, count) in Model.RatingDistribution.OrderByDescending(d => d.Key))
+        {
+            var percent = Model.PublishedCount == 0 ? 0 : count * 100.0 / Model.PublishedCount;
+            <div class="st-dist-row">
+                <span class="st-dist-label">@stars ★</span>
+                <span class="st-dist-bar" aria-hidden="true">
+                    <span style="width: @percent.ToString("0.#", CultureInfo.InvariantCulture)%"></span>
+                </span>
+                <span class="st-dist-count">@count</span>
+            </div>
+        }
+    </div>
+</div>

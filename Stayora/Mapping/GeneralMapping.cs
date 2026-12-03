@@ -2,6 +2,7 @@
 using Stayora.Dtos.CategoryDtos;
 using Stayora.Dtos.CityDtos;
 using Stayora.Dtos.HouseDtos;
+using Stayora.Dtos.ReviewDtos;
 using Stayora.Entities;
 
 namespace Stayora.Mapping;
@@ -29,5 +30,10 @@ public class GeneralMapping : Profile
         CreateMap<UpdateHouseDto, House>();
         CreateMap<House, ResultHouseDto>();
         CreateMap<House, GetByIdHouseDto>();
+
+        // Review (güncelleme yok: denetim 6.4'teki hedefli metotlarla)
+        CreateMap<CreateReviewDto, Review>();
+        CreateMap<Review, ResultReviewDto>();
+        CreateMap<Review, GetByIdReviewDto>();
     }
 }
