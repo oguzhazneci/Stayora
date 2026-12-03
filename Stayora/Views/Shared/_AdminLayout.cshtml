@@ -21,6 +21,25 @@
             <partial name="_AdminTopbar" />
 
             <main class="admin-content">
+                @if (ViewData["HidePageHeader"] is not true)
+                {
+                    <div class="admin-page-header">
+                        <div>
+                            <h1 class="admin-page-title">@ViewData["Title"]</h1>
+                            @if (ViewData["Subtitle"] is string subtitle)
+                            {
+                                <p class="admin-page-subtitle">@subtitle</p>
+                            }
+                        </div>
+                        @if (IsSectionDefined("PageActions"))
+                        {
+                            <div class="admin-page-actions">
+                                @await RenderSectionAsync("PageActions")
+                            </div>
+                        }
+                    </div>
+                  }
+
                 @if (TempData["Success"] is string successMessage)
                 {
                     <div class="alert alert-success alert-dismissible fade show" role="status">
@@ -35,6 +54,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
                     </div>
                 }
+
                 @RenderBody()
             </main>
         </div>

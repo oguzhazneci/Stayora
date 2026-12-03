@@ -9,4 +9,5 @@ public interface ICityService
     Task CreateCityAsync(CreateCityDto createCityDto);
     Task<bool> UpdateCityAsync(UpdateCityDto updateCityDto);
     Task<bool> DeleteCityAsync(string id);
+    Task<long> CountAsync();
 }

@@ -49,4 +49,8 @@ public class CategoryService : ICategoryService
         var result = await _categoryCollection.DeleteOneAsync(x => x.CategoryId == id);
         return result.DeletedCount > 0;
     }
+    public async Task<long> CountAsync()
+    {
+        return await _categoryCollection.CountDocumentsAsync(x => true);
+    }
 }

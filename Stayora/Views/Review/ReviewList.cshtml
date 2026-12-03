@@ -5,6 +5,7 @@
 @model ReviewListViewModel
 @{
     ViewData["Title"] = "Yorumlar";
+    ViewData["Subtitle"] = "Misafir yorumlarını denetleyin: onaylayın, reddedin ya da gizleyin.";
     Layout = "_AdminLayout";
 
     var tabs = new (ReviewFilter Filter, string Label)[]
@@ -90,7 +91,7 @@
                                 <button type="submit" class="btn btn-sm btn-outline-primary">@(item.IsActive ? "Gizle" : "Yayına al")</button>
                             </form>
                         }
-                        <button type="button" class="btn btn-sm btn-light text-danger ms-auto"
+                        <button type="button" class="btn btn-sm btn-outline-danger ms-auto"
                                 data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
                                 data-delete-url="@Url.Action("DeleteReview", new { id = item.ReviewId, returnFilter = Model.Filter })"
                                 data-delete-name="@excerpt">

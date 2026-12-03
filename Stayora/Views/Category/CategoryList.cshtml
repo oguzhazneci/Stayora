@@ -3,16 +3,17 @@
 @model List<ResultCategoryDto>
 @{
     ViewData["Title"] = "Kategoriler";
+    ViewData["Subtitle"] = "Konaklamaları gruplayan kategorileri yönetin.";
     Layout = "_AdminLayout";
 }
 
+@section PageActions {
+    <a class="btn btn-primary" asp-action="CreateCategory">Yeni kategori</a>
+}
+
 <div class="card">
-    <div class="card-header bg-transparent d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 px-4">
-        <div>
-            <h2 class="h6 mb-0">Kategori listesi</h2>
-            <small class="text-body-secondary">Toplam @Model.Count kategori</small>
-        </div>
-        <a class="btn btn-primary" asp-action="CreateCategory">Yeni kategori</a>
+    <div class="card-header bg-transparent py-3 px-4">
+        <h2 class="h6 mb-0">Kategori listesi <small class="text-body-secondary fw-normal">· @Model.Count kayıt</small></h2>
     </div>
 
     @if (Model.Count == 0)

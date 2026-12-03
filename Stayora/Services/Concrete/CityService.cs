@@ -49,4 +49,8 @@ public class CityService : ICityService
         var result = await _cityCollection.DeleteOneAsync(x => x.CityId == id);
         return result.DeletedCount > 0;
     }
+    public async Task<long> CountAsync()
+    {
+        return await _cityCollection.CountDocumentsAsync(x => true);
+    }
 }

@@ -8,36 +8,61 @@
 <div class="row g-3 mb-4">
     <div class="col-6 col-xl">
         <div class="card st-stat h-100">
-            <span class="st-stat-label">Toplam yorum</span>
-            <span class="st-stat-value">@Model.TotalCount</span>
+            <span class="st-stat-icon st-tone-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z" /><path d="M8.5 9.5h7M8.5 12.5h4.5" /></svg>
+            </span>
+            <div class="st-stat-body">
+                <span class="st-stat-label">Toplam yorum</span>
+                <span class="st-stat-value">@Model.TotalCount</span>
+            </div>
         </div>
     </div>
     <div class="col-6 col-xl">
         <div class="card st-stat h-100">
-            <span class="st-stat-label">Yayında</span>
-            <span class="st-stat-value">@Model.PublishedCount</span>
+            <span class="st-stat-icon st-tone-teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12 2.5 2.5 4.5-5" /></svg>
+            </span>
+            <div class="st-stat-body">
+                <span class="st-stat-label">Yayında</span>
+                <span class="st-stat-value">@Model.PublishedCount</span>
+            </div>
         </div>
     </div>
     <div class="col-6 col-xl">
         <a class="card st-stat h-100 text-decoration-none @(Model.PendingCount > 0 ? "st-stat-alert" : null)"
            asp-controller="Review" asp-action="ReviewList" asp-route-filter="@ReviewFilter.Pending">
-            <span class="st-stat-label">Onay bekleyen</span>
-            <span class="st-stat-value">@Model.PendingCount</span>
+            <span class="st-stat-icon st-tone-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+            </span>
+            <div class="st-stat-body">
+                <span class="st-stat-label">Onay bekleyen</span>
+                <span class="st-stat-value">@Model.PendingCount</span>
+            </div>
         </a>
     </div>
     <div class="col-6 col-xl">
         <div class="card st-stat h-100">
-            <span class="st-stat-label">Ortalama puan</span>
-            <span class="st-stat-value">
-                @(Model.PublishedCount == 0 ? "—" : Model.AverageRating.ToString("0.0", turkish))
-                <small>/ 5</small>
+            <span class="st-stat-icon st-tone-coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg>
             </span>
+            <div class="st-stat-body">
+                <span class="st-stat-label">Ortalama puan</span>
+                <span class="st-stat-value">
+                    @(Model.PublishedCount == 0 ? "—" : Model.AverageRating.ToString("0.0", turkish))
+                    <small>/ 5</small>
+                </span>
+            </div>
         </div>
     </div>
     <div class="col-12 col-xl">
         <div class="card st-stat h-100">
-            <span class="st-stat-label">Son 30 gün</span>
-            <span class="st-stat-value">@Model.Last30DaysCount</span>
+            <span class="st-stat-icon st-tone-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>
+            </span>
+            <div class="st-stat-body">
+                <span class="st-stat-label">Son 30 gün</span>
+                <span class="st-stat-value">@Model.Last30DaysCount</span>
+            </div>
         </div>
     </div>
 </div>

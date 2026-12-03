@@ -1,5 +1,14 @@
 ﻿/* Stayora yönetim paneli teması (Bootstrap 5.3 üzerine) */
 
+/* ---------- Yazı tipi: Inter (SIL OFL 1.1, projede barındırılıyor) ---------- */
+@font-face {
+    font-family: "InterVariable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../fonts/InterVariable.woff2") format("woff2");
+}
+
 :root {
     /* Stayora renkleri */
     --st-primary: #0F8B8D; /* marka rengi: vurgu, odak halkası */
@@ -12,10 +21,19 @@
     --st-border: #E3E8EE;
     --st-text: #1F2933;
     --st-muted: #52606D;
-    --st-radius: .75rem;
+    --st-radius: 1rem;
+    --st-radius-sm: .625rem;
+    --st-shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+    --st-shadow-md: 0 4px 16px rgba(16, 24, 40, .08);
     --st-sidebar-width: 15.5rem;
+    /* Koyu kenar çubuğu (kontrastlar #0B2E33 zemine karşı) */
+    --st-sidebar-bg: #0B2E33;
+    --st-sidebar-hover: #12424A;
+    --st-sidebar-text: #D5E3E5; /* 10.98:1 */
+    --st-sidebar-muted: #9DBDC1; /* ikonlar ve alt yazı, 7.22:1 */
+    --st-sidebar-label: #8FB1B5; /* grup başlıkları, 6.28:1 */
     /* Bootstrap değişkenlerinin Stayora değerleri */
-    --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-font-sans-serif: "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --bs-body-bg: var(--st-bg);
     --bs-body-color: var(--st-text);
     --bs-border-color: var(--st-border);
@@ -28,7 +46,23 @@
     --bs-link-hover-color-rgb: 9, 95, 97;
 }
 
+body {
+    font-optical-sizing: auto; /* Inter: boyuta göre harf biçimini ayarlar */
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+
 /* ---------- Düğmeler ---------- */
+.btn {
+    --bs-btn-border-radius: .6rem;
+    font-weight: 550;
+}
+
 .btn-primary {
     --bs-btn-bg: var(--st-primary-strong);
     --bs-btn-border-color: var(--st-primary-strong);
@@ -52,12 +86,17 @@
 }
 
 /* ---------- Form odak ve seçim renkleri ---------- */
-.form-control:focus,
-.form-select:focus,
-.form-check-input:focus {
-    border-color: var(--st-primary);
-    box-shadow: 0 0 0 .25rem rgba(15, 139, 141, .2);
+.form-control,
+.form-select {
+    border-radius: .6rem;
 }
+
+    .form-control:focus,
+    .form-select:focus,
+    .form-check-input:focus {
+        border-color: var(--st-primary);
+        box-shadow: 0 0 0 .25rem rgba(15, 139, 141, .2);
+    }
 
 .form-check-input:checked {
     background-color: var(--st-primary-strong);
@@ -69,7 +108,7 @@
     --bs-card-border-color: var(--st-border);
     --bs-card-border-radius: var(--st-radius);
     --bs-card-inner-border-radius: calc(var(--st-radius) - 1px);
-    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    box-shadow: var(--st-shadow-sm);
 }
 
 /* ---------- İskelet ---------- */
@@ -81,7 +120,8 @@
 /* Bootstrap, offcanvas-lg'nin genişlik ve zeminini geniş ekranda !important ile ayarlıyor.
    Bu yüzden ölçüleri dıştaki .admin-sidebar sarmalayıcısına veriyoruz. */
 .admin-sidebar .offcanvas-lg {
-    --bs-offcanvas-bg: var(--st-surface);
+    --bs-offcanvas-bg: var(--st-sidebar-bg);
+    --bs-offcanvas-color: var(--st-sidebar-text);
     --bs-offcanvas-width: var(--st-sidebar-width);
 }
 
@@ -93,8 +133,7 @@
         top: 0;
         height: 100vh;
         overflow-y: auto;
-        background: var(--st-surface);
-        border-right: 1px solid var(--st-border);
+        background: var(--st-sidebar-bg);
     }
 }
 
@@ -117,10 +156,57 @@
     z-index: 1020;
 }
 
+.admin-topbar-crumb {
+    font-size: .875rem;
+    color: var(--st-muted);
+}
+
+    .admin-topbar-crumb strong {
+        color: var(--st-text);
+        font-weight: 600;
+    }
+
+.admin-topbar-link {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    font-size: .875rem;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+    .admin-topbar-link svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+/* ---------- Sayfa başlığı ---------- */
+.admin-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
 .admin-page-title {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
     margin: 0;
+}
+
+.admin-page-subtitle {
+    margin: .25rem 0 0;
+    color: var(--st-muted);
+}
+
+.admin-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
 }
 
 .admin-content {
@@ -145,11 +231,11 @@
     width: 2.25rem;
     height: 2.25rem;
     border-radius: .6rem;
-    background: var(--st-primary-strong);
+    background: var(--st-primary);
     color: #fff;
     display: grid;
     place-items: center;
-    font-size: 1.2rem;
+    font-size: 1.2rem; /* büyük metin: 4.12:1, büyük metin sınırı 3:1 */
     font-weight: 700;
 }
 
@@ -157,10 +243,11 @@
     display: block;
     font-size: 1.05rem;
     line-height: 1.2;
+    color: #fff;
 }
 
 .admin-brand small {
-    color: var(--st-muted);
+    color: var(--st-sidebar-muted);
 }
 
 /* ---------- Menü ---------- */
@@ -178,40 +265,49 @@
     font-weight: 600;
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: var(--st-muted);
+    color: var(--st-sidebar-label);
 }
 
 .admin-nav-link {
     display: flex;
     align-items: center;
     gap: .625rem;
-    padding: .55rem .75rem;
-    border-radius: .5rem;
-    color: var(--st-text);
+    padding: .6rem .75rem;
+    border-radius: .6rem;
+    color: var(--st-sidebar-text);
     font-weight: 500;
     text-decoration: none;
+    transition: background-color .15s, color .15s;
 }
 
     .admin-nav-link svg {
         width: 1.15rem;
         height: 1.15rem;
         flex-shrink: 0;
-        color: var(--st-muted);
+        color: var(--st-sidebar-muted);
     }
 
     .admin-nav-link:hover {
-        background: var(--st-bg);
-        color: var(--st-text);
+        background: var(--st-sidebar-hover);
+        color: #fff;
     }
 
+    /* Aktif öğe: beyaz metin #0B7A7C zeminde 5.14:1 (#0F8B8D zeminde 4.12 olurdu, yetmezdi) */
     .admin-nav-link.active {
-        background: var(--st-primary-soft);
-        color: var(--st-primary-hover);
+        background: var(--st-primary-strong);
+        color: #fff;
+        box-shadow: inset 3px 0 0 #2BC4C6;
     }
 
         .admin-nav-link.active svg {
-            color: var(--st-primary-hover);
+            color: #fff;
         }
+
+    .admin-nav-link:focus-visible {
+        outline: 2px solid #2BC4C6;
+        outline-offset: 2px;
+    }
+
 /* ---------- Tablo ---------- */
 .st-table {
     --bs-table-bg: transparent;
@@ -274,6 +370,17 @@
 .st-badge-passive {
     background: #EEF1F4;
     color: var(--st-muted);
+}
+
+/* Ek rozet renkleri (açık zemine karşı 6.37:1 ve 6.94:1) */
+.st-badge-warning {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.st-badge-danger {
+    background: #FDE8E8;
+    color: #9B1C1C;
 }
 
 /* ---------- Boş durum ---------- */
@@ -384,17 +491,6 @@
         color: var(--st-primary-hover);
     }
 
-/* ---------- Ek rozet renkleri (açık zemine karşı 6.37:1 ve 6.94:1) ---------- */
-.st-badge-warning {
-    background: #FEF3C7;
-    color: #92400E;
-}
-
-.st-badge-danger {
-    background: #FDE8E8;
-    color: #9B1C1C;
-}
-
 /* ---------- Yorum ---------- */
 .st-review {
     padding: 1.125rem 1.5rem;
@@ -425,9 +521,58 @@
 
 /* ---------- İstatistik kartları ---------- */
 .st-stat {
-    padding: 1rem 1.25rem;
-    gap: .25rem;
+    flex-direction: row; /* .card dikey dizer; ikon solda, metin sağda */
+    align-items: center;
+    gap: .875rem;
+    padding: 1.125rem 1.25rem;
     color: var(--st-text);
+}
+
+.st-stat-body {
+    display: flex;
+    flex-direction: column;
+    gap: .125rem;
+    min-width: 0;
+}
+
+.st-stat-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: .75rem;
+}
+
+    .st-stat-icon svg {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+
+/* İkon kutusu renkleri (ikon rengi zemine karşı 5.3–6.4:1) */
+.st-tone-teal {
+    background: #E6F3F3;
+    color: #0A6E70;
+}
+
+.st-tone-amber {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.st-tone-violet {
+    background: #EEEDFE;
+    color: #534AB7;
+}
+
+.st-tone-coral {
+    background: #FAECE7;
+    color: #993C1D;
+}
+
+.st-tone-blue {
+    background: #E6F1FB;
+    color: #185FA5;
 }
 
 .st-stat-label {
@@ -439,6 +584,7 @@
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
+    font-variant-numeric: tabular-nums; /* rakamlar eşit genişlikte: sayılar alt alta hizalı */
 }
 
     .st-stat-value small {
@@ -460,6 +606,167 @@ a.st-stat:hover {
     .st-stat-alert .st-stat-value {
         color: #92400E;
     }
+
+    .st-stat-alert .st-stat-icon {
+        background: #FFFFFF;
+    }
+
+/* ---------- Panel karşılama bandı ---------- */
+/* Bütün metin beyaz: degradenin en açık noktasında (#0B7A7C) bile 5.14:1 */
+.st-hero {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    border-radius: var(--st-radius);
+    color: #fff;
+    background: linear-gradient(135deg, #0B7A7C 0%, #0A5C61 55%, #0B2E33 100%);
+    box-shadow: var(--st-shadow-md);
+}
+
+@media (min-width: 992px) {
+    .st-hero {
+        padding: 2.5rem 2.75rem;
+    }
+}
+
+.st-hero-art {
+    position: absolute;
+    right: -2rem;
+    bottom: -1.5rem;
+    width: min(30rem, 75%);
+    height: auto;
+    pointer-events: none;
+}
+
+.st-hero-content {
+    position: relative; /* süslemenin üstünde kalsın */
+    max-width: 36rem;
+}
+
+.st-hero-date {
+    margin-bottom: .25rem;
+    font-size: .875rem;
+    font-weight: 550;
+    letter-spacing: .02em;
+}
+
+.st-hero-title {
+    margin-bottom: .5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.st-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin-top: 1rem;
+}
+
+    .st-hero-pills span {
+        padding: .3rem .75rem;
+        border-radius: 999px;
+        background: rgba(11, 46, 51, .55); /* beyaz metin bu zeminde 9:1'in üstünde */
+        font-size: .875rem;
+        font-weight: 550;
+    }
+
+.st-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1.5rem;
+}
+
+/* ---------- Şehir kartları ---------- */
+.st-city-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.25rem;
+}
+
+.st-city-card {
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+    .st-city-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--st-shadow-md);
+    }
+
+/* Hareket hassasiyeti olan kullanıcılar için kıpırdamayı kapat */
+@media (prefers-reduced-motion: reduce) {
+    .st-city-card,
+    .st-city-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+.st-city-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #0B7A7C 0%, #0B2E33 100%);
+}
+
+/* Görselin arkasındaki yedek: görsel yoksa ya da yüklenemezse bu görünür */
+.st-city-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.st-city-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.st-city-status {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    box-shadow: var(--st-shadow-sm);
+}
+
+.st-city-card.is-passive .st-city-media img {
+    filter: grayscale(.7);
+}
+
+.st-city-country {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-bottom: .5rem;
+    font-size: .875rem;
+    color: var(--st-muted);
+}
+
+    .st-city-country svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+.st-city-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 0;
+    font-size: .9375rem;
+    color: var(--st-muted);
+}
 
 /* ---------- Puan dağılımı ---------- */
 .st-dist-row {

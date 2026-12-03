@@ -9,4 +9,5 @@ public interface ICategoryService
     Task CreateCategoryAsync(CreateCategoryDto createCategoryDto);
     Task<bool> UpdateCategoryAsync(UpdateCategoryDto updateCategoryDto);
     Task<bool> DeleteCategoryAsync(string id);
+    Task<long> CountAsync();
 }

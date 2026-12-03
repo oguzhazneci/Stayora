@@ -7,7 +7,6 @@ namespace Stayora.Models.Admin;
 public static class ReviewDisplay
 {
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
-    private static readonly TimeZoneInfo TurkeyTime = TimeZoneInfo.FindSystemTimeZoneById("Europe/Istanbul");
 
     // Rozet metni ve CSS sınıfı. Gizlilik onay durumundan önce gelir.
     public static (string Label, string CssClass) Status(ResultReviewDto review) => review switch
@@ -19,8 +18,7 @@ public static class ReviewDisplay
         _ => ("Bilinmiyor", "st-badge-passive")
     };
 
-    // Veritabanındaki UTC zamanı Türkiye saatine çevirip Türkçe biçimler: "28 Kas 2026, 13:00"
+    // "28 Kas 2026, 13:00"
     public static string Date(DateTime utc) =>
-        TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), TurkeyTime)
-            .ToString("d MMM yyyy, HH:mm", Turkish);
+        TurkeyTime.FromUtc(utc).ToString("d MMM yyyy, HH:mm", Turkish);
 }
