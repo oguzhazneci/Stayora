@@ -1,3 +1,3 @@
 ﻿namespace Stayora.Models.Admin;
 
-public record DashboardViewModel(string Greeting, string DateText, long CategoryCount, long CityCount);
+public record DashboardViewModel(string Greeting, string DateText, long CategoryCount, long DistrictCount);

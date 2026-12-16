@@ -5,23 +5,13 @@ using Stayora.Services.Abstract;
 
 namespace Stayora.Controllers;
 
-public class DashboardController : Controller
+public class DashboardController(ICategoryService categoryService, IDistrictService districtService) : AdminBaseController
 {
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
-
-    private readonly ICategoryService _categoryService;
-    private readonly ICityService _cityService;
-
-    public DashboardController(ICategoryService categoryService, ICityService cityService)
-    {
-        _categoryService = categoryService;
-        _cityService = cityService;
-    }
 
     public async Task<IActionResult> Index()
     {
         var now = TurkeyTime.Now;
-
         var greeting = now.Hour switch
         {
             >= 5 and < 12 => "Günaydın",
@@ -30,12 +20,6 @@ public class DashboardController : Controller
             _ => "İyi geceler"
         };
 
-        var model = new DashboardViewModel(
-            greeting,
-            now.ToString("d MMMM yyyy, dddd", Turkish),
-            await _categoryService.CountAsync(),
-            await _cityService.CountAsync());
-
-        return View(model);
+        return View(new DashboardViewModel(greeting, now.ToString("d MMMM yyyy, dddd", Turkish), await categoryService.CountAsync(), await districtService.CountAsync()));
     }
 }

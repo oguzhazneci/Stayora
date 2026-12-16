@@ -19,15 +19,15 @@
     <div class="st-hero-content">
         <p class="st-hero-date">@Model.DateText</p>
         <h1 class="st-hero-title" id="heroTitle">@Model.Greeting</h1>
-        <p class="mb-0">Stayora yönetim paneline hoş geldiniz. Kategorileri, şehirleri ve misafir yorumlarını buradan yönetebilirsiniz.</p>
+        <p class="mb-0">Stayora yönetim paneline hoş geldiniz. Kategorileri, bölgeleri ve misafir yorumlarını buradan yönetebilirsiniz.</p>
 
         <div class="st-hero-pills">
             <span>@Model.CategoryCount kategori</span>
-            <span>@Model.CityCount şehir</span>
+            <span>@Model.DistrictCount bölge</span>
         </div>
 
         <div class="st-hero-actions">
-            <a class="btn btn-light" asp-controller="City" asp-action="CreateCity">Yeni şehir ekle</a>
+            <a class="btn btn-light" asp-controller="District" asp-action="CreateDistrict">Yeni bölge ekle</a>
             <a class="btn btn-outline-light" asp-controller="Review" asp-action="ReviewList" asp-route-filter="Pending">Yorumları denetle</a>
         </div>
     </div>

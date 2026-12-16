@@ -7,7 +7,7 @@ public class MongoDbSettings
     [Required] public string ConnectionString { get; set; } = string.Empty;
     [Required] public string DatabaseName { get; set; } = string.Empty;
     [Required] public string CategoryCollectionName { get; set; } = string.Empty;
-    [Required] public string CityCollectionName { get; set; } = string.Empty;
+    [Required] public string DistrictCollectionName { get; set; } = string.Empty;
     [Required] public string HouseCollectionName { get; set; } = string.Empty;
     [Required] public string AppUserCollectionName { get; set; } = string.Empty;
     [Required] public string ReservationCollectionName { get; set; } = string.Empty;
