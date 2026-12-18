@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Stayora.Dtos.AmenityDtos;
 using Stayora.Dtos.CategoryDtos;
 using Stayora.Dtos.DistrictDtos;
 using Stayora.Dtos.HouseDtos;
@@ -22,6 +23,12 @@ public class GeneralMapping : Profile
         CreateMap<District, ResultDistrictDto>();
         CreateMap<District, GetByIdDistrictDto>();
         CreateMap<GetByIdDistrictDto, UpdateDistrictDto>();
+
+        CreateMap<CreateAmenityDto, Amenity>();
+        CreateMap<UpdateAmenityDto, Amenity>();
+        CreateMap<Amenity, ResultAmenityDto>();
+        CreateMap<Amenity, GetByIdAmenityDto>();
+        CreateMap<GetByIdAmenityDto, UpdateAmenityDto>();
 
         CreateMap<CreateHouseDto, House>();
         CreateMap<UpdateHouseDto, House>();

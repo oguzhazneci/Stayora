@@ -15,6 +15,7 @@ builder.Services.AddSingleton<IMongoDatabase>(sp => sp.GetRequiredService<IMongo
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IHouseService, HouseService>();
 builder.Services.AddScoped<IDistrictService, DistrictService>();
+builder.Services.AddScoped<IAmenityService, AmenityService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 
 builder.Services.AddControllersWithViews();

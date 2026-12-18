@@ -1,0 +1,9 @@
+﻿namespace Stayora.Dtos.AmenityDtos;
+
+public class ResultAmenityDto
+{
+    public string AmenityId { get; set; } = string.Empty;
+    public string AmenityName { get; set; } = string.Empty;
+    public string? Icon { get; set; }
+    public bool IsActive { get; set; }
+}
