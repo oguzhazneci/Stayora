@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using Stayora.Settings;
+using Stayora.Seeding;
 using Stayora.Services.Abstract;
 using Stayora.Services.Concrete;
 
@@ -17,10 +18,17 @@ builder.Services.AddScoped<IHouseService, HouseService>();
 builder.Services.AddScoped<IDistrictService, DistrictService>();
 builder.Services.AddScoped<IAmenityService, AmenityService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<DataSeeder>();
 
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    await scope.ServiceProvider.GetRequiredService<DataSeeder>().SeedAsync(app.Configuration.GetValue<bool>("Seed:Reset"));
+}
 
 if (!app.Environment.IsDevelopment())
 {

@@ -1,0 +1,439 @@
+﻿[
+  {
+    "key": "brera-loft",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aaron Huber"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Spacejoy"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Kam Idris"
+      }
+    ]
+  },
+  {
+    "key": "brera-historic",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1630701052108-5601f06df085?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Alex Konokh"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1628797285815-453c1d0d21e3?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Sosey Interiors"
+      }
+    ]
+  },
+  {
+    "key": "brera-studio",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1629042306558-7d1e15cc02fa?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Zac Gudakov"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1603825491103-bd638b1873b0?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Raquel Navalon Alvarez"
+      }
+    ]
+  },
+  {
+    "key": "navigli-canal",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Minh Pham"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1623867476596-f5bfe9d37329?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Laurine Peyrard"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1778731525620-ae459167c176?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Franco Debartolo"
+      }
+    ]
+  },
+  {
+    "key": "navigli-pavese",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1665249934445-1de680641f50?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Danilo Rios"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1668784290849-aa5acd24edcd?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Daniel Kirby"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Naomi Hébert"
+      }
+    ]
+  },
+  {
+    "key": "navigli-loft",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1668438712649-ffd85f756de5?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758060215425-303300b1c7e2?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Peter Muniz"
+      }
+    ]
+  },
+  {
+    "key": "navigli-garden",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1727108225315-a065fa62dac1?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Jakub Żerdzicki"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1778994023470-584df08d4ea3?auto=format&fit=crop&w=1200&q=80",
+        "credit": "QY Liu"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Spacejoy"
+      }
+    ]
+  },
+  {
+    "key": "duomo-penthouse",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1776363284806-873eeef565a7?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aalo Lens"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aalo Lens"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Spacejoy"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Steven Ungermann"
+      }
+    ]
+  },
+  {
+    "key": "duomo-historic",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1659114340599-089aca79fe2d?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Zoe"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Francesca Tosolini"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Jared Rice"
+      }
+    ]
+  },
+  {
+    "key": "duomo-apartment",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1613575831056-0acd5da8f085?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Med Badr Chemmaoui"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
+        "credit": "mark champs"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1661107259637-4e1c55462428?auto=format&fit=crop&w=1200&q=80",
+        "credit": "serjan midili"
+      }
+    ]
+  },
+  {
+    "key": "portanuova-penthouse",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1776363116182-51694a04a1d5?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aalo Lens"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1759691555285-74005fcf3ddf?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Raphael (Ajani Kamali Akio)"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1770941633927-b7a15557e0e1?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Murad Kerimli"
+      }
+    ]
+  },
+  {
+    "key": "portanuova-apartment",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1612419299101-6c294dc2901d?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Huy Nguyen"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1774578342100-f779e988c83d?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Franco Debartolo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1602028915047-37269d1a73f7?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      }
+    ]
+  },
+  {
+    "key": "portanuova-loft",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1662379940109-1026a0dcfe95?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Tim Wildsmith"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1778731525620-ae459167c176?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Franco Debartolo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1632583824020-937ae9564495?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Kam Idris"
+      }
+    ]
+  },
+  {
+    "key": "isola-garden",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1738315452518-373851d3e0ba?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Puscas Adryan"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1727640500320-6a76103ca2e8?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Konstantin Nenastin"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      }
+    ]
+  },
+  {
+    "key": "isola-apartment",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1600493505873-cddd69453072?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Collov Home Design"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Spacejoy"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Collov Home Design"
+      }
+    ]
+  },
+  {
+    "key": "isola-studio",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1677273423471-0c90ae4bae13?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Maciej Drążkiewicz"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80",
+        "credit": "mark champs"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1650894622076-e09ab837c502?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Alona Gross"
+      }
+    ]
+  },
+  {
+    "key": "venezia-historic",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1774612541935-14b5efc16511?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Backbone"
+      }
+    ]
+  },
+  {
+    "key": "venezia-garden",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1759238136818-7b00ec9e782a?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Franco Debartolo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1778994023470-584df08d4ea3?auto=format&fit=crop&w=1200&q=80",
+        "credit": "QY Liu"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aaron Huber"
+      }
+    ]
+  },
+  {
+    "key": "venezia-apartment",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1670912670848-5ca34fe2028f?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Oleksii Piekhov"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Francesca Tosolini"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      }
+    ]
+  },
+  {
+    "key": "citylife-penthouse",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1780427670049-43aa7921e3f0?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Spacejoy"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1600684388091-627109f3cd60?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Sven Brandsma"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      }
+    ]
+  },
+  {
+    "key": "citylife-apartment",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1730140123079-f1f9233fc5a7?auto=format&fit=crop&w=1200&q=80",
+        "credit": "The Prototype"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1774578342100-f779e988c83d?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Franco Debartolo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1602028915047-37269d1a73f7?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      }
+    ]
+  },
+  {
+    "key": "tortona-loft",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aaron Huber"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758060215425-303300b1c7e2?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Aaron Huber"
+      }
+    ]
+  },
+  {
+    "key": "tortona-apartment",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1670913065594-16a2a3a03cde?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Oleksii Piekhov"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Spacejoy"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1603825491103-bd638b1873b0?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Raquel Navalon Alvarez"
+      }
+    ]
+  },
+  {
+    "key": "tortona-garden",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1599243272864-e9dd455966bd?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Julia"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1727640500320-6a76103ca2e8?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Konstantin Nenastin"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1628797285815-453c1d0d21e3?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Sosey Interiors"
+      }
+    ]
+  },
+  {
+    "key": "brera-penthouse",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1592928302636-c83cf1e1c887?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Lotus Design N Print"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1770941633927-b7a15557e0e1?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Clay Banks"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1733426107854-ee00a25d72a7?auto=format&fit=crop&w=1200&q=80",
+        "credit": "Murad Kerimli"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+﻿[
+  {
+    "key": "wifi",
+    "amenityName": "Wi-Fi",
+    "icon": "wifi"
+  },
+  {
+    "key": "air-conditioning",
+    "amenityName": "Klima",
+    "icon": "ac"
+  },
+  {
+    "key": "kitchen",
+    "amenityName": "Mutfak",
+    "icon": "kitchen"
+  },
+  {
+    "key": "washer",
+    "amenityName": "Çamaşır makinesi",
+    "icon": "washer"
+  },
+  {
+    "key": "workspace",
+    "amenityName": "Çalışma alanı",
+    "icon": "workspace"
+  },
+  {
+    "key": "tv",
+    "amenityName": "Televizyon",
+    "icon": "tv"
+  },
+  {
+    "key": "balcony",
+    "amenityName": "Balkon",
+    "icon": "balcony"
+  },
+  {
+    "key": "elevator",
+    "amenityName": "Asansör",
+    "icon": "elevator"
+  },
+  {
+    "key": "parking",
+    "amenityName": "Otopark",
+    "icon": "parking"
+  },
+  {
+    "key": "heating",
+    "amenityName": "Isıtma",
+    "icon": "heating"
+  },
+  {
+    "key": "coffee-machine",
+    "amenityName": "Kahve makinesi",
+    "icon": "coffee"
+  },
+  {
+    "key": "pet-friendly",
+    "amenityName": "Evcil hayvan dostu",
+    "icon": "pets"
+  }
+]

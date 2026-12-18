@@ -1,0 +1,38 @@
+[
+  {
+    "key": "apartment",
+    "categoryName": "Daire",
+    "description": "Şehrin içinde, günlük yaşamın bütün ihtiyaçlarını karşılayan bağımsız daireler.",
+    "icon": "home"
+  },
+  {
+    "key": "loft",
+    "categoryName": "Loft",
+    "description": "Eski atölye ve fabrika binalarından dönüştürülmüş, yüksek tavanlı geniş yaşam alanları.",
+    "icon": "city"
+  },
+  {
+    "key": "penthouse",
+    "categoryName": "Çatı Katı",
+    "description": "Teraslı ve şehir manzaralı, üst katlardaki seçkin konaklamalar.",
+    "icon": "luxury"
+  },
+  {
+    "key": "canal",
+    "categoryName": "Kanal Kenarı",
+    "description": "Navigli kanallarına bakan, akşamüstü yürüyüşleri için ideal evler.",
+    "icon": "lake"
+  },
+  {
+    "key": "garden",
+    "categoryName": "Bahçeli Ev",
+    "description": "Şehrin kalabalığından uzaklaşmak isteyenler için bahçeli ve sakin konutlar.",
+    "icon": "forest"
+  },
+  {
+    "key": "historic",
+    "categoryName": "Tarihi Konak",
+    "description": "Yüzyıllık binalarda, özgün mimarisi korunarak yenilenmiş daireler.",
+    "icon": "historic"
+  }
+]

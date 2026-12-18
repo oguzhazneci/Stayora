@@ -1,0 +1,302 @@
+﻿[
+  {
+    "key": "giulia-romano",
+    "firstName": "Giulia",
+    "lastName": "Romano",
+    "email": "giulia.romano@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 640,
+    "isActive": true
+  },
+  {
+    "key": "marco-bianchi",
+    "firstName": "Marco",
+    "lastName": "Bianchi",
+    "email": "marco.bianchi@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 598,
+    "isActive": true
+  },
+  {
+    "key": "francesca-ricci",
+    "firstName": "Francesca",
+    "lastName": "Ricci",
+    "email": "francesca.ricci@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 532,
+    "isActive": true
+  },
+  {
+    "key": "luca-esposito",
+    "firstName": "Luca",
+    "lastName": "Esposito",
+    "email": "luca.esposito@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 487,
+    "isActive": true
+  },
+  {
+    "key": "chiara-colombo",
+    "firstName": "Chiara",
+    "lastName": "Colombo",
+    "email": "chiara.colombo@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 455,
+    "isActive": true
+  },
+  {
+    "key": "matteo-gallo",
+    "firstName": "Matteo",
+    "lastName": "Gallo",
+    "email": "matteo.gallo@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 402,
+    "isActive": false
+  },
+  {
+    "key": "sara-conti",
+    "firstName": "Sara",
+    "lastName": "Conti",
+    "email": "sara.conti@example.com",
+    "phoneNumber": null,
+    "country": "IT",
+    "createdDaysAgo": 35,
+    "isActive": true
+  },
+  {
+    "key": "ayse-yilmaz",
+    "firstName": "Ayşe",
+    "lastName": "Yılmaz",
+    "email": "ayse.yilmaz@example.com",
+    "phoneNumber": null,
+    "country": "TR",
+    "createdDaysAgo": 690,
+    "isActive": true
+  },
+  {
+    "key": "mehmet-kaya",
+    "firstName": "Mehmet",
+    "lastName": "Kaya",
+    "email": "mehmet.kaya@example.com",
+    "phoneNumber": null,
+    "country": "TR",
+    "createdDaysAgo": 575,
+    "isActive": true
+  },
+  {
+    "key": "zeynep-demir",
+    "firstName": "Zeynep",
+    "lastName": "Demir",
+    "email": "zeynep.demir@example.com",
+    "phoneNumber": null,
+    "country": "TR",
+    "createdDaysAgo": 510,
+    "isActive": true
+  },
+  {
+    "key": "emre-celik",
+    "firstName": "Emre",
+    "lastName": "Çelik",
+    "email": "emre.celik@example.com",
+    "phoneNumber": null,
+    "country": "TR",
+    "createdDaysAgo": 430,
+    "isActive": true
+  },
+  {
+    "key": "elif-sahin",
+    "firstName": "Elif",
+    "lastName": "Şahin",
+    "email": "elif.sahin@example.com",
+    "phoneNumber": null,
+    "country": "TR",
+    "createdDaysAgo": 18,
+    "isActive": true
+  },
+  {
+    "key": "lukas-mueller",
+    "firstName": "Lukas",
+    "lastName": "Müller",
+    "email": "lukas.muller@example.com",
+    "phoneNumber": null,
+    "country": "DE",
+    "createdDaysAgo": 665,
+    "isActive": true
+  },
+  {
+    "key": "anna-schmidt",
+    "firstName": "Anna",
+    "lastName": "Schmidt",
+    "email": "anna.schmidt@example.com",
+    "phoneNumber": null,
+    "country": "DE",
+    "createdDaysAgo": 560,
+    "isActive": true
+  },
+  {
+    "key": "jonas-weber",
+    "firstName": "Jonas",
+    "lastName": "Weber",
+    "email": "jonas.weber@example.com",
+    "phoneNumber": null,
+    "country": "DE",
+    "createdDaysAgo": 470,
+    "isActive": true
+  },
+  {
+    "key": "lea-fischer",
+    "firstName": "Lea",
+    "lastName": "Fischer",
+    "email": "lea.fischer@example.com",
+    "phoneNumber": null,
+    "country": "DE",
+    "createdDaysAgo": 395,
+    "isActive": true
+  },
+  {
+    "key": "oliver-smith",
+    "firstName": "Oliver",
+    "lastName": "Smith",
+    "email": "oliver.smith@example.com",
+    "phoneNumber": "+44 7700 900101",
+    "country": "GB",
+    "createdDaysAgo": 705,
+    "isActive": true
+  },
+  {
+    "key": "emily-jones",
+    "firstName": "Emily",
+    "lastName": "Jones",
+    "email": "emily.jones@example.com",
+    "phoneNumber": "+44 7700 900214",
+    "country": "GB",
+    "createdDaysAgo": 620,
+    "isActive": true
+  },
+  {
+    "key": "harry-taylor",
+    "firstName": "Harry",
+    "lastName": "Taylor",
+    "email": "harry.taylor@example.com",
+    "phoneNumber": "+44 7700 900327",
+    "country": "GB",
+    "createdDaysAgo": 505,
+    "isActive": true
+  },
+  {
+    "key": "sophie-brown",
+    "firstName": "Sophie",
+    "lastName": "Brown",
+    "email": "sophie.brown@example.com",
+    "phoneNumber": "+44 7700 900438",
+    "country": "GB",
+    "createdDaysAgo": 52,
+    "isActive": true
+  },
+  {
+    "key": "camille-martin",
+    "firstName": "Camille",
+    "lastName": "Martin",
+    "email": "camille.martin@example.com",
+    "phoneNumber": null,
+    "country": "FR",
+    "createdDaysAgo": 610,
+    "isActive": true
+  },
+  {
+    "key": "hugo-bernard",
+    "firstName": "Hugo",
+    "lastName": "Bernard",
+    "email": "hugo.bernard@example.com",
+    "phoneNumber": null,
+    "country": "FR",
+    "createdDaysAgo": 480,
+    "isActive": true
+  },
+  {
+    "key": "ines-dubois",
+    "firstName": "Inès",
+    "lastName": "Dubois",
+    "email": "ines.dubois@example.com",
+    "phoneNumber": null,
+    "country": "FR",
+    "createdDaysAgo": 420,
+    "isActive": false
+  },
+  {
+    "key": "lucia-garcia",
+    "firstName": "Lucía",
+    "lastName": "García",
+    "email": "lucia.garcia@example.com",
+    "phoneNumber": null,
+    "country": "ES",
+    "createdDaysAgo": 585,
+    "isActive": true
+  },
+  {
+    "key": "pablo-fernandez",
+    "firstName": "Pablo",
+    "lastName": "Fernández",
+    "email": "pablo.fernandez@example.com",
+    "phoneNumber": null,
+    "country": "ES",
+    "createdDaysAgo": 445,
+    "isActive": true
+  },
+  {
+    "key": "marta-lopez",
+    "firstName": "Marta",
+    "lastName": "López",
+    "email": "marta.lopez@example.com",
+    "phoneNumber": null,
+    "country": "ES",
+    "createdDaysAgo": 390,
+    "isActive": true
+  },
+  {
+    "key": "james-miller",
+    "firstName": "James",
+    "lastName": "Miller",
+    "email": "james.miller@example.com",
+    "phoneNumber": "+1 202 555 0143",
+    "country": "US",
+    "createdDaysAgo": 655,
+    "isActive": true
+  },
+  {
+    "key": "olivia-davis",
+    "firstName": "Olivia",
+    "lastName": "Davis",
+    "email": "olivia.davis@example.com",
+    "phoneNumber": "+1 202 555 0178",
+    "country": "US",
+    "createdDaysAgo": 27,
+    "isActive": true
+  },
+  {
+    "key": "daan-devries",
+    "firstName": "Daan",
+    "lastName": "de Vries",
+    "email": "daan.devries@example.com",
+    "phoneNumber": null,
+    "country": "NL",
+    "createdDaysAgo": 540,
+    "isActive": true
+  },
+  {
+    "key": "emma-jansen",
+    "firstName": "Emma",
+    "lastName": "Jansen",
+    "email": "emma.jansen@example.com",
+    "phoneNumber": null,
+    "country": "NL",
+    "createdDaysAgo": 415,
+    "isActive": true
+  }
+]

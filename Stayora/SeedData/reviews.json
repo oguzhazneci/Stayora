@@ -1,0 +1,422 @@
+﻿[
+  {
+    "reservation": "r01",
+    "rating": 5,
+    "comment": "Bir haftalık iş seyahatim için ideal oldu. Teras sabah kahvesi için harika, Porta Venezia'daki restoranlara yürüyerek gidiliyor.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r02",
+    "rating": 4,
+    "comment": "Mahalle çok keyifli, kafeler ve fırınlar kapının önünde. Daire geniş ve temizdi. Tek eksik: yatak odasındaki perdeler ışığı yeterince kesmiyor.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r03",
+    "rating": 5,
+    "comment": "Terastan Duomo manzarası gerçekten fotoğraflardaki gibi. Mutfak ve kahve makinesi eksiksizdi. Pahalı ama her kuruşuna değer.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r04",
+    "rating": 4,
+    "comment": "La Scala'ya beş dakika. Bina çok etkileyici, daire bakımlı. Asansör küçük, bavullarla iki seferde çıkmak zorunda kaldık.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r05",
+    "rating": 5,
+    "comment": "Arkadaşlarla hafta sonu için mükemmeldi. Tuğla duvarlar ve yüksek tavan çok atmosferik, Navigli'ye iki dakika.",
+    "daysAfterCheckout": 1,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r07",
+    "rating": 5,
+    "comment": "Brera'nın en güzel sokaklarından birinde. Kemerli pencerelerden gelen sabah ışığı muhteşem. Ev sahibinin önerdiği restoranlar çok iyiydi.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r08",
+    "rating": 3,
+    "comment": "Manzara güzel ama gece yarısına kadar kanal boyundaki barlardan gelen gürültü uyumayı zorlaştırdı. Pencereler daha iyi yalıtılmalı.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r09",
+    "rating": 4,
+    "comment": "Sakin bir köşe, bisiklet kiralayıp şehri dolaştım. Çamaşır makinesi uzun konaklamada çok işe yaradı. Banyo biraz eski.",
+    "daysAfterCheckout": 8,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r10",
+    "rating": 5,
+    "comment": "Tarihi bir binada kalmak harika bir deneyimdi. Merkezde olmasına rağmen içerisi sessizdi, klima da çok iyi çalışıyordu.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r11",
+    "rating": 2,
+    "comment": "Anahtar teslimi için 45 dakika bekledim, kimse telefona çıkmadı. Daire temizdi ama ilk izlenim kötüydü. Kendi kendine giriş imkânı olsa çok daha iyi olur.",
+    "daysAfterCheckout": 1,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r13",
+    "rating": 5,
+    "comment": "Gün batımında terasta oturmak tatilin en güzel anıydı. Her yer kusursuz temizdi.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r14",
+    "rating": 4,
+    "comment": "Tasarım haftasında kaldım, etkinlik alanlarına yürüme mesafesinde. Çalışma masası geniş, internet hızlıydı. Mutfakta bazı tencereler eksikti.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r15",
+    "rating": 4,
+    "comment": "Geniş, aydınlık ve şık. Kahve makinesi her sabah kurtarıcımız oldu. Merdivenler biraz dik, valizlerle dikkat etmek gerekiyor.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r16",
+    "rating": 5,
+    "comment": "İkinci kez kaldım ve yine hayran kaldım. Konum, manzara ve ev sahibinin ilgisi kusursuz.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r17",
+    "rating": 5,
+    "comment": "Freskli tavanlar inanılmaz. Dört kişilik ailemizle rahat ettik, mutfak yemek yapmak için yeterliydi.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r18",
+    "rating": 3,
+    "comment": "Konum ve fiyat iyi ama dört kişi için tek banyo yetersiz kaldı. Isıtma akşamları zayıftı, ekstra battaniye istemek zorunda kaldık.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r22",
+    "rating": 1,
+    "comment": "Bu ev sahibi hayatımda gördüğüm en kaba ve aptal insan!!! Kimse gitmesin!!!",
+    "daysAfterCheckout": 1,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r23",
+    "rating": 4,
+    "comment": "Corso Buenos Aires'e çok yakın, alışveriş için ideal. Daire aydınlık ve temizdi. Cadde tarafındaki oda biraz gürültülü.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r24",
+    "rating": 5,
+    "comment": "Balkonda kanal manzarası eşliğinde aperitivo, daha iyisi düşünülemez. Ev sahibi her mesaja hızlı döndü.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r25",
+    "rating": 5,
+    "comment": "Endüstriyel tasarım çok iyi uygulanmış. Müzelere ve galerilere yürüyerek gittik.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r26",
+    "rating": 3,
+    "comment": "test deneme 123",
+    "daysAfterCheckout": 1,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r27",
+    "rating": 5,
+    "comment": "Gökdelen manzaralı teras ve otopark büyük artı. Modern ve çok temiz bir ev.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r28",
+    "rating": 3,
+    "comment": "Daire güzel ama temizlik beklediğimiz düzeyde değildi, mutfak dolaplarında toz vardı. Bildirdiğimizde ev sahibi özür diledi ve ertesi gün temizlik gönderdi.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r29",
+    "rating": 5,
+    "comment": "Corso Como'nun hemen yanında, gece hayatına çok yakın ama daire sessiz. Manzara muhteşem.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r30",
+    "rating": 4,
+    "comment": "Kanal manzarası harika, konum mükemmel. Hafta sonu geceleri gürültülü olabiliyor, bunu bilerek gidin.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r31",
+    "rating": 5,
+    "comment": "Dört kişi için alan çok rahat. Akşam yemeği için mutfakta her şey vardı.",
+    "daysAfterCheckout": 9,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r33",
+    "rating": 4,
+    "comment": "Küçük ama çok iyi düşünülmüş bir daire. Avluya baktığı için sessiz. İki kişi için dolap alanı kısıtlı.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r34",
+    "rating": 5,
+    "comment": "Köpeğimizle kaldık, evcil hayvan kabul edilmesi büyük artı. Parkta yürüyüşler harikaydı, otopark da işimizi kolaylaştırdı.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r36",
+    "rating": 4,
+    "comment": "Dört kişi için geniş ve şık. Yatakların biri çekyat, uzun konaklamada pek konforlu değil.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r38",
+    "rating": 2,
+    "comment": "Fotoğraflar gerçeği yansıtmıyor, balkon göründüğünden çok daha küçük. Klima gürültülü çalışıyordu. Fiyatına göre beklentimi karşılamadı.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r39",
+    "rating": 5,
+    "comment": "Brera'nın kalbinde ama sokak sessiz. Kemerli pencereler ve açık mutfak çok şık.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r40",
+    "rating": 4,
+    "comment": "Konum kusursuz, operadan sonra yürüyerek döndük. Banyoda sıcak su bazen geç geliyordu.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r41",
+    "rating": 5,
+    "comment": "Milano'da daha ucuz konaklama için bana özelden yazın, komisyonsuz ayarlıyorum.",
+    "daysAfterCheckout": 1,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r42",
+    "rating": 5,
+    "comment": "Bir hafta kaldık ve evden ayrılmak istemedik. Galerilerle dolu sokaklar, harika kahvaltı yerleri.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r44",
+    "rating": 5,
+    "comment": "Çatıların üzerindeki terasta romantik bir hafta sonu geçirdik. Çok özel bir yer.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r45",
+    "rating": 5,
+    "comment": "Altı kişilik ailemizle hiç sıkışmadık. Kule manzaralı teras ve otopark mükemmel.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r46",
+    "rating": 4,
+    "comment": "İki katlı yapısı ve tasarım mobilyaları çok hoş. Garibaldi istasyonuna yakın olması havalimanı ulaşımını kolaylaştırdı. Merdivenler çocuklar için biraz riskli.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r47",
+    "rating": 4,
+    "comment": "İş seyahati için birebir: çalışma köşesi ve hızlı internet. Galleria'ya iki dakika. Yatak biraz sert.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r48",
+    "rating": 1,
+    "comment": "Asansör iki gün boyunca arızalıydı, valizlerle merdivenleri çıkmak zorunda kaldık. Ev sahibine ulaşmak çok zordu ve sorun çözülmedi. Bu fiyata kabul edilemez.",
+    "daysAfterCheckout": 1,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r49",
+    "rating": 5,
+    "comment": "Liberty cephesi gerçekten görülmeye değer, içerisi de yüksek tavanlı ve ferah. Bir sonraki Milano ziyaretimizde yine burayı seçeceğiz.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r50",
+    "rating": 4,
+    "comment": "Daire modern ve konumu iyi, dikey orman kuleleri hemen karşıda. Yatak odası küçük ama iki kişi için yeterli.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r51",
+    "rating": 2,
+    "comment": "Bir hafta için fazla küçük. Isıtma düzgün çalışmadı, geceleri üşüdük. Konum dışında olumlu bir şey söyleyemem.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r52",
+    "rating": 5,
+    "comment": "Gerçek bir sanatçı lofti. Ev sahibinin hazırladığı mahalle rehberi çok kullanışlıydı.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r53",
+    "rating": 1,
+    "comment": "Havayolu şirketi bavulumu kaybetti, Milano yolculuğum tam bir kâbustu!",
+    "daysAfterCheckout": 1,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r54",
+    "rating": 5,
+    "comment": "Ailecek tasarım haftasına geldik, evin kendisi de bir sergi gibiydi. Her şey için teşekkürler.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r56",
+    "rating": 4,
+    "comment": "Kısa bir şehir gezisi için ideal, temiz ve konumu çok iyi. Duş biraz küçük.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r57",
+    "rating": 4,
+    "comment": "Montanelli bahçelerinde sabah koşusu yapmak harikaydı. Mutfak küçük ama yeterli.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r58",
+    "rating": 3,
+    "comment": "Sade ve kullanışlı, fiyatı uygun. Mutfak eşyaları eskiydi ve bazıları eksikti.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r59",
+    "rating": 4,
+    "comment": "Ekonomik ve temiz, metroya iki dakika. Küçük olduğunu bilerek gittik, beklentimizi karşıladı.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r60",
+    "rating": 5,
+    "comment": "Her detayı düşünülmüş bir ev. Sabah kahvesini pencerenin önünde içmek paha biçilemez.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r62",
+    "rating": 4,
+    "comment": "Sessiz ve rahat, kanal kıyısında yürüyüşler çok güzeldi. Wi-fi şifresi evde yazmıyordu, ev sahibine sormak zorunda kaldık.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r63",
+    "rating": 3,
+    "comment": "Konum güzel ama yatak odalarından biri çok küçük ve havasız. Temizlik iyiydi.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r64",
+    "rating": 5,
+    "comment": "Brera'da kalabileceğiniz en zarif ev. Ev sahibi çok misafirperverdi.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r65",
+    "rating": 4,
+    "comment": "Yalnız seyahat için ideal, mahalle çok canlı. Duvarlar ince, komşuların sesi duyuluyor.",
+    "daysAfterCheckout": 10,
+    "status": "Pending"
+  },
+  {
+    "reservation": "r66",
+    "rating": 5,
+    "comment": "Hayatımda kaldığım en etkileyici manzara. Terasta akşam yemeği unutulmazdı.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r67",
+    "rating": 4,
+    "comment": "Manzara ve konum muhteşem. Dört kişi için iki banyo yeterliydi ama odalardan birinde klima zayıftı.",
+    "daysAfterCheckout": 3,
+    "status": "Pending"
+  },
+  {
+    "reservation": "r68",
+    "rating": 5,
+    "comment": "İş ve tatili birleştirdim. Çalışma alanı mükemmel, kahve makinesi harika.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r69",
+    "rating": 1,
+    "comment": "Rezervasyon onaylandıktan sonra giriş saati değiştirildi ve iki saat sokakta bekledik. Ev temizdi ama yaşadığımız organizasyon sorunu tüm tatili etkiledi.",
+    "daysAfterCheckout": 4,
+    "status": "Pending"
+  },
+  {
+    "reservation": "r70",
+    "rating": 5,
+    "comment": "Milano'ya her gelişimde Stayora'yı kullanıyorum ve bu loft favorim oldu. Kesinlikle tavsiye ederim.",
+    "daysAfterCheckout": 2,
+    "status": "Pending"
+  },
+  {
+    "reservation": "r71",
+    "rating": 4,
+    "comment": "Bina ve daire çok güzel. Isıtma ilk gece çalışmadı ama ertesi sabah hemen tamir edildi.",
+    "daysAfterCheckout": 1,
+    "status": "Pending"
+  }
+]

@@ -1,0 +1,42 @@
+﻿[
+  {
+    "key": "brera",
+    "districtName": "Brera",
+    "description": "Sanat galerileri, Pinacoteca di Brera ve Arnavut kaldırımlı sokaklarıyla Milano'nun bohem kalbi."
+  },
+  {
+    "key": "navigli",
+    "districtName": "Navigli",
+    "description": "Naviglio Grande ve Naviglio Pavese kanalları boyunca uzanan, akşamüstü aperitivo'larıyla ünlü canlı bölge."
+  },
+  {
+    "key": "duomo",
+    "districtName": "Duomo",
+    "description": "Duomo Katedrali, Galleria Vittorio Emanuele II ve La Scala'ya yürüme mesafesindeki tarihi merkez."
+  },
+  {
+    "key": "porta-nuova",
+    "districtName": "Porta Nuova",
+    "description": "Bosco Verticale ve Gae Aulenti Meydanı ile modern mimarinin simgesi olan iş ve yaşam bölgesi."
+  },
+  {
+    "key": "isola",
+    "districtName": "Isola",
+    "description": "Porta Nuova'nın hemen yanında, küçük tasarım dükkânları ve yerel restoranlarıyla samimi bir mahalle."
+  },
+  {
+    "key": "porta-venezia",
+    "districtName": "Porta Venezia",
+    "description": "Liberty üslubundaki binaları, Indro Montanelli bahçeleri ve çok kültürlü sokak hayatıyla dikkat çeken bölge."
+  },
+  {
+    "key": "citylife",
+    "districtName": "CityLife",
+    "description": "Zaha Hadid, Arata Isozaki ve Daniel Libeskind'in tasarladığı kulelerin çevrelediği yeşil ve modern yerleşim."
+  },
+  {
+    "key": "tortona",
+    "districtName": "Tortona",
+    "description": "Eski fabrika binalarından dönüşen tasarım stüdyoları ve Milano Tasarım Haftası etkinlikleriyle bilinen yaratıcı bölge."
+  }
+]

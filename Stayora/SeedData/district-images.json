@@ -1,0 +1,42 @@
+﻿[
+  {
+    "key": "brera",
+    "url": "https://images.unsplash.com/photo-1739826084732-1436a8908f20?auto=format&fit=crop&w=800&q=80",
+    "credit": "Alex Varela"
+  },
+  {
+    "key": "navigli",
+    "url": "https://images.unsplash.com/photo-1595193284747-a1e41bae7746?auto=format&fit=crop&w=800&q=80",
+    "credit": "Szymon Fischer"
+  },
+  {
+    "key": "duomo",
+    "url": "https://images.unsplash.com/photo-1610016302534-6f67f1c968d8?auto=format&fit=crop&w=800&q=80",
+    "credit": "Ouael Ben Salah"
+  },
+  {
+    "key": "porta-nuova",
+    "url": "https://images.unsplash.com/photo-1685265347409-71e06d1e88b9?auto=format&fit=crop&w=800&q=80",
+    "credit": "Alessio Zappatore"
+  },
+  {
+    "key": "isola",
+    "url": "https://images.unsplash.com/photo-1530284610319-31ee7c55378e?auto=format&fit=crop&w=800&q=80",
+    "credit": "Daniel Seßler"
+  },
+  {
+    "key": "porta-venezia",
+    "url": "https://images.unsplash.com/photo-1584440909130-c850280c2e7c?auto=format&fit=crop&w=800&q=80",
+    "credit": "Mick De Paola"
+  },
+  {
+    "key": "citylife",
+    "url": "https://images.unsplash.com/photo-1703176309972-60b3f74913de?auto=format&fit=crop&w=800&q=80",
+    "credit": "Stefano Romanello"
+  },
+  {
+    "key": "tortona",
+    "url": "https://images.unsplash.com/photo-1534320309096-17ce1f77021d?auto=format&fit=crop&w=800&q=80",
+    "credit": "Francesco Ungaro"
+  }
+]

@@ -1,0 +1,906 @@
+﻿[
+  {
+    "key": "r01",
+    "house": "venezia-garden",
+    "customer": "emre-celik",
+    "checkInOffset": -358,
+    "nights": 7,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 14,
+    "pricePerNight": 155
+  },
+  {
+    "key": "r02",
+    "house": "isola-apartment",
+    "customer": "emma-jansen",
+    "checkInOffset": -323,
+    "nights": 4,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 45,
+    "pricePerNight": 140
+  },
+  {
+    "key": "r03",
+    "house": "duomo-penthouse",
+    "customer": "ayse-yilmaz",
+    "checkInOffset": -319,
+    "nights": 5,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 31,
+    "pricePerNight": 380
+  },
+  {
+    "key": "r04",
+    "house": "duomo-historic",
+    "customer": "marco-bianchi",
+    "checkInOffset": -316,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 28,
+    "pricePerNight": 265
+  },
+  {
+    "key": "r05",
+    "house": "navigli-loft",
+    "customer": "giulia-romano",
+    "checkInOffset": -300,
+    "nights": 2,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 13
+  },
+  {
+    "key": "r06",
+    "house": "brera-studio",
+    "customer": "daan-devries",
+    "checkInOffset": -299,
+    "nights": 7,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 23
+  },
+  {
+    "key": "r07",
+    "house": "brera-loft",
+    "customer": "ayse-yilmaz",
+    "checkInOffset": -294,
+    "nights": 3,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 18
+  },
+  {
+    "key": "r08",
+    "house": "navigli-canal",
+    "customer": "zeynep-demir",
+    "checkInOffset": -293,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 3
+  },
+  {
+    "key": "r09",
+    "house": "navigli-pavese",
+    "customer": "francesca-ricci",
+    "checkInOffset": -293,
+    "nights": 4,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 25
+  },
+  {
+    "key": "r10",
+    "house": "duomo-historic",
+    "customer": "oliver-smith",
+    "checkInOffset": -290,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 38
+  },
+  {
+    "key": "r11",
+    "house": "navigli-canal",
+    "customer": "lukas-mueller",
+    "checkInOffset": -283,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 45
+  },
+  {
+    "key": "r12",
+    "house": "duomo-apartment",
+    "customer": "luca-esposito",
+    "checkInOffset": -279,
+    "nights": 2,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 11
+  },
+  {
+    "key": "r13",
+    "house": "duomo-penthouse",
+    "customer": "ines-dubois",
+    "checkInOffset": -277,
+    "nights": 5,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 13
+  },
+  {
+    "key": "r14",
+    "house": "tortona-loft",
+    "customer": "lukas-mueller",
+    "checkInOffset": -274,
+    "nights": 4,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 34
+  },
+  {
+    "key": "r15",
+    "house": "navigli-loft",
+    "customer": "marta-lopez",
+    "checkInOffset": -271,
+    "nights": 2,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 12
+  },
+  {
+    "key": "r16",
+    "house": "duomo-penthouse",
+    "customer": "giulia-romano",
+    "checkInOffset": -268,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 8
+  },
+  {
+    "key": "r17",
+    "house": "brera-historic",
+    "customer": "james-miller",
+    "checkInOffset": -258,
+    "nights": 4,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 14
+  },
+  {
+    "key": "r18",
+    "house": "navigli-pavese",
+    "customer": "jonas-weber",
+    "checkInOffset": -257,
+    "nights": 6,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 11
+  },
+  {
+    "key": "r19",
+    "house": "navigli-canal",
+    "customer": "marco-bianchi",
+    "checkInOffset": -253,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Cancelled",
+    "bookedDaysBefore": 26
+  },
+  {
+    "key": "r20",
+    "house": "duomo-historic",
+    "customer": "pablo-fernandez",
+    "checkInOffset": -252,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 19
+  },
+  {
+    "key": "r21",
+    "house": "brera-penthouse",
+    "customer": "anna-schmidt",
+    "checkInOffset": -247,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Cancelled",
+    "bookedDaysBefore": 19
+  },
+  {
+    "key": "r22",
+    "house": "brera-historic",
+    "customer": "marco-bianchi",
+    "checkInOffset": -244,
+    "nights": 2,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 15
+  },
+  {
+    "key": "r23",
+    "house": "venezia-apartment",
+    "customer": "marco-bianchi",
+    "checkInOffset": -238,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 17
+  },
+  {
+    "key": "r24",
+    "house": "navigli-canal",
+    "customer": "harry-taylor",
+    "checkInOffset": -237,
+    "nights": 6,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 23
+  },
+  {
+    "key": "r25",
+    "house": "tortona-loft",
+    "customer": "jonas-weber",
+    "checkInOffset": -233,
+    "nights": 2,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 20
+  },
+  {
+    "key": "r26",
+    "house": "tortona-loft",
+    "customer": "emily-jones",
+    "checkInOffset": -208,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 19
+  },
+  {
+    "key": "r27",
+    "house": "portanuova-penthouse",
+    "customer": "chiara-colombo",
+    "checkInOffset": -192,
+    "nights": 6,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 42
+  },
+  {
+    "key": "r28",
+    "house": "brera-historic",
+    "customer": "emily-jones",
+    "checkInOffset": -185,
+    "nights": 2,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 33
+  },
+  {
+    "key": "r29",
+    "house": "portanuova-penthouse",
+    "customer": "lucia-garcia",
+    "checkInOffset": -178,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 37
+  },
+  {
+    "key": "r30",
+    "house": "navigli-canal",
+    "customer": "lucia-garcia",
+    "checkInOffset": -178,
+    "nights": 5,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 4
+  },
+  {
+    "key": "r31",
+    "house": "navigli-loft",
+    "customer": "oliver-smith",
+    "checkInOffset": -177,
+    "nights": 4,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 17
+  },
+  {
+    "key": "r32",
+    "house": "tortona-apartment",
+    "customer": "james-miller",
+    "checkInOffset": -175,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 37
+  },
+  {
+    "key": "r33",
+    "house": "brera-studio",
+    "customer": "oliver-smith",
+    "checkInOffset": -171,
+    "nights": 6,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 11
+  },
+  {
+    "key": "r34",
+    "house": "citylife-apartment",
+    "customer": "emily-jones",
+    "checkInOffset": -168,
+    "nights": 7,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 43
+  },
+  {
+    "key": "r35",
+    "house": "navigli-pavese",
+    "customer": "pablo-fernandez",
+    "checkInOffset": -162,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Cancelled",
+    "bookedDaysBefore": 30
+  },
+  {
+    "key": "r36",
+    "house": "tortona-loft",
+    "customer": "lucia-garcia",
+    "checkInOffset": -160,
+    "nights": 6,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 28
+  },
+  {
+    "key": "r37",
+    "house": "duomo-penthouse",
+    "customer": "hugo-bernard",
+    "checkInOffset": -149,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Cancelled",
+    "bookedDaysBefore": 10
+  },
+  {
+    "key": "r38",
+    "house": "navigli-canal",
+    "customer": "mehmet-kaya",
+    "checkInOffset": -135,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 10
+  },
+  {
+    "key": "r39",
+    "house": "brera-loft",
+    "customer": "emre-celik",
+    "checkInOffset": -134,
+    "nights": 2,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 42
+  },
+  {
+    "key": "r40",
+    "house": "duomo-historic",
+    "customer": "hugo-bernard",
+    "checkInOffset": -134,
+    "nights": 4,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 7
+  },
+  {
+    "key": "r41",
+    "house": "isola-studio",
+    "customer": "james-miller",
+    "checkInOffset": -132,
+    "nights": 4,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 26
+  },
+  {
+    "key": "r42",
+    "house": "brera-loft",
+    "customer": "pablo-fernandez",
+    "checkInOffset": -122,
+    "nights": 7,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 12
+  },
+  {
+    "key": "r43",
+    "house": "navigli-pavese",
+    "customer": "matteo-gallo",
+    "checkInOffset": -121,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 9
+  },
+  {
+    "key": "r44",
+    "house": "brera-penthouse",
+    "customer": "camille-martin",
+    "checkInOffset": -119,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 15
+  },
+  {
+    "key": "r45",
+    "house": "citylife-penthouse",
+    "customer": "oliver-smith",
+    "checkInOffset": -118,
+    "nights": 3,
+    "guestCount": 6,
+    "status": "Completed",
+    "bookedDaysBefore": 45
+  },
+  {
+    "key": "r46",
+    "house": "portanuova-loft",
+    "customer": "harry-taylor",
+    "checkInOffset": -118,
+    "nights": 7,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 25
+  },
+  {
+    "key": "r47",
+    "house": "duomo-apartment",
+    "customer": "zeynep-demir",
+    "checkInOffset": -116,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 36
+  },
+  {
+    "key": "r48",
+    "house": "citylife-penthouse",
+    "customer": "mehmet-kaya",
+    "checkInOffset": -115,
+    "nights": 5,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 22
+  },
+  {
+    "key": "r49",
+    "house": "venezia-historic",
+    "customer": "giulia-romano",
+    "checkInOffset": -110,
+    "nights": 3,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 5
+  },
+  {
+    "key": "r50",
+    "house": "portanuova-apartment",
+    "customer": "giulia-romano",
+    "checkInOffset": -107,
+    "nights": 6,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 31
+  },
+  {
+    "key": "r51",
+    "house": "isola-studio",
+    "customer": "lukas-mueller",
+    "checkInOffset": -106,
+    "nights": 7,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 7
+  },
+  {
+    "key": "r52",
+    "house": "brera-loft",
+    "customer": "daan-devries",
+    "checkInOffset": -101,
+    "nights": 2,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 38
+  },
+  {
+    "key": "r53",
+    "house": "citylife-penthouse",
+    "customer": "camille-martin",
+    "checkInOffset": -96,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 16
+  },
+  {
+    "key": "r54",
+    "house": "tortona-loft",
+    "customer": "francesca-ricci",
+    "checkInOffset": -96,
+    "nights": 7,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 35
+  },
+  {
+    "key": "r55",
+    "house": "tortona-apartment",
+    "customer": "lea-fischer",
+    "checkInOffset": -93,
+    "nights": 7,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 20
+  },
+  {
+    "key": "r56",
+    "house": "brera-studio",
+    "customer": "hugo-bernard",
+    "checkInOffset": -92,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 31
+  },
+  {
+    "key": "r57",
+    "house": "venezia-garden",
+    "customer": "luca-esposito",
+    "checkInOffset": -91,
+    "nights": 2,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 11
+  },
+  {
+    "key": "r58",
+    "house": "tortona-apartment",
+    "customer": "giulia-romano",
+    "checkInOffset": -75,
+    "nights": 2,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 24
+  },
+  {
+    "key": "r59",
+    "house": "isola-studio",
+    "customer": "lea-fischer",
+    "checkInOffset": -71,
+    "nights": 6,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 9
+  },
+  {
+    "key": "r60",
+    "house": "brera-loft",
+    "customer": "anna-schmidt",
+    "checkInOffset": -70,
+    "nights": 2,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 37
+  },
+  {
+    "key": "r61",
+    "house": "brera-loft",
+    "customer": "zeynep-demir",
+    "checkInOffset": -66,
+    "nights": 6,
+    "guestCount": 2,
+    "status": "Cancelled",
+    "bookedDaysBefore": 4
+  },
+  {
+    "key": "r62",
+    "house": "navigli-pavese",
+    "customer": "ayse-yilmaz",
+    "checkInOffset": -59,
+    "nights": 5,
+    "guestCount": 2,
+    "status": "Completed",
+    "bookedDaysBefore": 19
+  },
+  {
+    "key": "r63",
+    "house": "navigli-pavese",
+    "customer": "camille-martin",
+    "checkInOffset": -52,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 33
+  },
+  {
+    "key": "r64",
+    "house": "brera-historic",
+    "customer": "mehmet-kaya",
+    "checkInOffset": -46,
+    "nights": 4,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 7
+  },
+  {
+    "key": "r65",
+    "house": "isola-studio",
+    "customer": "chiara-colombo",
+    "checkInOffset": -44,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 32
+  },
+  {
+    "key": "r66",
+    "house": "duomo-penthouse",
+    "customer": "chiara-colombo",
+    "checkInOffset": -41,
+    "nights": 5,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 33
+  },
+  {
+    "key": "r67",
+    "house": "duomo-penthouse",
+    "customer": "anna-schmidt",
+    "checkInOffset": -36,
+    "nights": 5,
+    "guestCount": 4,
+    "status": "Completed",
+    "bookedDaysBefore": 6
+  },
+  {
+    "key": "r68",
+    "house": "tortona-loft",
+    "customer": "anna-schmidt",
+    "checkInOffset": -31,
+    "nights": 4,
+    "guestCount": 1,
+    "status": "Completed",
+    "bookedDaysBefore": 45
+  },
+  {
+    "key": "r69",
+    "house": "brera-loft",
+    "customer": "lukas-mueller",
+    "checkInOffset": -29,
+    "nights": 3,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 31
+  },
+  {
+    "key": "r70",
+    "house": "navigli-loft",
+    "customer": "ayse-yilmaz",
+    "checkInOffset": -18,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 4
+  },
+  {
+    "key": "r71",
+    "house": "venezia-historic",
+    "customer": "sophie-brown",
+    "checkInOffset": -9,
+    "nights": 6,
+    "guestCount": 3,
+    "status": "Completed",
+    "bookedDaysBefore": 29
+  },
+  {
+    "key": "r72",
+    "house": "citylife-penthouse",
+    "customer": "luca-esposito",
+    "checkInOffset": -2,
+    "nights": 5,
+    "guestCount": 4,
+    "status": "Confirmed",
+    "bookedDaysBefore": 12
+  },
+  {
+    "key": "r73",
+    "house": "portanuova-penthouse",
+    "customer": "daan-devries",
+    "checkInOffset": -1,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Confirmed",
+    "bookedDaysBefore": 8
+  },
+  {
+    "key": "r74",
+    "house": "navigli-loft",
+    "customer": "chiara-colombo",
+    "checkInOffset": 2,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Confirmed",
+    "bookedDaysBefore": 6
+  },
+  {
+    "key": "r75",
+    "house": "tortona-loft",
+    "customer": "elif-sahin",
+    "checkInOffset": 4,
+    "nights": 2,
+    "guestCount": 1,
+    "status": "Confirmed",
+    "bookedDaysBefore": 13
+  },
+  {
+    "key": "r76",
+    "house": "citylife-apartment",
+    "customer": "jonas-weber",
+    "checkInOffset": 5,
+    "nights": 2,
+    "guestCount": 1,
+    "status": "Confirmed",
+    "bookedDaysBefore": 12
+  },
+  {
+    "key": "r77",
+    "house": "brera-loft",
+    "customer": "olivia-davis",
+    "checkInOffset": 7,
+    "nights": 6,
+    "guestCount": 2,
+    "status": "Pending",
+    "bookedDaysBefore": 16
+  },
+  {
+    "key": "r78",
+    "house": "brera-studio",
+    "customer": "francesca-ricci",
+    "checkInOffset": 7,
+    "nights": 6,
+    "guestCount": 1,
+    "status": "Confirmed",
+    "bookedDaysBefore": 8
+  },
+  {
+    "key": "r79",
+    "house": "brera-penthouse",
+    "customer": "zeynep-demir",
+    "checkInOffset": 11,
+    "nights": 2,
+    "guestCount": 1,
+    "status": "Confirmed",
+    "bookedDaysBefore": 43
+  },
+  {
+    "key": "r80",
+    "house": "navigli-pavese",
+    "customer": "james-miller",
+    "checkInOffset": 15,
+    "nights": 3,
+    "guestCount": 4,
+    "status": "Cancelled",
+    "bookedDaysBefore": 20
+  },
+  {
+    "key": "r81",
+    "house": "tortona-apartment",
+    "customer": "giulia-romano",
+    "checkInOffset": 16,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Confirmed",
+    "bookedDaysBefore": 28
+  },
+  {
+    "key": "r82",
+    "house": "brera-penthouse",
+    "customer": "lucia-garcia",
+    "checkInOffset": 30,
+    "nights": 2,
+    "guestCount": 1,
+    "status": "Pending",
+    "bookedDaysBefore": 32
+  },
+  {
+    "key": "r83",
+    "house": "brera-penthouse",
+    "customer": "harry-taylor",
+    "checkInOffset": 39,
+    "nights": 4,
+    "guestCount": 1,
+    "status": "Pending",
+    "bookedDaysBefore": 51
+  },
+  {
+    "key": "r84",
+    "house": "duomo-historic",
+    "customer": "lukas-mueller",
+    "checkInOffset": 44,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Confirmed",
+    "bookedDaysBefore": 45
+  },
+  {
+    "key": "r85",
+    "house": "isola-garden",
+    "customer": "emre-celik",
+    "checkInOffset": 65,
+    "nights": 3,
+    "guestCount": 1,
+    "status": "Cancelled",
+    "bookedDaysBefore": 66
+  },
+  {
+    "key": "r86",
+    "house": "brera-historic",
+    "customer": "camille-martin",
+    "checkInOffset": 74,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Cancelled",
+    "bookedDaysBefore": 93
+  },
+  {
+    "key": "r87",
+    "house": "tortona-loft",
+    "customer": "oliver-smith",
+    "checkInOffset": 77,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Confirmed",
+    "bookedDaysBefore": 95
+  },
+  {
+    "key": "r88",
+    "house": "portanuova-penthouse",
+    "customer": "ayse-yilmaz",
+    "checkInOffset": 78,
+    "nights": 4,
+    "guestCount": 3,
+    "status": "Pending",
+    "bookedDaysBefore": 84
+  },
+  {
+    "key": "r89",
+    "house": "portanuova-apartment",
+    "customer": "sara-conti",
+    "checkInOffset": 79,
+    "nights": 3,
+    "guestCount": 2,
+    "status": "Pending",
+    "bookedDaysBefore": 86
+  },
+  {
+    "key": "r90",
+    "house": "tortona-loft",
+    "customer": "mehmet-kaya",
+    "checkInOffset": 98,
+    "nights": 2,
+    "guestCount": 4,
+    "status": "Pending",
+    "bookedDaysBefore": 113
+  }
+]
