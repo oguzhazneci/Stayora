@@ -13,4 +13,5 @@ public class MongoDbSettings
     [Required] public string AppUserCollectionName { get; set; } = string.Empty;
     [Required] public string ReservationCollectionName { get; set; } = string.Empty;
     [Required] public string ReviewCollectionName { get; set; } = string.Empty;
+    [Required] public string AdminCollectionName { get; set; } = string.Empty;
 }
