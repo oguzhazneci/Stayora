@@ -181,6 +181,30 @@ h1, h2, h3, h4, h5, h6,
         height: 1rem;
     }
 
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    padding-left: .75rem;
+    border-left: 1px solid var(--st-border);
+}
+
+.admin-user-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--st-primary-soft);
+    color: var(--st-primary-strong);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.admin-user-name {
+    font-size: .875rem;
+    font-weight: 600;
+}
 /* ---------- Sayfa başlığı ---------- */
 .admin-page-header {
     display: flex;
@@ -800,3 +824,69 @@ a.st-stat:hover {
     color: var(--st-muted);
     text-align: right;
 }
+/* ---------- Giriş ---------- */
+.st-auth {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 992px) {
+    .st-auth {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+}
+
+.st-auth-aside {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem 3rem;
+    background: radial-gradient(circle at 20% 15%, rgba(15, 139, 141, .35), transparent 55%), var(--st-sidebar-bg);
+    color: var(--st-sidebar-text);
+}
+
+    .st-auth-aside .admin-brand {
+        padding: 0;
+    }
+
+.st-auth-headline {
+    max-width: 22ch;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.st-auth-lead {
+    max-width: 36ch;
+    margin: 0;
+    color: var(--st-sidebar-text);
+}
+
+.st-auth-foot {
+    color: var(--st-sidebar-muted);
+}
+
+.st-auth-main {
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+    background: var(--st-surface);
+}
+
+.st-auth-card {
+    width: 100%;
+    max-width: 24rem;
+}
+
+.st-auth-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 2rem;
+}
+
+    .st-auth-brand strong {
+        font-size: 1.05rem;
+        color: var(--st-text);
+    }

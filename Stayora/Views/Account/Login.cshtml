@@ -1,0 +1,65 @@
+﻿@using Stayora.Models.Admin
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Giriş";
+    Layout = "_AuthLayout";
+    var formError = ViewData.ModelState[string.Empty]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+
+<div class="st-auth">
+    <aside class="st-auth-aside d-none d-lg-flex">
+        <div class="admin-brand">
+            <span class="admin-brand-mark" aria-hidden="true">S</span>
+            <strong>Stayora</strong>
+        </div>
+        <div>
+            <h2 class="st-auth-headline">Milano'daki konaklamalarınızı tek panelden yönetin.</h2>
+            <p class="st-auth-lead">Konaklamalar, rezervasyonlar ve misafir yorumları bir arada.</p>
+        </div>
+        <small class="st-auth-foot">Stayora Yönetim Paneli</small>
+    </aside>
+
+    <main class="st-auth-main">
+        <div class="st-auth-card">
+            <div class="st-auth-brand d-lg-none">
+                <span class="admin-brand-mark" aria-hidden="true">S</span>
+                <strong>Stayora</strong>
+            </div>
+
+            <h1 class="h3 fw-bold mb-1">Yönetici girişi</h1>
+            <p class="text-body-secondary mb-4">Devam etmek için hesabınızla giriş yapın.</p>
+
+            @if (TempData["Success"] is string message)
+            {
+                <div class="alert alert-success py-2" role="status">@message</div>
+            }
+            
+            @if (formError is not null)
+            {
+                <div class="alert alert-danger py-2" role="alert">@formError</div>
+            }
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label fw-semibold">Kullanıcı adı</label>
+                    <input asp-for="UserName" class="form-control form-control-lg" autocomplete="username" autofocus />
+                    <span asp-validation-for="UserName"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label fw-semibold">Şifre</label>
+                    <input asp-for="Password" class="form-control form-control-lg" autocomplete="current-password" />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">Giriş yap</button>
+            </form>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

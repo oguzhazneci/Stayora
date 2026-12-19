@@ -7,7 +7,7 @@ using Stayora.Services.Abstract;
 
 namespace Stayora.Controllers;
 
-public class CategoryController : Controller
+public class CategoryController : AdminBaseController
 {
     private readonly ICategoryService _categoryService;
     private readonly IMapper _mapper;

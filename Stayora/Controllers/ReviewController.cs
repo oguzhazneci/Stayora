@@ -7,7 +7,7 @@ using Stayora.Services.Abstract;
 
 namespace Stayora.Controllers;
 
-public class ReviewController : Controller
+public class ReviewController : AdminBaseController
 {
     private const string NotFoundMessage = "Yorum bulunamadı; silinmiş olabilir.";
 

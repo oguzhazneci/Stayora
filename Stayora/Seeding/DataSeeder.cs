@@ -1,19 +1,21 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
+using Microsoft.AspNetCore.Identity;
 using MongoDB.Driver;
 using Stayora.Entities;
 using Stayora.Settings;
 
 namespace Stayora.Seeding;
 
-public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> options, IWebHostEnvironment environment)
+public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> options, IWebHostEnvironment environment, IConfiguration configuration, IPasswordHasher<Admin> passwordHasher, ILogger<DataSeeder> logger)
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
     private readonly MongoDbSettings _settings = options.Value;
 
     public async Task SeedAsync(bool reset)
     {
+        await SeedAdminAsync();
         if (reset) await DropCollectionsAsync();
         else if (await database.GetCollection<Category>(_settings.CategoryCollectionName).CountDocumentsAsync(x => true) > 0) return;
 
@@ -24,6 +26,25 @@ public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> optio
         var customers = await SeedCustomersAsync();
         var reservations = await SeedReservationsAsync(houses, customers);
         await SeedReviewsAsync(reservations);
+    }
+
+    private async Task SeedAdminAsync()
+    {
+        var admins = database.GetCollection<Admin>(_settings.AdminCollectionName);
+        if (await admins.CountDocumentsAsync(x => true) > 0) return;
+
+        var userName = configuration["Seed:AdminUserName"];
+        var password = configuration["Seed:AdminPassword"];
+        if (string.IsNullOrWhiteSpace(userName) || string.IsNullOrWhiteSpace(password))
+        {
+            logger.LogWarning("Admin seed skipped: Seed:AdminUserName and Seed:AdminPassword must be set in user secrets.");
+            return;
+        }
+
+        var admin = new Admin { UserName = userName, FullName = configuration["Seed:AdminFullName"] ?? userName };
+        admin.PasswordHash = passwordHasher.HashPassword(admin, password);
+        await admins.InsertOneAsync(admin);
+        logger.LogInformation("Admin account created.");
     }
 
     private async Task DropCollectionsAsync()
