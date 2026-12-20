@@ -1,8 +1,16 @@
 ﻿[
   {
     "key": "brera-loft",
-    "title": "Brera'da Sanatçı Lofti",
-    "description": "Pinacoteca di Brera'ya birkaç dakika uzaklıkta, kemerli pencereleri ve açık mutfağıyla aydınlık bir loft.",
+    "title": {
+      "tr": "Brera'da Sanatçı Lofti",
+      "en": "Artist's Loft in Brera",
+      "it": "Loft d'artista a Brera"
+    },
+    "description": {
+      "tr": "Pinacoteca di Brera'ya birkaç dakika uzaklıkta, kemerli pencereleri ve açık mutfağıyla aydınlık bir loft.",
+      "en": "A bright loft with arched windows and an open kitchen, a few minutes from the Pinacoteca di Brera.",
+      "it": "Un loft luminoso con finestre ad arco e cucina a vista, a pochi minuti dalla Pinacoteca di Brera."
+    },
     "category": "loft",
     "district": "brera",
     "amenities": [ "wifi", "air-conditioning", "kitchen", "workspace", "heating", "coffee-machine" ],
@@ -20,8 +28,16 @@
   },
   {
     "key": "brera-historic",
-    "title": "Solferino Tarihi Dairesi",
-    "description": "19. yüzyıldan kalma bir binada, freskli tavanları korunmuş iki yatak odalı zarif bir daire.",
+    "title": {
+      "tr": "Solferino Tarihi Dairesi",
+      "en": "Historic Apartment on Via Solferino",
+      "it": "Appartamento storico in via Solferino"
+    },
+    "description": {
+      "tr": "19. yüzyıldan kalma bir binada, freskli tavanları korunmuş iki yatak odalı zarif bir daire.",
+      "en": "An elegant two-bedroom apartment in a 19th-century building, with its frescoed ceilings preserved.",
+      "it": "Un elegante appartamento con due camere da letto in un palazzo ottocentesco, con i soffitti affrescati conservati."
+    },
     "category": "historic",
     "district": "brera",
     "amenities": [ "wifi", "heating", "kitchen", "washer", "elevator", "tv" ],
@@ -39,8 +55,16 @@
   },
   {
     "key": "brera-studio",
-    "title": "Brera Galeri Stüdyosu",
-    "description": "Galerilerle çevrili sakin bir avluya bakan, kısa şehir gezileri için kompakt bir daire.",
+    "title": {
+      "tr": "Brera Galeri Stüdyosu",
+      "en": "Brera Gallery Studio",
+      "it": "Studio delle gallerie a Brera"
+    },
+    "description": {
+      "tr": "Galerilerle çevrili sakin bir avluya bakan, kısa şehir gezileri için kompakt bir daire.",
+      "en": "A compact apartment overlooking a quiet courtyard surrounded by galleries, ideal for short city breaks.",
+      "it": "Un appartamento compatto affacciato su un cortile tranquillo circondato da gallerie, ideale per brevi soggiorni in città."
+    },
     "category": "apartment",
     "district": "brera",
     "amenities": [ "wifi", "air-conditioning", "kitchen", "heating" ],
@@ -58,8 +82,16 @@
   },
   {
     "key": "navigli-canal",
-    "title": "Naviglio Grande Manzaralı Daire",
-    "description": "Balkonundan doğrudan kanala bakan, akşamüstü aperitivo saatinde sokağın canlılığını hissettiren bir daire.",
+    "title": {
+      "tr": "Naviglio Grande Manzaralı Daire",
+      "en": "Apartment with a View of the Naviglio Grande",
+      "it": "Appartamento con vista sul Naviglio Grande"
+    },
+    "description": {
+      "tr": "Balkonundan doğrudan kanala bakan, akşamüstü aperitivo saatinde sokağın canlılığını hissettiren bir daire.",
+      "en": "An apartment whose balcony looks straight onto the canal, where you can feel the buzz of the street at aperitivo time.",
+      "it": "Un appartamento con balcone affacciato direttamente sul canale, dove si respira la vivacità della strada all'ora dell'aperitivo."
+    },
     "category": "canal",
     "district": "navigli",
     "amenities": [ "wifi", "balcony", "kitchen", "air-conditioning", "heating", "tv" ],
@@ -77,8 +109,16 @@
   },
   {
     "key": "navigli-pavese",
-    "title": "Naviglio Pavese Köşesi",
-    "description": "Pavese kanalının sessiz tarafında, iki yatak odalı ve bisikletle şehri keşfetmeye uygun bir ev.",
+    "title": {
+      "tr": "Naviglio Pavese Köşesi",
+      "en": "Naviglio Pavese Corner",
+      "it": "Angolo sul Naviglio Pavese"
+    },
+    "description": {
+      "tr": "Pavese kanalının sessiz tarafında, iki yatak odalı ve bisikletle şehri keşfetmeye uygun bir ev.",
+      "en": "A two-bedroom home on the quiet side of the Pavese canal, perfect for exploring the city by bike.",
+      "it": "Una casa con due camere sul lato tranquillo del Naviglio Pavese, perfetta per scoprire la città in bicicletta."
+    },
     "category": "canal",
     "district": "navigli",
     "amenities": [ "wifi", "kitchen", "washer", "heating", "balcony" ],
@@ -96,8 +136,16 @@
   },
   {
     "key": "navigli-loft",
-    "title": "Ripa Atölye Lofti",
-    "description": "Eski bir zanaat atölyesinden dönüştürülmüş, tuğla duvarları ve yüksek tavanıyla geniş bir loft.",
+    "title": {
+      "tr": "Ripa Atölye Lofti",
+      "en": "Ripa Workshop Loft",
+      "it": "Loft ex laboratorio sulla Ripa"
+    },
+    "description": {
+      "tr": "Eski bir zanaat atölyesinden dönüştürülmüş, tuğla duvarları ve yüksek tavanıyla geniş bir loft.",
+      "en": "A spacious loft converted from an old craft workshop, with brick walls and high ceilings.",
+      "it": "Un ampio loft ricavato da un'antica bottega artigiana, con pareti in mattoni e soffitti alti."
+    },
     "category": "loft",
     "district": "navigli",
     "amenities": [ "wifi", "workspace", "kitchen", "air-conditioning", "coffee-machine", "heating" ],
@@ -115,8 +163,16 @@
   },
   {
     "key": "navigli-garden",
-    "title": "Navigli Bahçe Evi",
-    "description": "Kanalların hemen arkasında, küçük özel bahçesi olan sakin bir zemin kat dairesi.",
+    "title": {
+      "tr": "Navigli Bahçe Evi",
+      "en": "Navigli Garden House",
+      "it": "Casa con giardino sui Navigli"
+    },
+    "description": {
+      "tr": "Kanalların hemen arkasında, küçük özel bahçesi olan sakin bir zemin kat dairesi.",
+      "en": "A quiet ground-floor apartment with a small private garden, just behind the canals.",
+      "it": "Un tranquillo appartamento al piano terra con un piccolo giardino privato, proprio dietro i Navigli."
+    },
     "category": "garden",
     "district": "navigli",
     "amenities": [ "wifi", "kitchen", "washer", "heating", "pet-friendly", "tv" ],
@@ -134,8 +190,16 @@
   },
   {
     "key": "duomo-penthouse",
-    "title": "Duomo Manzaralı Çatı Katı",
-    "description": "Terasından katedralin çatı heykellerini görebileceğiniz, iki yatak odalı seçkin bir çatı katı.",
+    "title": {
+      "tr": "Duomo Manzaralı Çatı Katı",
+      "en": "Penthouse with a View of the Duomo",
+      "it": "Attico con vista sul Duomo"
+    },
+    "description": {
+      "tr": "Terasından katedralin çatı heykellerini görebileceğiniz, iki yatak odalı seçkin bir çatı katı.",
+      "en": "An exclusive two-bedroom penthouse whose terrace looks out onto the cathedral's rooftop statues.",
+      "it": "Un esclusivo attico con due camere, dalla cui terrazza si vedono le statue sulle guglie del Duomo."
+    },
     "category": "penthouse",
     "district": "duomo",
     "amenities": [ "wifi", "air-conditioning", "elevator", "balcony", "kitchen", "coffee-machine", "tv" ],
@@ -153,8 +217,16 @@
   },
   {
     "key": "duomo-historic",
-    "title": "La Scala Yakınında Tarihi Daire",
-    "description": "Opera binasına yürüme mesafesinde, mermer merdivenli bir saray binasında yenilenmiş bir daire.",
+    "title": {
+      "tr": "La Scala Yakınında Tarihi Daire",
+      "en": "Historic Apartment near La Scala",
+      "it": "Appartamento storico vicino alla Scala"
+    },
+    "description": {
+      "tr": "Opera binasına yürüme mesafesinde, mermer merdivenli bir saray binasında yenilenmiş bir daire.",
+      "en": "A renovated apartment in a palazzo with a marble staircase, within walking distance of the opera house.",
+      "it": "Un appartamento ristrutturato in un palazzo con scalone in marmo, a pochi passi dal teatro dell'opera."
+    },
     "category": "historic",
     "district": "duomo",
     "amenities": [ "wifi", "air-conditioning", "elevator", "heating", "kitchen" ],
@@ -172,8 +244,16 @@
   },
   {
     "key": "duomo-apartment",
-    "title": "Galleria Yakınında Şehir Dairesi",
-    "description": "Galleria Vittorio Emanuele II'ye birkaç adım mesafede, iş ve gezi için ideal merkezi bir daire.",
+    "title": {
+      "tr": "Galleria Yakınında Şehir Dairesi",
+      "en": "City Apartment near the Galleria",
+      "it": "Appartamento in centro vicino alla Galleria"
+    },
+    "description": {
+      "tr": "Galleria Vittorio Emanuele II'ye birkaç adım mesafede, iş ve gezi için ideal merkezi bir daire.",
+      "en": "A central apartment a few steps from the Galleria Vittorio Emanuele II, ideal for business and leisure.",
+      "it": "Un appartamento centrale a pochi passi dalla Galleria Vittorio Emanuele II, ideale per lavoro e svago."
+    },
     "category": "apartment",
     "district": "duomo",
     "amenities": [ "wifi", "air-conditioning", "workspace", "elevator", "heating" ],
@@ -191,8 +271,16 @@
   },
   {
     "key": "portanuova-penthouse",
-    "title": "Gae Aulenti Çatı Katı",
-    "description": "Porta Nuova gökdelenlerine bakan geniş terasıyla modern bir çatı katı.",
+    "title": {
+      "tr": "Gae Aulenti Çatı Katı",
+      "en": "Gae Aulenti Penthouse",
+      "it": "Attico Gae Aulenti"
+    },
+    "description": {
+      "tr": "Porta Nuova gökdelenlerine bakan geniş terasıyla modern bir çatı katı.",
+      "en": "A modern penthouse with a large terrace overlooking the Porta Nuova skyscrapers.",
+      "it": "Un attico moderno con un'ampia terrazza affacciata sui grattacieli di Porta Nuova."
+    },
     "category": "penthouse",
     "district": "porta-nuova",
     "amenities": [ "wifi", "air-conditioning", "elevator", "balcony", "parking", "coffee-machine", "tv" ],
@@ -210,8 +298,16 @@
   },
   {
     "key": "portanuova-apartment",
-    "title": "Bosco Verticale Yanında Daire",
-    "description": "Dikey orman kulelerinin gölgesinde, iş seyahatleri için çalışma köşesi olan şık bir daire.",
+    "title": {
+      "tr": "Bosco Verticale Yanında Daire",
+      "en": "Apartment by the Bosco Verticale",
+      "it": "Appartamento accanto al Bosco Verticale"
+    },
+    "description": {
+      "tr": "Dikey orman kulelerinin gölgesinde, iş seyahatleri için çalışma köşesi olan şık bir daire.",
+      "en": "A stylish apartment with a work corner for business trips, in the shadow of the vertical forest towers.",
+      "it": "Un appartamento elegante con angolo di lavoro per i viaggi d'affari, all'ombra delle torri del Bosco Verticale."
+    },
     "category": "apartment",
     "district": "porta-nuova",
     "amenities": [ "wifi", "air-conditioning", "workspace", "elevator", "washer", "heating" ],
@@ -229,8 +325,16 @@
   },
   {
     "key": "portanuova-loft",
-    "title": "Garibaldi Tasarım Lofti",
-    "description": "Garibaldi istasyonuna yakın, tasarım mobilyalarla döşenmiş iki katlı bir loft.",
+    "title": {
+      "tr": "Garibaldi Tasarım Lofti",
+      "en": "Garibaldi Design Loft",
+      "it": "Loft di design Garibaldi"
+    },
+    "description": {
+      "tr": "Garibaldi istasyonuna yakın, tasarım mobilyalarla döşenmiş iki katlı bir loft.",
+      "en": "A two-level loft furnished with design pieces, close to Garibaldi station.",
+      "it": "Un loft su due livelli arredato con pezzi di design, vicino alla stazione Garibaldi."
+    },
     "category": "loft",
     "district": "porta-nuova",
     "amenities": [ "wifi", "air-conditioning", "workspace", "kitchen", "tv", "heating" ],
@@ -248,8 +352,16 @@
   },
   {
     "key": "isola-garden",
-    "title": "Isola Avlu Evi",
-    "description": "Isola'nın tipik ringhiera avlusunda, yeşillikler içinde huzurlu bir ev.",
+    "title": {
+      "tr": "Isola Avlu Evi",
+      "en": "Isola Courtyard House",
+      "it": "Casa di ringhiera all'Isola"
+    },
+    "description": {
+      "tr": "Isola'nın tipik ringhiera avlusunda, yeşillikler içinde huzurlu bir ev.",
+      "en": "A peaceful home surrounded by greenery in one of Isola's typical ringhiera courtyards.",
+      "it": "Una casa tranquilla immersa nel verde in una tipica corte di ringhiera dell'Isola."
+    },
     "category": "garden",
     "district": "isola",
     "amenities": [ "wifi", "kitchen", "washer", "heating", "pet-friendly" ],
@@ -267,8 +379,16 @@
   },
   {
     "key": "isola-apartment",
-    "title": "Isola Mahalle Dairesi",
-    "description": "Yerel kafelerin ve küçük dükkânların arasında, iki yatak odalı ferah bir aile dairesi.",
+    "title": {
+      "tr": "Isola Mahalle Dairesi",
+      "en": "Isola Neighbourhood Apartment",
+      "it": "Appartamento di quartiere all'Isola"
+    },
+    "description": {
+      "tr": "Yerel kafelerin ve küçük dükkânların arasında, iki yatak odalı ferah bir aile dairesi.",
+      "en": "A spacious two-bedroom family apartment among local cafés and small shops.",
+      "it": "Un ampio appartamento per famiglie con due camere, tra caffè e piccole botteghe di quartiere."
+    },
     "category": "apartment",
     "district": "isola",
     "amenities": [ "wifi", "kitchen", "washer", "heating", "tv", "elevator" ],
@@ -286,8 +406,16 @@
   },
   {
     "key": "isola-studio",
-    "title": "Isola Kompakt Stüdyo",
-    "description": "Metro istasyonuna yakın, tek başına ya da çift olarak konaklamak için ekonomik bir daire.",
+    "title": {
+      "tr": "Isola Kompakt Stüdyo",
+      "en": "Isola Compact Studio",
+      "it": "Monolocale compatto all'Isola"
+    },
+    "description": {
+      "tr": "Metro istasyonuna yakın, tek başına ya da çift olarak konaklamak için ekonomik bir daire.",
+      "en": "An affordable apartment near the metro, for solo travellers or couples.",
+      "it": "Un appartamento economico vicino alla metropolitana, per chi viaggia da solo o in coppia."
+    },
     "category": "apartment",
     "district": "isola",
     "amenities": [ "wifi", "kitchen", "heating" ],
@@ -305,8 +433,16 @@
   },
   {
     "key": "venezia-historic",
-    "title": "Liberty Konağı Dairesi",
-    "description": "Liberty üslubundaki süslü cephesiyle dikkat çeken bir binada, yüksek tavanlı bir daire.",
+    "title": {
+      "tr": "Liberty Konağı Dairesi",
+      "en": "Liberty Palazzo Apartment",
+      "it": "Appartamento in palazzo Liberty"
+    },
+    "description": {
+      "tr": "Liberty üslubundaki süslü cephesiyle dikkat çeken bir binada, yüksek tavanlı bir daire.",
+      "en": "A high-ceilinged apartment in a building with a striking, ornate Liberty façade.",
+      "it": "Un appartamento dai soffitti alti in un palazzo dalla ricca facciata in stile Liberty."
+    },
     "category": "historic",
     "district": "porta-venezia",
     "amenities": [ "wifi", "heating", "kitchen", "elevator", "tv", "washer" ],
@@ -324,8 +460,16 @@
   },
   {
     "key": "venezia-garden",
-    "title": "Montanelli Bahçesi Evi",
-    "description": "Indro Montanelli bahçelerine yürüme mesafesinde, küçük bir terasa açılan sakin bir daire.",
+    "title": {
+      "tr": "Montanelli Bahçesi Evi",
+      "en": "Montanelli Gardens Home",
+      "it": "Casa ai Giardini Montanelli"
+    },
+    "description": {
+      "tr": "Indro Montanelli bahçelerine yürüme mesafesinde, küçük bir terasa açılan sakin bir daire.",
+      "en": "A quiet apartment opening onto a small terrace, within walking distance of the Indro Montanelli gardens.",
+      "it": "Un appartamento tranquillo che si apre su un piccolo terrazzo, a pochi passi dai Giardini Indro Montanelli."
+    },
     "category": "garden",
     "district": "porta-venezia",
     "amenities": [ "wifi", "balcony", "kitchen", "heating", "pet-friendly" ],
@@ -343,8 +487,16 @@
   },
   {
     "key": "venezia-apartment",
-    "title": "Buenos Aires Caddesi Dairesi",
-    "description": "Alışveriş caddesinin hemen yanında, ulaşımı kolay ve aydınlık bir daire.",
+    "title": {
+      "tr": "Buenos Aires Caddesi Dairesi",
+      "en": "Corso Buenos Aires Apartment",
+      "it": "Appartamento in corso Buenos Aires"
+    },
+    "description": {
+      "tr": "Alışveriş caddesinin hemen yanında, ulaşımı kolay ve aydınlık bir daire.",
+      "en": "A bright, well-connected apartment right next to the shopping street.",
+      "it": "Un appartamento luminoso e ben collegato, proprio accanto alla via dello shopping."
+    },
     "category": "apartment",
     "district": "porta-venezia",
     "amenities": [ "wifi", "air-conditioning", "kitchen", "elevator", "washer" ],
@@ -362,8 +514,16 @@
   },
   {
     "key": "citylife-penthouse",
-    "title": "Tre Torri Çatı Katı",
-    "description": "CityLife kulelerine bakan panoramik terasıyla ferah ve çağdaş bir çatı katı.",
+    "title": {
+      "tr": "Tre Torri Çatı Katı",
+      "en": "Tre Torri Penthouse",
+      "it": "Attico Tre Torri"
+    },
+    "description": {
+      "tr": "CityLife kulelerine bakan panoramik terasıyla ferah ve çağdaş bir çatı katı.",
+      "en": "A spacious, contemporary penthouse with a panoramic terrace overlooking the CityLife towers.",
+      "it": "Un attico ampio e contemporaneo con terrazza panoramica sulle torri di CityLife."
+    },
     "category": "penthouse",
     "district": "citylife",
     "amenities": [ "wifi", "air-conditioning", "elevator", "balcony", "parking", "washer", "tv" ],
@@ -381,8 +541,16 @@
   },
   {
     "key": "citylife-apartment",
-    "title": "CityLife Park Dairesi",
-    "description": "Yeşil yürüyüş yollarının ortasında, aileler için uygun iki yatak odalı modern bir daire.",
+    "title": {
+      "tr": "CityLife Park Dairesi",
+      "en": "CityLife Park Apartment",
+      "it": "Appartamento al parco CityLife"
+    },
+    "description": {
+      "tr": "Yeşil yürüyüş yollarının ortasında, aileler için uygun iki yatak odalı modern bir daire.",
+      "en": "A modern, family-friendly two-bedroom apartment in the middle of green walking paths.",
+      "it": "Un moderno appartamento con due camere, adatto alle famiglie, in mezzo ai percorsi verdi del parco."
+    },
     "category": "apartment",
     "district": "citylife",
     "amenities": [ "wifi", "air-conditioning", "parking", "elevator", "kitchen", "pet-friendly" ],
@@ -400,8 +568,16 @@
   },
   {
     "key": "tortona-loft",
-    "title": "Tortona Tasarım Lofti",
-    "description": "Tasarım haftasının kalbinde, eski bir fabrika binasında endüstriyel çizgileri korunmuş bir loft.",
+    "title": {
+      "tr": "Tortona Tasarım Lofti",
+      "en": "Tortona Design Loft",
+      "it": "Loft di design a Tortona"
+    },
+    "description": {
+      "tr": "Tasarım haftasının kalbinde, eski bir fabrika binasında endüstriyel çizgileri korunmuş bir loft.",
+      "en": "A loft in a former factory at the heart of Design Week, with its industrial lines preserved.",
+      "it": "Un loft in un'ex fabbrica nel cuore della Design Week, con le linee industriali conservate."
+    },
     "category": "loft",
     "district": "tortona",
     "amenities": [ "wifi", "workspace", "kitchen", "air-conditioning", "coffee-machine", "tv" ],
@@ -419,8 +595,16 @@
   },
   {
     "key": "tortona-apartment",
-    "title": "Savona Sokağı Dairesi",
-    "description": "Müze ve galerilere yürüme mesafesinde, sade ve kullanışlı bir daire.",
+    "title": {
+      "tr": "Savona Sokağı Dairesi",
+      "en": "Via Savona Apartment",
+      "it": "Appartamento in via Savona"
+    },
+    "description": {
+      "tr": "Müze ve galerilere yürüme mesafesinde, sade ve kullanışlı bir daire.",
+      "en": "A simple, practical apartment within walking distance of museums and galleries.",
+      "it": "Un appartamento semplice e funzionale a pochi passi da musei e gallerie."
+    },
     "category": "apartment",
     "district": "tortona",
     "amenities": [ "wifi", "kitchen", "washer", "heating" ],
@@ -438,8 +622,16 @@
   },
   {
     "key": "tortona-garden",
-    "title": "Tortona Bahçeli Atölye Evi",
-    "description": "Arka bahçesi olan eski bir zanaatkâr evinden dönüştürülmüş, sakin bir konaklama.",
+    "title": {
+      "tr": "Tortona Bahçeli Atölye Evi",
+      "en": "Tortona Garden Workshop House",
+      "it": "Casa-laboratorio con giardino a Tortona"
+    },
+    "description": {
+      "tr": "Arka bahçesi olan eski bir zanaatkâr evinden dönüştürülmüş, sakin bir konaklama.",
+      "en": "A quiet stay converted from an old artisan's house with a back garden.",
+      "it": "Un soggiorno tranquillo ricavato da un'antica casa d'artigiano con giardino sul retro."
+    },
     "category": "garden",
     "district": "tortona",
     "amenities": [ "wifi", "kitchen", "workspace", "pet-friendly", "heating" ],
@@ -457,8 +649,16 @@
   },
   {
     "key": "brera-penthouse",
-    "title": "Brera Kubbe Manzaralı Çatı Katı",
-    "description": "Eski kentin kiremit çatılarına bakan terasıyla romantik bir çatı katı.",
+    "title": {
+      "tr": "Brera Kubbe Manzaralı Çatı Katı",
+      "en": "Brera Penthouse with Rooftop Views",
+      "it": "Attico a Brera con vista sui tetti"
+    },
+    "description": {
+      "tr": "Eski kentin kiremit çatılarına bakan terasıyla romantik bir çatı katı.",
+      "en": "A romantic penthouse with a terrace overlooking the tiled roofs of the old town.",
+      "it": "Un attico romantico con terrazza affacciata sui tetti in coppi del centro storico."
+    },
     "category": "penthouse",
     "district": "brera",
     "amenities": [ "wifi", "air-conditioning", "elevator", "balcony", "coffee-machine" ],

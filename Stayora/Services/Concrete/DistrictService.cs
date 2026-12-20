@@ -40,7 +40,7 @@ namespace Stayora.Services.Concrete
 
         public async Task<List<ResultDistrictDto>> GetAllDistrictsAsync()
         {
-            var values = await _districtCollection.Find(x => true).SortBy(x => x.DistrictName).ToListAsync();
+            var values = await _districtCollection.Find(x => true).SortBy(x => x.DistrictName.Tr).ToListAsync();
             return _mapper.Map<List<ResultDistrictDto>>(values);
         }
 

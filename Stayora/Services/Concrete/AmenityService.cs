@@ -22,7 +22,7 @@ public class AmenityService : IAmenityService
 
     public async Task<List<ResultAmenityDto>> GetAllAmenitiesAsync()
     {
-        var values = await _amenityCollection.Find(x => true).SortBy(x => x.AmenityName).ToListAsync();
+        var values = await _amenityCollection.Find(x => true).SortBy(x => x.AmenityName.Tr).ToListAsync();
         return _mapper.Map<List<ResultAmenityDto>>(values);
     }
 

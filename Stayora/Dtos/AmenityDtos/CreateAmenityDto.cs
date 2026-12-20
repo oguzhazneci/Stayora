@@ -1,15 +1,24 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Stayora.Entities;
 
 namespace Stayora.Dtos.AmenityDtos;
 
 public class CreateAmenityDto
 {
-    [Required(ErrorMessage = "Olanak adı zorunludur.")]
-    [StringLength(40, ErrorMessage = "Olanak adı en fazla {1} karakter olabilir.")]
-    public string AmenityName { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Amenity.NameRequired")]
+    [StringLength(40, ErrorMessage = "Amenity.NameLength")]
+    public string AmenityNameTr { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Lütfen bir ikon seçin.")]
+    [StringLength(40, ErrorMessage = "Amenity.NameLength")]
+    public string? AmenityNameEn { get; set; }
+
+    [StringLength(40, ErrorMessage = "Amenity.NameLength")]
+    public string? AmenityNameIt { get; set; }
+
+    [Required(ErrorMessage = "Amenity.IconRequired")]
     public string? Icon { get; set; }
 
     public bool IsActive { get; set; } = true;
+
+    public LocalizedText LocalizedName => LocalizedText.From(AmenityNameTr, AmenityNameEn, AmenityNameIt);
 }

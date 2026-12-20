@@ -1,9 +1,15 @@
-﻿namespace Stayora.Dtos.HouseDtos;
+﻿using Stayora.Entities;
+
+namespace Stayora.Dtos.HouseDtos;
 
 public class CreateHouseDto
 {
-    public string Title { get; set; } = string.Empty;
-    public string? Description { get; set; }
+    public string TitleTr { get; set; } = string.Empty;
+    public string? TitleEn { get; set; }
+    public string? TitleIt { get; set; }
+    public string? DescriptionTr { get; set; }
+    public string? DescriptionEn { get; set; }
+    public string? DescriptionIt { get; set; }
     public string CategoryId { get; set; } = string.Empty;
     public string DistrictId { get; set; } = string.Empty;
     public List<string> AmenityIds { get; set; } = new();
@@ -20,4 +26,8 @@ public class CreateHouseDto
     public List<string> Images { get; set; } = new();
     public bool IsActive { get; set; } = true;
     public bool IsFeatured { get; set; }
+
+    public LocalizedText LocalizedTitle => LocalizedText.From(TitleTr, TitleEn, TitleIt);
+
+    public LocalizedText LocalizedDescription => LocalizedText.From(DescriptionTr, DescriptionEn, DescriptionIt);
 }

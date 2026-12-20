@@ -2,25 +2,25 @@
 @using Stayora.Models.Admin
 @model List<ResultCategoryDto>
 @{
-    ViewData["Title"] = "Kategoriler";
-    ViewData["Subtitle"] = "Konaklamaları gruplayan kategorileri yönetin.";
+    ViewData["Title"] = L["Nav.Categories"].Value;
+    ViewData["Subtitle"] = L["Category.ListSubtitle"].Value;
     Layout = "_AdminLayout";
 }
 
 @section PageActions {
-    <a class="btn btn-primary" asp-action="CreateCategory">Yeni kategori</a>
+    <a class="btn btn-primary" asp-action="CreateCategory">@L["Category.New"]</a>
 }
 
 <div class="card">
     <div class="card-header bg-transparent py-3 px-4">
-        <h2 class="h6 mb-0">Kategori listesi <small class="text-body-secondary fw-normal">· @Model.Count kayıt</small></h2>
+        <h2 class="h6 mb-0">@L["Category.ListHeading"] <small class="text-body-secondary fw-normal">· @L.Plural("Common.RecordCount", Model.Count)</small></h2>
     </div>
 
     @if (Model.Count == 0)
     {
         <div class="st-empty">
-            <p class="mb-1 fw-semibold">Henüz kategori eklenmemiş.</p>
-            <p class="text-body-secondary mb-0">İlk kategoriyi “Yeni kategori” düğmesiyle ekleyebilirsiniz.</p>
+            <p class="mb-1 fw-semibold">@L["Category.EmptyTitle"]</p>
+            <p class="text-body-secondary mb-0">@L["Category.EmptyHint"]</p>
         </div>
     }
     else
@@ -29,10 +29,10 @@
             <table class="table st-table align-middle mb-0">
                 <thead>
                     <tr>
-                        <th scope="col" class="ps-4">Kategori</th>
-                        <th scope="col">Açıklama</th>
-                        <th scope="col">Durum</th>
-                        <th scope="col" class="pe-4 text-end">İşlemler</th>
+                        <th scope="col" class="ps-4">@L["Category.Column"]</th>
+                        <th scope="col">@L["Common.Description"]</th>
+                        <th scope="col">@L["Common.Status"]</th>
+                        <th scope="col" class="pe-4 text-end">@L["Common.Actions"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -45,27 +45,19 @@
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(CategoryIcons.GetSvg(item.Icon))</svg>
                                     </span>
                                     <span class="fw-semibold">@item.CategoryName</span>
+                                    @if (item.CategoryName.NeedsTranslation || item.Description.NeedsTranslation)
+                                    {
+                                        <span class="st-badge st-badge-warning">@L["Translation.Missing"]</span>
+                                    }
                                 </div>
                             </td>
-                            <td class="text-body-secondary">@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</td>
+                            <td class="text-body-secondary">@(string.IsNullOrWhiteSpace(item.Description.ToString()) ? "—" : item.Description.ToString())</td>
                             <td>
-                                @if (item.IsActive)
-                                {
-                                    <span class="st-badge st-badge-active">Aktif</span>
-                                }
-                                else
-                                {
-                                    <span class="st-badge st-badge-passive">Pasif</span>
-                                }
+                                <span class="st-badge @(item.IsActive ? "st-badge-active" : "st-badge-passive")">@(item.IsActive ? L["Common.Active"] : L["Common.Passive"])</span>
                             </td>
                             <td class="pe-4 text-end text-nowrap">
-                                <a class="btn btn-sm btn-outline-primary" asp-action="UpdateCategory" asp-route-id="@item.CategoryId">Düzenle</a>
-                                <button type="button" class="btn btn-sm btn-outline-danger ms-1"
-                                        data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
-                                        data-delete-url="@Url.Action("DeleteCategory", new { id = item.CategoryId })"
-                                        data-delete-name="@item.CategoryName">
-                                    Sil
-                                </button>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="UpdateCategory" asp-route-id="@item.CategoryId">@L["Common.Edit"]</a>
+                                <button type="button" class="btn btn-sm btn-outline-danger ms-1" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal" data-delete-url="@Url.Action("DeleteCategory", new { id = item.CategoryId })" data-delete-name="@item.CategoryName">@L["Common.Delete"]</button>
                             </td>
                         </tr>
                     }

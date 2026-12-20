@@ -1,55 +1,20 @@
 ﻿@using Stayora.Dtos.CategoryDtos
-@using Stayora.Models.Admin
 @model CreateCategoryDto
 @{
-    ViewData["Title"] = "Yeni Kategori";
-    ViewData["Subtitle"] = "Konaklamaları gruplamak için yeni bir kategori oluşturun.";
+    ViewData["Title"] = L["Category.CreateTitle"].Value;
+    ViewData["Subtitle"] = L["Category.CreateSubtitle"].Value;
     Layout = "_AdminLayout";
 }
 
 <div class="card st-form-card">
     <form asp-action="CreateCategory" method="post">
         <div class="card-body p-4">
-
-            <div class="mb-4">
-                <label asp-for="CategoryName" class="form-label fw-semibold">Kategori adı <span class="text-danger">*</span></label>
-                <input asp-for="CategoryName" class="form-control" placeholder="Örn. Sahil Kenarı" autocomplete="off" />
-                <span asp-validation-for="CategoryName"></span>
-            </div>
-
-            <div class="mb-4">
-                <label asp-for="Description" class="form-label fw-semibold">Açıklama</label>
-                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Örn. Denize yürüme mesafesinde, manzaralı konaklamalar."></textarea>
-                <span asp-validation-for="Description"></span>
-            </div>
-
-            <fieldset class="mb-4">
-                <legend class="form-label fw-semibold fs-6">İkon <span class="text-danger">*</span></legend>
-                <div class="st-icon-grid">
-                    @foreach (var icon in CategoryIcons.All)
-                    {
-                        <div>
-                            <input type="radio" asp-for="Icon" value="@icon.Key" id="icon-@icon.Key" class="btn-check" />
-                            <label class="st-icon-option" for="icon-@icon.Key">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(icon.Svg)</svg>
-                                <span>@icon.Label</span>
-                            </label>
-                        </div>
-                    }
-                </div>
-                <span asp-validation-for="Icon"></span>
-            </fieldset>
-
-            <div class="form-check form-switch">
-                <input asp-for="IsActive" class="form-check-input" role="switch" />
-                <label asp-for="IsActive" class="form-check-label">Kategori aktif (sitede görünsün)</label>
-            </div>
-
+            <partial name="_CategoryFields" model="Model" />
         </div>
 
         <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
-            <a asp-action="CategoryList" class="btn btn-light">Vazgeç</a>
-            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="CategoryList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.Save"]</button>
         </div>
     </form>
 </div>

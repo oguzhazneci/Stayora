@@ -21,7 +21,7 @@ public class CategoryService : ICategoryService
 
     public async Task<List<ResultCategoryDto>> GetAllCategoriesAsync()
     {
-        var values = await _categoryCollection.Find(x => true).ToListAsync();
+        var values = await _categoryCollection.Find(x => true).SortBy(x => x.CategoryName.Tr).ToListAsync();
         return _mapper.Map<List<ResultCategoryDto>>(values);
     }
 

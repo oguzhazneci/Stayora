@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Test.Hello" xml:space="preserve">
+    <value>Ciao</value>
+  </data>
+	<data name="Language.Select" xml:space="preserve">
+    <value>Seleziona la lingua</value>
+  </data>
+	<data name="Brand.AdminTitle" xml:space="preserve"><value>Stayora Amministrazione</value></data>
+	<data name="Brand.AdminPanel" xml:space="preserve"><value>Pannello di amministrazione</value></data>
+	<data name="Nav.AriaLabel" xml:space="preserve"><value>Menu di amministrazione</value></data>
+	<data name="Nav.OpenMenu" xml:space="preserve"><value>Apri il menu</value></data>
+	<data name="Nav.CloseMenu" xml:space="preserve"><value>Chiudi il menu</value></data>
+	<data name="Nav.General" xml:space="preserve"><value>Generale</value></data>
+	<data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+	<data name="Nav.Accommodation" xml:space="preserve"><value>Gestione alloggi</value></data>
+	<data name="Nav.Categories" xml:space="preserve"><value>Categorie</value></data>
+	<data name="Nav.Districts" xml:space="preserve"><value>Quartieri</value></data>
+	<data name="Nav.Guests" xml:space="preserve"><value>Ospiti</value></data>
+	<data name="Nav.Reviews" xml:space="preserve"><value>Recensioni</value></data>
+	<data name="Topbar.ViewSite" xml:space="preserve"><value>Visualizza il sito</value></data>
+	<data name="Common.OpensInNewTab" xml:space="preserve"><value>(si apre in una nuova scheda)</value></data>
+	<data name="Common.Close" xml:space="preserve"><value>Chiudi</value></data>
+	<data name="Common.Cancel" xml:space="preserve"><value>Annulla</value></data>
+	<data name="Common.Delete" xml:space="preserve"><value>Elimina</value></data>
+	<data name="Delete.Title" xml:space="preserve"><value>Conferma eliminazione</value></data>
+	<data name="Delete.Message" xml:space="preserve"><value>“{0}” verrà eliminato definitivamente.</value></data>
+	<data name="Delete.Irreversible" xml:space="preserve"><value>Questa operazione non può essere annullata.</value></data>
+	<data name="Account.LoginTitle" xml:space="preserve"><value>Accesso</value></data>
+	<data name="Account.Headline" xml:space="preserve"><value>Gestisci i tuoi alloggi a Milano da un unico pannello.</value></data>
+	<data name="Account.Lead" xml:space="preserve"><value>Alloggi, prenotazioni e recensioni degli ospiti in un unico posto.</value></data>
+	<data name="Account.Heading" xml:space="preserve"><value>Accesso amministratore</value></data>
+	<data name="Account.Intro" xml:space="preserve"><value>Accedi con il tuo account per continuare.</value></data>
+	<data name="Account.UserName" xml:space="preserve"><value>Nome utente</value></data>
+	<data name="Account.Password" xml:space="preserve"><value>Password</value></data>
+	<data name="Account.Submit" xml:space="preserve"><value>Accedi</value></data>
+	<data name="Account.Logout" xml:space="preserve"><value>Esci</value></data>
+	<data name="Account.InvalidCredentials" xml:space="preserve"><value>Nome utente o password non corretti.</value></data>
+	<data name="Account.LoggedOut" xml:space="preserve"><value>Sei uscito dal tuo account.</value></data>
+	<data name="Account.TooManyAttempts" xml:space="preserve"><value>Troppi tentativi di accesso. Attendi qualche istante e riprova.</value></data>
+	<data name="Validation.UserNameRequired" xml:space="preserve"><value>Inserisci il nome utente.</value></data>
+	<data name="Validation.UserNameLength" xml:space="preserve"><value>Il nome utente può contenere al massimo {1} caratteri.</value></data>
+	<data name="Validation.PasswordRequired" xml:space="preserve"><value>Inserisci la password.</value></data>
+	<data name="Validation.PasswordLength" xml:space="preserve"><value>La password può contenere al massimo {1} caratteri.</value></data>
+	<data name="Common.Active" xml:space="preserve"><value>Attivo</value></data>
+	<data name="Common.Passive" xml:space="preserve"><value>Inattivo</value></data>
+	<data name="Common.Edit" xml:space="preserve"><value>Modifica</value></data>
+	<data name="Common.Actions" xml:space="preserve"><value>Azioni</value></data>
+	<data name="Common.Description" xml:space="preserve"><value>Descrizione</value></data>
+	<data name="Common.Status" xml:space="preserve"><value>Stato</value></data>
+	<data name="Common.Milan" xml:space="preserve"><value>Milano</value></data>
+	<data name="Common.RecordCount.One" xml:space="preserve"><value>{0} elemento</value></data>
+	<data name="Common.RecordCount.Other" xml:space="preserve"><value>{0} elementi</value></data>
+	<data name="Dashboard.GoodMorning" xml:space="preserve"><value>Buongiorno</value></data>
+	<data name="Dashboard.GoodAfternoon" xml:space="preserve"><value>Buon pomeriggio</value></data>
+	<data name="Dashboard.GoodEvening" xml:space="preserve"><value>Buonasera</value></data>
+	<data name="Dashboard.GoodNight" xml:space="preserve"><value>Buonanotte</value></data>
+	<data name="Dashboard.Welcome" xml:space="preserve"><value>Benvenuto nel pannello di amministrazione di Stayora. Da qui puoi gestire categorie, quartieri e recensioni degli ospiti.</value></data>
+	<data name="Dashboard.CategoryCount.One" xml:space="preserve"><value>{0} categoria</value></data>
+	<data name="Dashboard.CategoryCount.Other" xml:space="preserve"><value>{0} categorie</value></data>
+	<data name="Dashboard.DistrictCount.One" xml:space="preserve"><value>{0} quartiere</value></data>
+	<data name="Dashboard.DistrictCount.Other" xml:space="preserve"><value>{0} quartieri</value></data>
+	<data name="Dashboard.AddDistrict" xml:space="preserve"><value>Aggiungi un quartiere</value></data>
+	<data name="Dashboard.ModerateReviews" xml:space="preserve"><value>Modera le recensioni</value></data>
+	<data name="Dashboard.ReviewOverview" xml:space="preserve"><value>Panoramica delle recensioni</value></data>
+	<data name="District.ListSubtitle" xml:space="preserve"><value>Quartieri con alloggi a Milano</value></data>
+	<data name="District.New" xml:space="preserve"><value>Nuovo quartiere</value></data>
+	<data name="District.EmptyTitle" xml:space="preserve"><value>Nessun quartiere ancora.</value></data>
+	<data name="District.EmptyHint" xml:space="preserve"><value>Aggiungi il primo con il pulsante “Nuovo quartiere”.</value></data>
+	<data name="District.NoDescription" xml:space="preserve"><value>Nessuna descrizione.</value></data>
+	<data name="District.Created" xml:space="preserve"><value>Il quartiere “{0}” è stato aggiunto.</value></data>
+	<data name="District.Updated" xml:space="preserve"><value>Il quartiere “{0}” è stato aggiornato.</value></data>
+	<data name="District.Deleted" xml:space="preserve"><value>Quartiere eliminato.</value></data>
+	<data name="District.NotFound" xml:space="preserve"><value>Quartiere non trovato; potrebbe essere stato eliminato.</value></data>
+	<data name="Category.ListSubtitle" xml:space="preserve"><value>Gestisci le categorie che raggruppano gli alloggi.</value></data>
+	<data name="Category.New" xml:space="preserve"><value>Nuova categoria</value></data>
+	<data name="Category.ListHeading" xml:space="preserve"><value>Elenco categorie</value></data>
+	<data name="Category.Column" xml:space="preserve"><value>Categoria</value></data>
+	<data name="Category.EmptyTitle" xml:space="preserve"><value>Nessuna categoria ancora.</value></data>
+	<data name="Category.EmptyHint" xml:space="preserve"><value>Aggiungi la prima con il pulsante “Nuova categoria”.</value></data>
+	<data name="Category.Created" xml:space="preserve"><value>La categoria “{0}” è stata aggiunta.</value></data>
+	<data name="Category.Updated" xml:space="preserve"><value>La categoria “{0}” è stata aggiornata.</value></data>
+	<data name="Category.Deleted" xml:space="preserve"><value>Categoria eliminata.</value></data>
+	<data name="Category.NotFound" xml:space="preserve"><value>Categoria non trovata; potrebbe essere stata eliminata.</value></data>
+	<data name="Category.InvalidIcon" xml:space="preserve"><value>Scegli un'icona valida dall'elenco.</value></data>
+	<data name="Review.ListSubtitle" xml:space="preserve"><value>Modera le recensioni degli ospiti: approvale, rifiutale o nascondile.</value></data>
+	<data name="Review.ListHeading" xml:space="preserve"><value>Recensioni degli ospiti</value></data>
+	<data name="Review.FilterAriaLabel" xml:space="preserve"><value>Filtro recensioni</value></data>
+	<data name="Review.Filter.All" xml:space="preserve"><value>Tutte</value></data>
+	<data name="Review.Filter.Pending" xml:space="preserve"><value>In attesa</value></data>
+	<data name="Review.Filter.Published" xml:space="preserve"><value>Pubblicate</value></data>
+	<data name="Review.Filter.Hidden" xml:space="preserve"><value>Nascoste</value></data>
+	<data name="Review.Empty" xml:space="preserve"><value>Nessuna recensione in questa vista.</value></data>
+	<data name="Review.House" xml:space="preserve"><value>Alloggio</value></data>
+	<data name="Review.User" xml:space="preserve"><value>Ospite</value></data>
+	<data name="Review.Approve" xml:space="preserve"><value>Approva</value></data>
+	<data name="Review.Reject" xml:space="preserve"><value>Rifiuta</value></data>
+	<data name="Review.Hide" xml:space="preserve"><value>Nascondi</value></data>
+	<data name="Review.Publish" xml:space="preserve"><value>Pubblica</value></data>
+	<data name="Review.Status.Hidden" xml:space="preserve"><value>Nascosta</value></data>
+	<data name="Review.Status.Published" xml:space="preserve"><value>Pubblicata</value></data>
+	<data name="Review.Status.Pending" xml:space="preserve"><value>In attesa di approvazione</value></data>
+	<data name="Review.Status.Rejected" xml:space="preserve"><value>Rifiutata</value></data>
+	<data name="Review.Status.Unknown" xml:space="preserve"><value>Sconosciuto</value></data>
+	<data name="Review.Approved" xml:space="preserve"><value>Recensione approvata.</value></data>
+	<data name="Review.Rejected" xml:space="preserve"><value>Recensione rifiutata.</value></data>
+	<data name="Review.SetPending" xml:space="preserve"><value>Recensione rimessa in attesa.</value></data>
+	<data name="Review.Published" xml:space="preserve"><value>Recensione pubblicata.</value></data>
+	<data name="Review.Hidden" xml:space="preserve"><value>Recensione nascosta.</value></data>
+	<data name="Review.Deleted" xml:space="preserve"><value>Recensione eliminata.</value></data>
+	<data name="Review.NotFound" xml:space="preserve"><value>Recensione non trovata; potrebbe essere stata eliminata.</value></data>
+	<data name="Review.Stats.Total" xml:space="preserve"><value>Recensioni totali</value></data>
+	<data name="Review.Stats.Average" xml:space="preserve"><value>Valutazione media</value></data>
+	<data name="Review.Stats.Last30Days" xml:space="preserve"><value>Ultimi 30 giorni</value></data>
+	<data name="Review.Stats.Distribution" xml:space="preserve"><value>Distribuzione delle valutazioni</value></data>
+	<data name="Review.Stats.DistributionNote" xml:space="preserve"><value>(recensioni pubblicate)</value></data>
+	<data name="Common.Save" xml:space="preserve"><value>Salva</value></data>
+	<data name="Common.SaveChanges" xml:space="preserve"><value>Salva le modifiche</value></data>
+	<data name="Common.DescriptionLength" xml:space="preserve"><value>La descrizione può contenere al massimo {1} caratteri.</value></data>
+	<data name="Translation.Hint" xml:space="preserve"><value>Il turco è obbligatorio. Se l'inglese o l'italiano restano vuoti, in quella lingua viene mostrato il testo turco.</value></data>
+	<data name="Translation.Missing" xml:space="preserve"><value>Traduzione mancante</value></data>
+	<data name="Category.CreateTitle" xml:space="preserve"><value>Nuova categoria</value></data>
+	<data name="Category.CreateSubtitle" xml:space="preserve"><value>Crea una nuova categoria per raggruppare gli alloggi.</value></data>
+	<data name="Category.EditTitle" xml:space="preserve"><value>Modifica categoria</value></data>
+	<data name="Category.EditSubtitle" xml:space="preserve"><value>Aggiorna nome, descrizione e icona della categoria.</value></data>
+	<data name="Category.Name" xml:space="preserve"><value>Nome della categoria</value></data>
+	<data name="Category.Icon" xml:space="preserve"><value>Icona</value></data>
+	<data name="Category.IsActive" xml:space="preserve"><value>Categoria attiva (visibile sul sito)</value></data>
+	<data name="Category.NameRequired" xml:space="preserve"><value>Il nome della categoria in turco è obbligatorio.</value></data>
+	<data name="Category.NameLength" xml:space="preserve"><value>Il nome della categoria può contenere al massimo {1} caratteri.</value></data>
+	<data name="Category.IconRequired" xml:space="preserve"><value>Scegli un'icona.</value></data>
+	<data name="Icon.home" xml:space="preserve"><value>Casa</value></data>
+	<data name="Icon.beach" xml:space="preserve"><value>Spiaggia</value></data>
+	<data name="Icon.mountain" xml:space="preserve"><value>Montagna</value></data>
+	<data name="Icon.city" xml:space="preserve"><value>Città</value></data>
+	<data name="Icon.forest" xml:space="preserve"><value>Bosco</value></data>
+	<data name="Icon.cabin" xml:space="preserve"><value>Baita</value></data>
+	<data name="Icon.lake" xml:space="preserve"><value>Lago</value></data>
+	<data name="Icon.luxury" xml:space="preserve"><value>Lusso</value></data>
+	<data name="Icon.historic" xml:space="preserve"><value>Storico</value></data>
+	<data name="District.CreateTitle" xml:space="preserve"><value>Nuovo quartiere</value></data>
+	<data name="District.CreateSubtitle" xml:space="preserve"><value>Aggiungi un nuovo quartiere di Milano in cui si trovano gli alloggi.</value></data>
+	<data name="District.EditTitle" xml:space="preserve"><value>Modifica quartiere</value></data>
+	<data name="District.EditSubtitle" xml:space="preserve"><value>Aggiorna i dati del quartiere.</value></data>
+	<data name="District.Name" xml:space="preserve"><value>Nome del quartiere</value></data>
+	<data name="District.ImageUrl" xml:space="preserve"><value>URL dell'immagine di copertina</value></data>
+	<data name="District.ImageUrlHint" xml:space="preserve"><value>Facoltativo. L'indirizzo deve iniziare con https://.</value></data>
+	<data name="District.IsActive" xml:space="preserve"><value>Quartiere attivo (visibile sul sito)</value></data>
+	<data name="District.NameRequired" xml:space="preserve"><value>Il nome del quartiere in turco è obbligatorio.</value></data>
+	<data name="District.NameLength" xml:space="preserve"><value>Il nome del quartiere può contenere al massimo {1} caratteri.</value></data>
+	<data name="Validation.Url" xml:space="preserve"><value>Inserisci un indirizzo valido.</value></data>
+	<data name="Validation.Https" xml:space="preserve"><value>L'indirizzo deve iniziare con https://.</value></data>
+	<data name="Validation.UrlLength" xml:space="preserve"><value>L'indirizzo può contenere al massimo {1} caratteri.</value></data>
+	<data name="Amenity.NameRequired" xml:space="preserve"><value>Il nome del servizio in turco è obbligatorio.</value></data>
+	<data name="Amenity.NameLength" xml:space="preserve"><value>Il nome del servizio può contenere al massimo {1} caratteri.</value></data>
+	<data name="Amenity.IconRequired" xml:space="preserve"><value>Scegli un'icona.</value></data>
+</root>

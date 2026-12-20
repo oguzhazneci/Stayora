@@ -1,38 +1,86 @@
 [
   {
     "key": "apartment",
-    "categoryName": "Daire",
-    "description": "Şehrin içinde, günlük yaşamın bütün ihtiyaçlarını karşılayan bağımsız daireler.",
+    "categoryName": {
+      "tr": "Daire",
+      "en": "Apartment",
+      "it": "Appartamento"
+    },
+    "description": {
+      "tr": "Şehrin içinde, günlük yaşamın bütün ihtiyaçlarını karşılayan bağımsız daireler.",
+      "en": "Self-contained apartments in the city, with everything you need for daily life.",
+      "it": "Appartamenti indipendenti in città, con tutto il necessario per la vita quotidiana."
+    },
     "icon": "home"
   },
   {
     "key": "loft",
-    "categoryName": "Loft",
-    "description": "Eski atölye ve fabrika binalarından dönüştürülmüş, yüksek tavanlı geniş yaşam alanları.",
+    "categoryName": {
+      "tr": "Loft",
+      "en": "Loft",
+      "it": "Loft"
+    },
+    "description": {
+      "tr": "Eski atölye ve fabrika binalarından dönüştürülmüş, yüksek tavanlı geniş yaşam alanları.",
+      "en": "Spacious, high-ceilinged living spaces converted from former workshops and factories.",
+      "it": "Ampi spazi abitativi dai soffitti alti, ricavati da ex laboratori e fabbriche."
+    },
     "icon": "city"
   },
   {
     "key": "penthouse",
-    "categoryName": "Çatı Katı",
-    "description": "Teraslı ve şehir manzaralı, üst katlardaki seçkin konaklamalar.",
+    "categoryName": {
+      "tr": "Çatı Katı",
+      "en": "Penthouse",
+      "it": "Attico"
+    },
+    "description": {
+      "tr": "Teraslı ve şehir manzaralı, üst katlardaki seçkin konaklamalar.",
+      "en": "Exclusive top-floor stays with terraces and city views.",
+      "it": "Soggiorni esclusivi agli ultimi piani, con terrazza e vista sulla città."
+    },
     "icon": "luxury"
   },
   {
     "key": "canal",
-    "categoryName": "Kanal Kenarı",
-    "description": "Navigli kanallarına bakan, akşamüstü yürüyüşleri için ideal evler.",
+    "categoryName": {
+      "tr": "Kanal Kenarı",
+      "en": "Canal-side",
+      "it": "Sui Navigli"
+    },
+    "description": {
+      "tr": "Navigli kanallarına bakan, akşamüstü yürüyüşleri için ideal evler.",
+      "en": "Homes overlooking the Navigli canals, ideal for evening strolls.",
+      "it": "Case affacciate sui Navigli, ideali per le passeggiate serali."
+    },
     "icon": "lake"
   },
   {
     "key": "garden",
-    "categoryName": "Bahçeli Ev",
-    "description": "Şehrin kalabalığından uzaklaşmak isteyenler için bahçeli ve sakin konutlar.",
+    "categoryName": {
+      "tr": "Bahçeli Ev",
+      "en": "Garden Home",
+      "it": "Casa con giardino"
+    },
+    "description": {
+      "tr": "Şehrin kalabalığından uzaklaşmak isteyenler için bahçeli ve sakin konutlar.",
+      "en": "Quiet homes with a garden for those who want to escape the city bustle.",
+      "it": "Case tranquille con giardino per chi vuole sfuggire al trambusto della città."
+    },
     "icon": "forest"
   },
   {
     "key": "historic",
-    "categoryName": "Tarihi Konak",
-    "description": "Yüzyıllık binalarda, özgün mimarisi korunarak yenilenmiş daireler.",
+    "categoryName": {
+      "tr": "Tarihi Konak",
+      "en": "Historic Residence",
+      "it": "Dimora storica"
+    },
+    "description": {
+      "tr": "Yüzyıllık binalarda, özgün mimarisi korunarak yenilenmiş daireler.",
+      "en": "Apartments in century-old buildings, renovated while preserving their original architecture.",
+      "it": "Appartamenti in edifici secolari, ristrutturati preservandone l'architettura originale."
+    },
     "icon": "historic"
   }
 ]

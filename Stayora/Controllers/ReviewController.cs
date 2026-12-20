@@ -7,59 +7,24 @@ using Stayora.Services.Abstract;
 
 namespace Stayora.Controllers;
 
-public class ReviewController : AdminBaseController
+public class ReviewController(IReviewService reviewService) : AdminBaseController
 {
-    private const string NotFoundMessage = "Yorum bulunamadı; silinmiş olabilir.";
-
-    private readonly IReviewService _reviewService;
-
-    public ReviewController(IReviewService reviewService)
-    {
-        _reviewService = reviewService;
-    }
-
     public async Task<IActionResult> ReviewList(ReviewFilter filter = ReviewFilter.All)
     {
-        // ?filter=7 gibi tanımsız değerler "Tümü"ne düşer
-        if (!Enum.IsDefined(filter))
-        {
-            filter = ReviewFilter.All;
-        }
-
-        var reviews = await _reviewService.GetAllReviewsAsync(filter);
-        return View(new ReviewListViewModel(filter, reviews));
+        if (!Enum.IsDefined(filter)) filter = ReviewFilter.All;
+        return View(new ReviewListViewModel(filter, await reviewService.GetAllReviewsAsync(filter)));
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ChangeStatus(string id, ReviewStatus status, ReviewFilter returnFilter)
     {
-        if (!ObjectId.TryParse(id, out _))
-        {
-            return NotFound();
-        }
+        if (!ObjectId.TryParse(id, out _)) return NotFound();
+        if (!Enum.IsDefined(status)) return BadRequest();
 
-        // Formdaki gizli alan değiştirilip tanımsız bir değer gönderilirse
-        if (!Enum.IsDefined(status))
-        {
-            return BadRequest();
-        }
-
-        var changed = await _reviewService.SetStatusAsync(id, status);
-        if (changed)
-        {
-            TempData["Success"] = status switch
-            {
-                ReviewStatus.Approved => "Yorum onaylandı.",
-                ReviewStatus.Rejected => "Yorum reddedildi.",
-                _ => "Yorum onay beklemeye alındı."
-            };
-        }
-        else
-        {
-            TempData["Error"] = NotFoundMessage;
-        }
-
+        var changed = await reviewService.SetStatusAsync(id, status);
+        var successKey = status switch { ReviewStatus.Approved => "Review.Approved", ReviewStatus.Rejected => "Review.Rejected", _ => "Review.SetPending" };
+        Notify(changed, successKey, "Review.NotFound");
         return BackToList(returnFilter);
     }
 
@@ -67,21 +32,10 @@ public class ReviewController : AdminBaseController
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ChangeVisibility(string id, bool isActive, ReviewFilter returnFilter)
     {
-        if (!ObjectId.TryParse(id, out _))
-        {
-            return NotFound();
-        }
+        if (!ObjectId.TryParse(id, out _)) return NotFound();
 
-        var changed = await _reviewService.SetActiveAsync(id, isActive);
-        if (changed)
-        {
-            TempData["Success"] = isActive ? "Yorum yayına alındı." : "Yorum gizlendi.";
-        }
-        else
-        {
-            TempData["Error"] = NotFoundMessage;
-        }
-
+        var changed = await reviewService.SetActiveAsync(id, isActive);
+        Notify(changed, isActive ? "Review.Published" : "Review.Hidden", "Review.NotFound");
         return BackToList(returnFilter);
     }
 
@@ -89,32 +43,12 @@ public class ReviewController : AdminBaseController
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteReview(string id, ReviewFilter returnFilter)
     {
-        if (!ObjectId.TryParse(id, out _))
-        {
-            return NotFound();
-        }
+        if (!ObjectId.TryParse(id, out _)) return NotFound();
 
-        var deleted = await _reviewService.DeleteReviewAsync(id);
-        if (deleted)
-        {
-            TempData["Success"] = "Yorum silindi.";
-        }
-        else
-        {
-            TempData["Error"] = NotFoundMessage;
-        }
-
+        var deleted = await reviewService.DeleteReviewAsync(id);
+        Notify(deleted, "Review.Deleted", "Review.NotFound");
         return BackToList(returnFilter);
     }
 
-    // İşlemden sonra kullanıcının bulunduğu sekmeye dön
-    private IActionResult BackToList(ReviewFilter returnFilter)
-    {
-        if (!Enum.IsDefined(returnFilter))
-        {
-            returnFilter = ReviewFilter.All;
-        }
-
-        return RedirectToAction(nameof(ReviewList), new { filter = returnFilter });
-    }
+    private RedirectToActionResult BackToList(ReviewFilter returnFilter) => RedirectToAction(nameof(ReviewList), new { filter = Enum.IsDefined(returnFilter) ? returnFilter : ReviewFilter.All });
 }

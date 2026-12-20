@@ -4,16 +4,16 @@
         <div class="modal-content">
             <form method="post" asp-antiforgery="true">
                 <div class="modal-header">
-                    <h2 class="modal-title fs-5" id="deleteConfirmTitle">Silme onayı</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                    <h2 class="modal-title fs-5" id="deleteConfirmTitle">@L["Delete.Title"]</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Common.Close"]"></button>
                 </div>
                 <div class="modal-body">
-                    <p class="mb-1">“<strong data-delete-name></strong>” kalıcı olarak silinecek.</p>
-                    <p class="text-body-secondary mb-0">Bu işlem geri alınamaz.</p>
+                    <p class="mb-1">@Html.Raw(string.Format(L["Delete.Message"].Value, "<strong data-delete-name></strong>"))</p>
+                    <p class="text-body-secondary mb-0">@L["Delete.Irreversible"]</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Vazgeç</button>
-                    <button type="submit" class="btn btn-danger">Sil</button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">@L["Common.Cancel"]</button>
+                    <button type="submit" class="btn btn-danger">@L["Common.Delete"]</button>
                 </div>
             </form>
         </div>

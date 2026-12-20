@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Localization;
+using Microsoft.Extensions.Localization;
+using Stayora;
 using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -47,11 +50,18 @@ builder.Services.AddRateLimiter(options =>
         if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter)) context.HttpContext.Response.Headers.RetryAfter = ((int)retryAfter.TotalSeconds).ToString();
         context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>().LogWarning("Login rate limit exceeded.");
         context.HttpContext.Response.ContentType = "text/plain; charset=utf-8";
-        await context.HttpContext.Response.WriteAsync("Çok fazla giriş denemesi yapıldı. Lütfen biraz bekleyip tekrar deneyin.", cancellationToken);
+        await context.HttpContext.Response.WriteAsync(context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>()["Account.TooManyAttempts"], cancellationToken);
     };
 });
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    string[] cultures = ["tr", "en", "it"];
+    options.SetDefaultCulture("tr").AddSupportedCultures(cultures).AddSupportedUICultures(cultures);
+    options.RequestCultureProviders = [new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()];
+});
+builder.Services.AddControllersWithViews().AddDataAnnotationsLocalization(options => options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 
 var app = builder.Build();
 
@@ -68,6 +78,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization();
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();

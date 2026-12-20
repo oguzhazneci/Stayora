@@ -4,16 +4,16 @@
 @using Stayora.ViewComponents
 @model ReviewListViewModel
 @{
-    ViewData["Title"] = "Yorumlar";
-    ViewData["Subtitle"] = "Misafir yorumlarını denetleyin: onaylayın, reddedin ya da gizleyin.";
+    ViewData["Title"] = L["Nav.Reviews"].Value;
+    ViewData["Subtitle"] = L["Review.ListSubtitle"].Value;
     Layout = "_AdminLayout";
 
-    var tabs = new (ReviewFilter Filter, string Label)[]
+    var tabs = new (ReviewFilter Filter, string LabelKey)[]
     {
-        (ReviewFilter.All, "Tümü"),
-        (ReviewFilter.Pending, "Onay bekleyen"),
-        (ReviewFilter.Published, "Yayında"),
-        (ReviewFilter.Hidden, "Gizli")
+        (ReviewFilter.All, "Review.Filter.All"),
+        (ReviewFilter.Pending, "Review.Filter.Pending"),
+        (ReviewFilter.Published, "Review.Filter.Published"),
+        (ReviewFilter.Hidden, "Review.Filter.Hidden")
     };
 }
 
@@ -21,14 +21,12 @@
 
 <div class="card">
     <div class="card-header bg-transparent py-3 px-4">
-        <h2 class="h6 mb-3">Misafir yorumları</h2>
-        <nav class="st-tabs" aria-label="Yorum süzgeci">
+        <h2 class="h6 mb-3">@L["Review.ListHeading"]</h2>
+        <nav class="st-tabs" aria-label="@L["Review.FilterAriaLabel"]">
             @foreach (var tab in tabs)
             {
                 var isCurrent = tab.Filter == Model.Filter;
-                <a class="st-tab @(isCurrent ? "active" : null)"
-                   asp-action="ReviewList" asp-route-filter="@tab.Filter"
-                   aria-current="@(isCurrent ? "page" : null)">@tab.Label</a>
+                <a class="st-tab @(isCurrent ? "active" : null)" asp-action="ReviewList" asp-route-filter="@tab.Filter" aria-current="@(isCurrent ? "page" : null)">@L[tab.LabelKey]</a>
             }
         </nav>
     </div>
@@ -36,7 +34,7 @@
     @if (Model.Reviews.Count == 0)
     {
         <div class="st-empty">
-            <p class="mb-0 text-body-secondary">Bu görünümde yorum yok.</p>
+            <p class="mb-0 text-body-secondary">@L["Review.Empty"]</p>
         </div>
     }
     else
@@ -58,14 +56,14 @@
                             </span>
                             <span class="small fw-semibold">@item.Rating/5</span>
                         </div>
-                        <span class="st-badge @status.CssClass">@status.Label</span>
+                        <span class="st-badge @status.CssClass">@L[status.LabelKey]</span>
                     </div>
 
                     <p class="st-review-text mb-2">@item.Comment</p>
 
                     <div class="st-review-meta">
-                        Konaklama: <code>@item.HouseId</code>
-                        · Kullanıcı: <code>@item.AppUserId</code>
+                        @L["Review.House"]: <code>@item.HouseId</code>
+                        · @L["Review.User"]: <code>@item.AppUserId</code>
                         · @ReviewDisplay.Date(item.CreatedDate)
                     </div>
 
@@ -74,29 +72,24 @@
                         {
                             <form asp-action="ChangeStatus" asp-route-id="@item.ReviewId" asp-route-returnFilter="@Model.Filter" method="post">
                                 <input type="hidden" name="status" value="@ReviewStatus.Approved" />
-                                <button type="submit" class="btn btn-sm btn-primary">Onayla</button>
+                                <button type="submit" class="btn btn-sm btn-primary">@L["Review.Approve"]</button>
                             </form>
                         }
                         @if (item.Status == ReviewStatus.Pending)
                         {
                             <form asp-action="ChangeStatus" asp-route-id="@item.ReviewId" asp-route-returnFilter="@Model.Filter" method="post">
                                 <input type="hidden" name="status" value="@ReviewStatus.Rejected" />
-                                <button type="submit" class="btn btn-sm btn-outline-danger">Reddet</button>
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@L["Review.Reject"]</button>
                             </form>
                         }
                         @if (item.Status == ReviewStatus.Approved)
                         {
                             <form asp-action="ChangeVisibility" asp-route-id="@item.ReviewId" asp-route-returnFilter="@Model.Filter" method="post">
                                 <input type="hidden" name="isActive" value="@(item.IsActive ? "false" : "true")" />
-                                <button type="submit" class="btn btn-sm btn-outline-primary">@(item.IsActive ? "Gizle" : "Yayına al")</button>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">@(item.IsActive ? L["Review.Hide"] : L["Review.Publish"])</button>
                             </form>
                         }
-                        <button type="button" class="btn btn-sm btn-outline-danger ms-auto"
-                                data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
-                                data-delete-url="@Url.Action("DeleteReview", new { id = item.ReviewId, returnFilter = Model.Filter })"
-                                data-delete-name="@excerpt">
-                            Sil
-                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger ms-auto" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal" data-delete-url="@Url.Action("DeleteReview", new { id = item.ReviewId, returnFilter = Model.Filter })" data-delete-name="@excerpt">@L["Common.Delete"]</button>
                     </div>
                 </li>
             }

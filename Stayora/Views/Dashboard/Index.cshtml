@@ -2,7 +2,7 @@
 @using Stayora.ViewComponents
 @model DashboardViewModel
 @{
-    ViewData["Title"] = "Panel";
+    ViewData["Title"] = L["Nav.Dashboard"].Value;
     ViewData["HidePageHeader"] = true;
     Layout = "_AdminLayout";
 }
@@ -18,20 +18,20 @@
 
     <div class="st-hero-content">
         <p class="st-hero-date">@Model.DateText</p>
-        <h1 class="st-hero-title" id="heroTitle">@Model.Greeting</h1>
-        <p class="mb-0">Stayora yönetim paneline hoş geldiniz. Kategorileri, bölgeleri ve misafir yorumlarını buradan yönetebilirsiniz.</p>
+        <h1 class="st-hero-title" id="heroTitle">@L[Model.GreetingKey]</h1>
+        <p class="mb-0">@L["Dashboard.Welcome"]</p>
 
         <div class="st-hero-pills">
-            <span>@Model.CategoryCount kategori</span>
-            <span>@Model.DistrictCount bölge</span>
+            <span>@L.Plural("Dashboard.CategoryCount", Model.CategoryCount)</span>
+            <span>@L.Plural("Dashboard.DistrictCount", Model.DistrictCount)</span>
         </div>
 
         <div class="st-hero-actions">
-            <a class="btn btn-light" asp-controller="District" asp-action="CreateDistrict">Yeni bölge ekle</a>
-            <a class="btn btn-outline-light" asp-controller="Review" asp-action="ReviewList" asp-route-filter="Pending">Yorumları denetle</a>
+            <a class="btn btn-light" asp-controller="District" asp-action="CreateDistrict">@L["Dashboard.AddDistrict"]</a>
+            <a class="btn btn-outline-light" asp-controller="Review" asp-action="ReviewList" asp-route-filter="Pending">@L["Dashboard.ModerateReviews"]</a>
         </div>
     </div>
 </section>
 
-<h2 class="h5 mb-3">Yorumlara genel bakış</h2>
+<h2 class="h5 mb-3">@L["Dashboard.ReviewOverview"]</h2>
 @await Component.InvokeAsync(typeof(ReviewStatisticsViewComponent))

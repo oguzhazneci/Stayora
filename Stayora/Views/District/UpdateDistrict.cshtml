@@ -1,43 +1,22 @@
 ﻿@using Stayora.Dtos.DistrictDtos
 @model UpdateDistrictDto
 @{
-    ViewData["Title"] = "Bölgeyi Düzenle";
-    ViewData["Subtitle"] = "Bölge bilgilerini güncelleyin.";
+    ViewData["Title"] = L["District.EditTitle"].Value;
+    ViewData["Subtitle"] = L["District.EditSubtitle"].Value;
     Layout = "_AdminLayout";
 }
 
 <div class="card st-form-card">
     <form asp-action="UpdateDistrict" method="post">
         <input type="hidden" asp-for="DistrictId" />
+
         <div class="card-body p-4">
-            <div class="mb-4">
-                <label asp-for="DistrictName" class="form-label fw-semibold">Bölge adı <span class="text-danger">*</span></label>
-                <input asp-for="DistrictName" class="form-control" placeholder="Örn. Brera" autocomplete="off" />
-                <span asp-validation-for="DistrictName"></span>
-            </div>
-
-            <div class="mb-4">
-                <label asp-for="Description" class="form-label fw-semibold">Açıklama</label>
-                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Bölgeyi misafirlere kısaca tanıtın."></textarea>
-                <span asp-validation-for="Description"></span>
-            </div>
-
-            <div class="mb-4">
-                <label asp-for="ImageUrl" class="form-label fw-semibold">Kapak görseli adresi</label>
-                <input asp-for="ImageUrl" type="url" class="form-control" placeholder="https://..." autocomplete="off" />
-                <div class="form-text">İsteğe bağlı. Adres https:// ile başlamalı.</div>
-                <span asp-validation-for="ImageUrl"></span>
-            </div>
-
-            <div class="form-check form-switch">
-                <input asp-for="IsActive" class="form-check-input" role="switch" />
-                <label asp-for="IsActive" class="form-check-label">Bölge aktif (sitede görünsün)</label>
-            </div>
+            <partial name="_DistrictFields" model="Model" />
         </div>
 
         <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
-            <a asp-action="DistrictList" class="btn btn-light">Vazgeç</a>
-            <button type="submit" class="btn btn-primary">Değişiklikleri kaydet</button>
+            <a asp-action="DistrictList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.SaveChanges"]</button>
         </div>
     </form>
 </div>

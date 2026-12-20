@@ -1,62 +1,110 @@
 ﻿[
   {
     "key": "wifi",
-    "amenityName": "Wi-Fi",
+    "amenityName": {
+      "tr": "Wi-Fi",
+      "en": "Wi-Fi",
+      "it": "Wi-Fi"
+    },
     "icon": "wifi"
   },
   {
     "key": "air-conditioning",
-    "amenityName": "Klima",
+    "amenityName": {
+      "tr": "Klima",
+      "en": "Air conditioning",
+      "it": "Aria condizionata"
+    },
     "icon": "ac"
   },
   {
     "key": "kitchen",
-    "amenityName": "Mutfak",
+    "amenityName": {
+      "tr": "Mutfak",
+      "en": "Kitchen",
+      "it": "Cucina"
+    },
     "icon": "kitchen"
   },
   {
     "key": "washer",
-    "amenityName": "Çamaşır makinesi",
+    "amenityName": {
+      "tr": "Çamaşır makinesi",
+      "en": "Washing machine",
+      "it": "Lavatrice"
+    },
     "icon": "washer"
   },
   {
     "key": "workspace",
-    "amenityName": "Çalışma alanı",
+    "amenityName": {
+      "tr": "Çalışma alanı",
+      "en": "Workspace",
+      "it": "Spazio di lavoro"
+    },
     "icon": "workspace"
   },
   {
     "key": "tv",
-    "amenityName": "Televizyon",
+    "amenityName": {
+      "tr": "Televizyon",
+      "en": "TV",
+      "it": "TV"
+    },
     "icon": "tv"
   },
   {
     "key": "balcony",
-    "amenityName": "Balkon",
+    "amenityName": {
+      "tr": "Balkon",
+      "en": "Balcony",
+      "it": "Balcone"
+    },
     "icon": "balcony"
   },
   {
     "key": "elevator",
-    "amenityName": "Asansör",
+    "amenityName": {
+      "tr": "Asansör",
+      "en": "Lift",
+      "it": "Ascensore"
+    },
     "icon": "elevator"
   },
   {
     "key": "parking",
-    "amenityName": "Otopark",
+    "amenityName": {
+      "tr": "Otopark",
+      "en": "Parking",
+      "it": "Parcheggio"
+    },
     "icon": "parking"
   },
   {
     "key": "heating",
-    "amenityName": "Isıtma",
+    "amenityName": {
+      "tr": "Isıtma",
+      "en": "Heating",
+      "it": "Riscaldamento"
+    },
     "icon": "heating"
   },
   {
     "key": "coffee-machine",
-    "amenityName": "Kahve makinesi",
+    "amenityName": {
+      "tr": "Kahve makinesi",
+      "en": "Coffee machine",
+      "it": "Macchina del caffè"
+    },
     "icon": "coffee"
   },
   {
     "key": "pet-friendly",
-    "amenityName": "Evcil hayvan dostu",
+    "amenityName": {
+      "tr": "Evcil hayvan dostu",
+      "en": "Pet-friendly",
+      "it": "Animali ammessi"
+    },
     "icon": "pets"
   }
 ]

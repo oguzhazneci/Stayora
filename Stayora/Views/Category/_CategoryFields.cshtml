@@ -1,0 +1,74 @@
+﻿@using Stayora.Dtos.CategoryDtos
+@using Stayora.Models.Admin
+@model CreateCategoryDto
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Category.Name"] <span class="text-danger">*</span></legend>
+    <div class="st-lang-fields">
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="CategoryNameTr">TR</label>
+                <input asp-for="CategoryNameTr" class="form-control" lang="tr" autocomplete="off" />
+            </div>
+            <span asp-validation-for="CategoryNameTr"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="CategoryNameEn">EN</label>
+                <input asp-for="CategoryNameEn" class="form-control" lang="en" autocomplete="off" />
+            </div>
+            <span asp-validation-for="CategoryNameEn"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="CategoryNameIt">IT</label>
+                <input asp-for="CategoryNameIt" class="form-control" lang="it" autocomplete="off" />
+            </div>
+            <span asp-validation-for="CategoryNameIt"></span>
+        </div>
+    </div>
+    <div class="form-text">@L["Translation.Hint"]</div>
+</fieldset>
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Common.Description"]</legend>
+    <div class="st-lang-fields is-stacked">
+        <div>
+            <label asp-for="DescriptionTr" class="form-label small text-body-secondary mb-1">TR</label>
+            <textarea asp-for="DescriptionTr" class="form-control" rows="2" lang="tr"></textarea>
+            <span asp-validation-for="DescriptionTr"></span>
+        </div>
+        <div>
+            <label asp-for="DescriptionEn" class="form-label small text-body-secondary mb-1">EN</label>
+            <textarea asp-for="DescriptionEn" class="form-control" rows="2" lang="en"></textarea>
+            <span asp-validation-for="DescriptionEn"></span>
+        </div>
+        <div>
+            <label asp-for="DescriptionIt" class="form-label small text-body-secondary mb-1">IT</label>
+            <textarea asp-for="DescriptionIt" class="form-control" rows="2" lang="it"></textarea>
+            <span asp-validation-for="DescriptionIt"></span>
+        </div>
+    </div>
+</fieldset>
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Category.Icon"] <span class="text-danger">*</span></legend>
+    <div class="st-icon-grid">
+        @foreach (var icon in CategoryIcons.All)
+        {
+            <div>
+                <input type="radio" asp-for="Icon" value="@icon.Key" id="icon-@icon.Key" class="btn-check" />
+                <label class="st-icon-option" for="icon-@icon.Key">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(icon.Svg)</svg>
+                    <span>@L[$"Icon.{icon.Key}"]</span>
+                </label>
+            </div>
+        }
+    </div>
+    <span asp-validation-for="Icon"></span>
+</fieldset>
+
+<div class="form-check form-switch">
+    <input asp-for="IsActive" class="form-check-input" role="switch" />
+    <label asp-for="IsActive" class="form-check-label">@L["Category.IsActive"]</label>
+</div>

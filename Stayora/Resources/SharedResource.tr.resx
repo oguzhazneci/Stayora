@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Test.Hello" xml:space="preserve">
+    <value>Merhaba</value>
+	</data>
+	<data name="Language.Select" xml:space="preserve">
+    <value>Dil seçin</value>
+  </data>
+	<data name="Brand.AdminTitle" xml:space="preserve"><value>Stayora Yönetim</value></data>
+	<data name="Brand.AdminPanel" xml:space="preserve"><value>Yönetim Paneli</value></data>
+	<data name="Nav.AriaLabel" xml:space="preserve"><value>Yönetim menüsü</value></data>
+	<data name="Nav.OpenMenu" xml:space="preserve"><value>Menüyü aç</value></data>
+	<data name="Nav.CloseMenu" xml:space="preserve"><value>Menüyü kapat</value></data>
+	<data name="Nav.General" xml:space="preserve"><value>Genel</value></data>
+	<data name="Nav.Dashboard" xml:space="preserve"><value>Panel</value></data>
+	<data name="Nav.Accommodation" xml:space="preserve"><value>Konaklama Yönetimi</value></data>
+	<data name="Nav.Categories" xml:space="preserve"><value>Kategoriler</value></data>
+	<data name="Nav.Districts" xml:space="preserve"><value>Bölgeler</value></data>
+	<data name="Nav.Guests" xml:space="preserve"><value>Misafirler</value></data>
+	<data name="Nav.Reviews" xml:space="preserve"><value>Yorumlar</value></data>
+	<data name="Topbar.ViewSite" xml:space="preserve"><value>Siteyi görüntüle</value></data>
+	<data name="Common.OpensInNewTab" xml:space="preserve"><value>(yeni sekmede açılır)</value></data>
+	<data name="Common.Close" xml:space="preserve"><value>Kapat</value></data>
+	<data name="Common.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+	<data name="Common.Delete" xml:space="preserve"><value>Sil</value></data>
+	<data name="Delete.Title" xml:space="preserve"><value>Silme onayı</value></data>
+	<data name="Delete.Message" xml:space="preserve"><value>“{0}” kalıcı olarak silinecek.</value></data>
+	<data name="Delete.Irreversible" xml:space="preserve"><value>Bu işlem geri alınamaz.</value></data>
+	<data name="Account.LoginTitle" xml:space="preserve"><value>Giriş</value></data>
+	<data name="Account.Headline" xml:space="preserve"><value>Milano'daki konaklamalarınızı tek panelden yönetin.</value></data>
+	<data name="Account.Lead" xml:space="preserve"><value>Konaklamalar, rezervasyonlar ve misafir yorumları bir arada.</value></data>
+	<data name="Account.Heading" xml:space="preserve"><value>Yönetici girişi</value></data>
+	<data name="Account.Intro" xml:space="preserve"><value>Devam etmek için hesabınızla giriş yapın.</value></data>
+	<data name="Account.UserName" xml:space="preserve"><value>Kullanıcı adı</value></data>
+	<data name="Account.Password" xml:space="preserve"><value>Şifre</value></data>
+	<data name="Account.Submit" xml:space="preserve"><value>Giriş yap</value></data>
+	<data name="Account.Logout" xml:space="preserve"><value>Çıkış</value></data>
+	<data name="Account.InvalidCredentials" xml:space="preserve"><value>Kullanıcı adı veya şifre hatalı.</value></data>
+	<data name="Account.LoggedOut" xml:space="preserve"><value>Oturumunuz kapatıldı.</value></data>
+	<data name="Account.TooManyAttempts" xml:space="preserve"><value>Çok fazla giriş denemesi yapıldı. Lütfen biraz bekleyip tekrar deneyin.</value></data>
+	<data name="Validation.UserNameRequired" xml:space="preserve"><value>Kullanıcı adını girin.</value></data>
+	<data name="Validation.UserNameLength" xml:space="preserve"><value>Kullanıcı adı en fazla {1} karakter olabilir.</value></data>
+	<data name="Validation.PasswordRequired" xml:space="preserve"><value>Şifrenizi girin.</value></data>
+	<data name="Validation.PasswordLength" xml:space="preserve"><value>Şifre en fazla {1} karakter olabilir.</value></data>
+	<data name="Common.Active" xml:space="preserve"><value>Aktif</value></data>
+	<data name="Common.Passive" xml:space="preserve"><value>Pasif</value></data>
+	<data name="Common.Edit" xml:space="preserve"><value>Düzenle</value></data>
+	<data name="Common.Actions" xml:space="preserve"><value>İşlemler</value></data>
+	<data name="Common.Description" xml:space="preserve"><value>Açıklama</value></data>
+	<data name="Common.Status" xml:space="preserve"><value>Durum</value></data>
+	<data name="Common.Milan" xml:space="preserve"><value>Milano</value></data>
+	<data name="Common.RecordCount.One" xml:space="preserve"><value>{0} kayıt</value></data>
+	<data name="Common.RecordCount.Other" xml:space="preserve"><value>{0} kayıt</value></data>
+	<data name="Dashboard.GoodMorning" xml:space="preserve"><value>Günaydın</value></data>
+	<data name="Dashboard.GoodAfternoon" xml:space="preserve"><value>İyi günler</value></data>
+	<data name="Dashboard.GoodEvening" xml:space="preserve"><value>İyi akşamlar</value></data>
+	<data name="Dashboard.GoodNight" xml:space="preserve"><value>İyi geceler</value></data>
+	<data name="Dashboard.Welcome" xml:space="preserve"><value>Stayora yönetim paneline hoş geldiniz. Kategorileri, bölgeleri ve misafir yorumlarını buradan yönetebilirsiniz.</value></data>
+	<data name="Dashboard.CategoryCount.One" xml:space="preserve"><value>{0} kategori</value></data>
+	<data name="Dashboard.CategoryCount.Other" xml:space="preserve"><value>{0} kategori</value></data>
+	<data name="Dashboard.DistrictCount.One" xml:space="preserve"><value>{0} bölge</value></data>
+	<data name="Dashboard.DistrictCount.Other" xml:space="preserve"><value>{0} bölge</value></data>
+	<data name="Dashboard.AddDistrict" xml:space="preserve"><value>Yeni bölge ekle</value></data>
+	<data name="Dashboard.ModerateReviews" xml:space="preserve"><value>Yorumları denetle</value></data>
+	<data name="Dashboard.ReviewOverview" xml:space="preserve"><value>Yorumlara genel bakış</value></data>
+	<data name="District.ListSubtitle" xml:space="preserve"><value>Milano'daki konaklama bölgeleri</value></data>
+	<data name="District.New" xml:space="preserve"><value>Yeni bölge</value></data>
+	<data name="District.EmptyTitle" xml:space="preserve"><value>Henüz bölge eklenmemiş.</value></data>
+	<data name="District.EmptyHint" xml:space="preserve"><value>İlk bölgeyi “Yeni bölge” düğmesiyle ekleyebilirsiniz.</value></data>
+	<data name="District.NoDescription" xml:space="preserve"><value>Açıklama eklenmemiş.</value></data>
+	<data name="District.Created" xml:space="preserve"><value>“{0}” bölgesi eklendi.</value></data>
+	<data name="District.Updated" xml:space="preserve"><value>“{0}” bölgesi güncellendi.</value></data>
+	<data name="District.Deleted" xml:space="preserve"><value>Bölge silindi.</value></data>
+	<data name="District.NotFound" xml:space="preserve"><value>Bölge bulunamadı; silinmiş olabilir.</value></data>
+	<data name="Category.ListSubtitle" xml:space="preserve"><value>Konaklamaları gruplayan kategorileri yönetin.</value></data>
+	<data name="Category.New" xml:space="preserve"><value>Yeni kategori</value></data>
+	<data name="Category.ListHeading" xml:space="preserve"><value>Kategori listesi</value></data>
+	<data name="Category.Column" xml:space="preserve"><value>Kategori</value></data>
+	<data name="Category.EmptyTitle" xml:space="preserve"><value>Henüz kategori eklenmemiş.</value></data>
+	<data name="Category.EmptyHint" xml:space="preserve"><value>İlk kategoriyi “Yeni kategori” düğmesiyle ekleyebilirsiniz.</value></data>
+	<data name="Category.Created" xml:space="preserve"><value>“{0}” kategorisi eklendi.</value></data>
+	<data name="Category.Updated" xml:space="preserve"><value>“{0}” kategorisi güncellendi.</value></data>
+	<data name="Category.Deleted" xml:space="preserve"><value>Kategori silindi.</value></data>
+	<data name="Category.NotFound" xml:space="preserve"><value>Kategori bulunamadı; silinmiş olabilir.</value></data>
+	<data name="Category.InvalidIcon" xml:space="preserve"><value>Lütfen listeden geçerli bir ikon seçin.</value></data>
+	<data name="Review.ListSubtitle" xml:space="preserve"><value>Misafir yorumlarını denetleyin: onaylayın, reddedin ya da gizleyin.</value></data>
+	<data name="Review.ListHeading" xml:space="preserve"><value>Misafir yorumları</value></data>
+	<data name="Review.FilterAriaLabel" xml:space="preserve"><value>Yorum süzgeci</value></data>
+	<data name="Review.Filter.All" xml:space="preserve"><value>Tümü</value></data>
+	<data name="Review.Filter.Pending" xml:space="preserve"><value>Onay bekleyen</value></data>
+	<data name="Review.Filter.Published" xml:space="preserve"><value>Yayında</value></data>
+	<data name="Review.Filter.Hidden" xml:space="preserve"><value>Gizli</value></data>
+	<data name="Review.Empty" xml:space="preserve"><value>Bu görünümde yorum yok.</value></data>
+	<data name="Review.House" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Review.User" xml:space="preserve"><value>Kullanıcı</value></data>
+	<data name="Review.Approve" xml:space="preserve"><value>Onayla</value></data>
+	<data name="Review.Reject" xml:space="preserve"><value>Reddet</value></data>
+	<data name="Review.Hide" xml:space="preserve"><value>Gizle</value></data>
+	<data name="Review.Publish" xml:space="preserve"><value>Yayına al</value></data>
+	<data name="Review.Status.Hidden" xml:space="preserve"><value>Gizli</value></data>
+	<data name="Review.Status.Published" xml:space="preserve"><value>Yayında</value></data>
+	<data name="Review.Status.Pending" xml:space="preserve"><value>Onay bekliyor</value></data>
+	<data name="Review.Status.Rejected" xml:space="preserve"><value>Reddedildi</value></data>
+	<data name="Review.Status.Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+	<data name="Review.Approved" xml:space="preserve"><value>Yorum onaylandı.</value></data>
+	<data name="Review.Rejected" xml:space="preserve"><value>Yorum reddedildi.</value></data>
+	<data name="Review.SetPending" xml:space="preserve"><value>Yorum onay beklemeye alındı.</value></data>
+	<data name="Review.Published" xml:space="preserve"><value>Yorum yayına alındı.</value></data>
+	<data name="Review.Hidden" xml:space="preserve"><value>Yorum gizlendi.</value></data>
+	<data name="Review.Deleted" xml:space="preserve"><value>Yorum silindi.</value></data>
+	<data name="Review.NotFound" xml:space="preserve"><value>Yorum bulunamadı; silinmiş olabilir.</value></data>
+	<data name="Review.Stats.Total" xml:space="preserve"><value>Toplam yorum</value></data>
+	<data name="Review.Stats.Average" xml:space="preserve"><value>Ortalama puan</value></data>
+	<data name="Review.Stats.Last30Days" xml:space="preserve"><value>Son 30 gün</value></data>
+	<data name="Review.Stats.Distribution" xml:space="preserve"><value>Puan dağılımı</value></data>
+	<data name="Review.Stats.DistributionNote" xml:space="preserve"><value>(yayındaki yorumlar)</value></data>
+	<data name="Common.Save" xml:space="preserve"><value>Kaydet</value></data>
+	<data name="Common.SaveChanges" xml:space="preserve"><value>Değişiklikleri kaydet</value></data>
+	<data name="Common.DescriptionLength" xml:space="preserve"><value>Açıklama en fazla {1} karakter olabilir.</value></data>
+	<data name="Translation.Hint" xml:space="preserve"><value>Türkçe zorunlu. İngilizce ya da İtalyanca boş bırakılırsa o dilde Türkçe metin gösterilir.</value></data>
+	<data name="Translation.Missing" xml:space="preserve"><value>Çeviri eksik</value></data>
+	<data name="Category.CreateTitle" xml:space="preserve"><value>Yeni Kategori</value></data>
+	<data name="Category.CreateSubtitle" xml:space="preserve"><value>Konaklamaları gruplamak için yeni bir kategori oluşturun.</value></data>
+	<data name="Category.EditTitle" xml:space="preserve"><value>Kategoriyi Düzenle</value></data>
+	<data name="Category.EditSubtitle" xml:space="preserve"><value>Kategorinin adını, açıklamasını ve ikonunu güncelleyin.</value></data>
+	<data name="Category.Name" xml:space="preserve"><value>Kategori adı</value></data>
+	<data name="Category.Icon" xml:space="preserve"><value>İkon</value></data>
+	<data name="Category.IsActive" xml:space="preserve"><value>Kategori aktif (sitede görünsün)</value></data>
+	<data name="Category.NameRequired" xml:space="preserve"><value>Türkçe kategori adı zorunludur.</value></data>
+	<data name="Category.NameLength" xml:space="preserve"><value>Kategori adı en fazla {1} karakter olabilir.</value></data>
+	<data name="Category.IconRequired" xml:space="preserve"><value>Lütfen bir ikon seçin.</value></data>
+	<data name="Icon.home" xml:space="preserve"><value>Ev</value></data>
+	<data name="Icon.beach" xml:space="preserve"><value>Sahil</value></data>
+	<data name="Icon.mountain" xml:space="preserve"><value>Dağ</value></data>
+	<data name="Icon.city" xml:space="preserve"><value>Şehir</value></data>
+	<data name="Icon.forest" xml:space="preserve"><value>Orman</value></data>
+	<data name="Icon.cabin" xml:space="preserve"><value>Kır Evi</value></data>
+	<data name="Icon.lake" xml:space="preserve"><value>Göl</value></data>
+	<data name="Icon.luxury" xml:space="preserve"><value>Lüks</value></data>
+	<data name="Icon.historic" xml:space="preserve"><value>Tarihi</value></data>
+	<data name="District.CreateTitle" xml:space="preserve"><value>Yeni Bölge</value></data>
+	<data name="District.CreateSubtitle" xml:space="preserve"><value>Milano'da konaklamaların bulunduğu yeni bir bölge ekleyin.</value></data>
+	<data name="District.EditTitle" xml:space="preserve"><value>Bölgeyi Düzenle</value></data>
+	<data name="District.EditSubtitle" xml:space="preserve"><value>Bölge bilgilerini güncelleyin.</value></data>
+	<data name="District.Name" xml:space="preserve"><value>Bölge adı</value></data>
+	<data name="District.ImageUrl" xml:space="preserve"><value>Kapak görseli adresi</value></data>
+	<data name="District.ImageUrlHint" xml:space="preserve"><value>İsteğe bağlı. Adres https:// ile başlamalı.</value></data>
+	<data name="District.IsActive" xml:space="preserve"><value>Bölge aktif (sitede görünsün)</value></data>
+	<data name="District.NameRequired" xml:space="preserve"><value>Türkçe bölge adı zorunludur.</value></data>
+	<data name="District.NameLength" xml:space="preserve"><value>Bölge adı en fazla {1} karakter olabilir.</value></data>
+	<data name="Validation.Url" xml:space="preserve"><value>Geçerli bir adres girin.</value></data>
+	<data name="Validation.Https" xml:space="preserve"><value>Adres https:// ile başlamalı.</value></data>
+	<data name="Validation.UrlLength" xml:space="preserve"><value>Adres en fazla {1} karakter olabilir.</value></data>
+	<data name="Amenity.NameRequired" xml:space="preserve"><value>Türkçe olanak adı zorunludur.</value></data>
+	<data name="Amenity.NameLength" xml:space="preserve"><value>Olanak adı en fazla {1} karakter olabilir.</value></data>
+	<data name="Amenity.IconRequired" xml:space="preserve"><value>Lütfen bir ikon seçin.</value></data>
+</root>

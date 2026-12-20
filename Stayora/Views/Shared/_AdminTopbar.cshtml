@@ -5,24 +5,27 @@
     var initials = string.Concat(fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0], CultureInfo.GetCultureInfo("tr-TR"))));
 }
 <header class="admin-topbar">
-    <button type="button" class="btn btn-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Menüyü aç">
+    <button type="button" class="btn btn-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="@L["Nav.OpenMenu"]">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
 
     <span class="admin-topbar-crumb">
-        Yönetim Paneli <span aria-hidden="true">/</span> <strong>@ViewData["Title"]</strong>
+        @L["Brand.AdminPanel"] <span aria-hidden="true">/</span> <strong>@ViewData["Title"]</strong>
     </span>
 
     <a class="admin-topbar-link" asp-controller="Home" asp-action="Index" target="_blank" rel="noopener">
-        Siteyi görüntüle
+        @L["Topbar.ViewSite"]
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 13.5v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5" /></svg>
-        <span class="visually-hidden">(yeni sekmede açılır)</span>
+        <span class="visually-hidden">@L["Common.OpensInNewTab"]</span>
     </a>
+
+    <partial name="_LanguageSelector" />
+
     <div class="admin-user">
         <span class="admin-user-avatar" aria-hidden="true">@initials</span>
         <span class="admin-user-name d-none d-sm-inline">@fullName</span>
         <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-            <button type="submit" class="btn btn-light btn-sm">Çıkış</button>
+            <button type="submit" class="btn btn-light btn-sm">@L["Account.Logout"]</button>
         </form>
     </div>
 </header>

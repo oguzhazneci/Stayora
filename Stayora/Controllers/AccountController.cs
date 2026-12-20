@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using Microsoft.Extensions.Localization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace Stayora.Controllers;
 
-public class AccountController(IAdminService adminService, ILogger<AccountController> logger) : Controller
+public class AccountController(IAdminService adminService, IStringLocalizer<SharedResource> localizer, ILogger<AccountController> logger) : Controller
 {
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)
@@ -28,7 +29,7 @@ public class AccountController(IAdminService adminService, ILogger<AccountContro
         if (admin is null)
         {
             logger.LogWarning("Failed admin login attempt.");
-            ModelState.AddModelError(string.Empty, "Kullanıcı adı veya şifre hatalı.");
+            ModelState.AddModelError(string.Empty, localizer["Account.InvalidCredentials"]);
             return View(model);
         }
 
@@ -43,7 +44,7 @@ public class AccountController(IAdminService adminService, ILogger<AccountContro
     public async Task<IActionResult> Logout()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        TempData["Success"] = "Oturumunuz kapatıldı.";
+        TempData["Success"] = localizer["Account.LoggedOut"].Value;
         return RedirectToAction(nameof(Login));
     }
 

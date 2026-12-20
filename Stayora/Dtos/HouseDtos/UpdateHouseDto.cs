@@ -1,24 +1,6 @@
 ﻿namespace Stayora.Dtos.HouseDtos;
 
-public class UpdateHouseDto
+public class UpdateHouseDto : CreateHouseDto
 {
     public string HouseId { get; set; } = string.Empty;
-    public string Title { get; set; } = string.Empty;
-    public string? Description { get; set; }
-    public string CategoryId { get; set; } = string.Empty;
-    public string DistrictId { get; set; } = string.Empty;
-    public List<string> AmenityIds { get; set; } = new();
-    public string Address { get; set; } = string.Empty;
-    public double? Latitude { get; set; }
-    public double? Longitude { get; set; }
-    public decimal PricePerNight { get; set; }
-    public int GuestCapacity { get; set; }
-    public int BedroomCount { get; set; }
-    public int BedCount { get; set; }
-    public int BathroomCount { get; set; }
-    public int SquareMeters { get; set; }
-    public string? ImageUrl { get; set; }
-    public List<string> Images { get; set; } = new();
-    public bool IsActive { get; set; }
-    public bool IsFeatured { get; set; }
 }

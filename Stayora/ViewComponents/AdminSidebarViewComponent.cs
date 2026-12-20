@@ -14,13 +14,13 @@ public class AdminSidebarViewComponent : ViewComponent
     {
         var currentController = RouteData.Values["controller"]?.ToString();
 
-        AdminMenuItem Item(string label, string controller, string action, string icon) => new(label, controller, action, icon, string.Equals(controller, currentController, StringComparison.OrdinalIgnoreCase));
+        AdminMenuItem Item(string labelKey, string controller, string action, string icon) => new(labelKey, controller, action, icon, string.Equals(controller, currentController, StringComparison.OrdinalIgnoreCase));
 
         var menu = new List<AdminMenuGroup>
         {
-            new("Genel", [Item("Panel", "Dashboard", "Index", DashboardIcon)]),
-            new("Konaklama Yönetimi", [Item("Kategoriler", "Category", "CategoryList", CategoryIcon), Item("Bölgeler", "District", "DistrictList", DistrictIcon)]),
-            new("Misafirler", [Item("Yorumlar", "Review", "ReviewList", ReviewIcon)])
+            new("Nav.General", [Item("Nav.Dashboard", "Dashboard", "Index", DashboardIcon)]),
+            new("Nav.Accommodation", [Item("Nav.Categories", "Category", "CategoryList", CategoryIcon), Item("Nav.Districts", "District", "DistrictList", DistrictIcon)]),
+            new("Nav.Guests", [Item("Nav.Reviews", "Review", "ReviewList", ReviewIcon)])
         };
 
         return View(menu);

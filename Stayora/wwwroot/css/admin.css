@@ -181,6 +181,11 @@ h1, h2, h3, h4, h5, h6,
         height: 1rem;
     }
 
+.st-lang-toggle {
+    min-width: 3.25rem;
+    font-weight: 600;
+}
+
 .admin-user {
     display: flex;
     align-items: center;
@@ -428,6 +433,17 @@ h1, h2, h3, h4, h5, h6,
     margin-top: .25rem;
     font-size: .875rem;
     color: var(--bs-form-invalid-color);
+}
+
+.st-lang-fields {
+    display: grid;
+    gap: .75rem;
+}
+
+@media (min-width: 768px) {
+    .st-lang-fields:not(.is-stacked) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 /* ---------- İkon seçici ---------- */
@@ -872,6 +888,13 @@ a.st-stat:hover {
     place-items: center;
     padding: 2rem 1.25rem;
     background: var(--st-surface);
+    position: relative;
+}
+
+.st-auth-lang {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
 }
 
 .st-auth-card {

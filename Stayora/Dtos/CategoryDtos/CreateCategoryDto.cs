@@ -1,18 +1,35 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Stayora.Entities;
 
 namespace Stayora.Dtos.CategoryDtos;
 
 public class CreateCategoryDto
 {
-    [Required(ErrorMessage = "Kategori adı zorunludur.")]
-    [StringLength(50, ErrorMessage = "Kategori adı en fazla {1} karakter olabilir.")]
-    public string CategoryName { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Category.NameRequired")]
+    [StringLength(50, ErrorMessage = "Category.NameLength")]
+    public string CategoryNameTr { get; set; } = string.Empty;
 
-    [StringLength(250, ErrorMessage = "Açıklama en fazla {1} karakter olabilir.")]
-    public string? Description { get; set; }
+    [StringLength(50, ErrorMessage = "Category.NameLength")]
+    public string? CategoryNameEn { get; set; }
 
-    [Required(ErrorMessage = "Lütfen bir ikon seçin.")]
+    [StringLength(50, ErrorMessage = "Category.NameLength")]
+    public string? CategoryNameIt { get; set; }
+
+    [StringLength(250, ErrorMessage = "Common.DescriptionLength")]
+    public string? DescriptionTr { get; set; }
+
+    [StringLength(250, ErrorMessage = "Common.DescriptionLength")]
+    public string? DescriptionEn { get; set; }
+
+    [StringLength(250, ErrorMessage = "Common.DescriptionLength")]
+    public string? DescriptionIt { get; set; }
+
+    [Required(ErrorMessage = "Category.IconRequired")]
     public string? Icon { get; set; }
 
     public bool IsActive { get; set; } = true;
+
+    public LocalizedText LocalizedName => LocalizedText.From(CategoryNameTr, CategoryNameEn, CategoryNameIt);
+
+    public LocalizedText LocalizedDescription => LocalizedText.From(DescriptionTr, DescriptionEn, DescriptionIt);
 }

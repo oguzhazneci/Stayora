@@ -25,7 +25,7 @@ public class DistrictController(IDistrictService districtService, IMapper mapper
         if (!ModelState.IsValid) return View(createDistrictDto);
 
         await districtService.CreateDistrictAsync(createDistrictDto);
-        Success($"“{createDistrictDto.DistrictName}” bölgesi eklendi.");
+        Success("District.Created", createDistrictDto.LocalizedName);
         return RedirectToAction(nameof(DistrictList));
     }
 
@@ -43,7 +43,7 @@ public class DistrictController(IDistrictService districtService, IMapper mapper
         if (!ModelState.IsValid) return View(updateDistrictDto);
 
         var updated = await districtService.UpdateDistrictAsync(updateDistrictDto);
-        Notify(updated, $"“{updateDistrictDto.DistrictName}” bölgesi güncellendi.", "Bölge bulunamadı; silinmiş olabilir.");
+        Notify(updated, "District.Updated", "District.NotFound", updateDistrictDto.LocalizedName);
         return RedirectToAction(nameof(DistrictList));
     }
 
@@ -52,7 +52,7 @@ public class DistrictController(IDistrictService districtService, IMapper mapper
     public async Task<IActionResult> DeleteDistrict(string id)
     {
         var deleted = await districtService.DeleteDistrictAsync(id);
-        Notify(deleted, "Bölge silindi.", "Bölge bulunamadı; zaten silinmiş olabilir.");
+        Notify(deleted, "District.Deleted", "District.NotFound");
         return RedirectToAction(nameof(DistrictList));
     }
 }

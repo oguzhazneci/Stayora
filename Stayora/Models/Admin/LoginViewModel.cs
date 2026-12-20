@@ -4,12 +4,12 @@ namespace Stayora.Models.Admin;
 
 public class LoginViewModel
 {
-    [Required(ErrorMessage = "Kullanıcı adını girin.")]
-    [StringLength(50, ErrorMessage = "Kullanıcı adı en fazla {1} karakter olabilir.")]
+    [Required(ErrorMessage = "Validation.UserNameRequired")]
+    [StringLength(50, ErrorMessage = "Validation.UserNameLength")]
     public string UserName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Şifrenizi girin.")]
-    [StringLength(128, ErrorMessage = "Şifre en fazla {1} karakter olabilir.")]
+    [Required(ErrorMessage = "Validation.PasswordRequired")]
+    [StringLength(128, ErrorMessage = "Validation.PasswordLength")]
     [DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
 

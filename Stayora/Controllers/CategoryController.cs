@@ -7,21 +7,11 @@ using Stayora.Services.Abstract;
 
 namespace Stayora.Controllers;
 
-public class CategoryController : AdminBaseController
+public class CategoryController(ICategoryService categoryService, IMapper mapper) : AdminBaseController
 {
-    private readonly ICategoryService _categoryService;
-    private readonly IMapper _mapper;
-
-    public CategoryController(ICategoryService categoryService, IMapper mapper)
-    {
-        _categoryService = categoryService;
-        _mapper = mapper;
-    }
-
     public async Task<IActionResult> CategoryList()
     {
-        var values = await _categoryService.GetAllCategoriesAsync();
-        return View(values);
+        return View(await categoryService.GetAllCategoriesAsync());
     }
 
     [HttpGet]
@@ -34,65 +24,34 @@ public class CategoryController : AdminBaseController
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
     {
-        if (!string.IsNullOrEmpty(createCategoryDto.Icon) && !CategoryIcons.IsValid(createCategoryDto.Icon))
-        {
-            ModelState.AddModelError(nameof(CreateCategoryDto.Icon), "Lütfen listeden geçerli bir ikon seçin.");
-        }
+        ValidateIcon(createCategoryDto.Icon);
+        if (!ModelState.IsValid) return View(createCategoryDto);
 
-        if (!ModelState.IsValid)
-        {
-            return View(createCategoryDto);
-        }
-
-        await _categoryService.CreateCategoryAsync(createCategoryDto);
-        TempData["Success"] = $"“{createCategoryDto.CategoryName}” kategorisi eklendi.";
+        await categoryService.CreateCategoryAsync(createCategoryDto);
+        Success("Category.Created", createCategoryDto.LocalizedName);
         return RedirectToAction(nameof(CategoryList));
     }
 
     [HttpGet]
     public async Task<IActionResult> UpdateCategory(string id)
     {
-        if (!ObjectId.TryParse(id, out _))
-        {
-            return NotFound();
-        }
+        if (!ObjectId.TryParse(id, out _)) return NotFound();
 
-        var category = await _categoryService.GetByIdCategoryAsync(id);
-        if (category is null)
-        {
-            return NotFound();
-        }
-
-        return View(_mapper.Map<UpdateCategoryDto>(category));
+        var category = await categoryService.GetByIdCategoryAsync(id);
+        return category is null ? NotFound() : View(mapper.Map<UpdateCategoryDto>(category));
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UpdateCategory(UpdateCategoryDto updateCategoryDto)
     {
-        if (!ObjectId.TryParse(updateCategoryDto.CategoryId, out _))
-        {
-            return NotFound();
-        }
+        if (!ObjectId.TryParse(updateCategoryDto.CategoryId, out _)) return NotFound();
 
-        if (!string.IsNullOrEmpty(updateCategoryDto.Icon) && !CategoryIcons.IsValid(updateCategoryDto.Icon))
-        {
-            ModelState.AddModelError(nameof(UpdateCategoryDto.Icon), "Lütfen listeden geçerli bir ikon seçin.");
-        }
+        ValidateIcon(updateCategoryDto.Icon);
+        if (!ModelState.IsValid) return View(updateCategoryDto);
 
-        if (!ModelState.IsValid)
-        {
-            return View(updateCategoryDto);
-        }
-
-        var updated = await _categoryService.UpdateCategoryAsync(updateCategoryDto);
-        if (!updated)
-        {
-            TempData["Error"] = "Kategori bulunamadı; başka biri tarafından silinmiş olabilir.";
-            return RedirectToAction(nameof(CategoryList));
-        }
-
-        TempData["Success"] = $"“{updateCategoryDto.CategoryName}” kategorisi güncellendi.";
+        var updated = await categoryService.UpdateCategoryAsync(updateCategoryDto);
+        Notify(updated, "Category.Updated", "Category.NotFound", updateCategoryDto.LocalizedName);
         return RedirectToAction(nameof(CategoryList));
     }
 
@@ -100,21 +59,15 @@ public class CategoryController : AdminBaseController
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteCategory(string id)
     {
-        if (!ObjectId.TryParse(id, out _))
-        {
-            return NotFound();
-        }
+        if (!ObjectId.TryParse(id, out _)) return NotFound();
 
-        var deleted = await _categoryService.DeleteCategoryAsync(id);
-        if (deleted)
-        {
-            TempData["Success"] = "Kategori silindi.";
-        }
-        else
-        {
-            TempData["Error"] = "Kategori bulunamadı; zaten silinmiş olabilir.";
-        }
-
+        var deleted = await categoryService.DeleteCategoryAsync(id);
+        Notify(deleted, "Category.Deleted", "Category.NotFound");
         return RedirectToAction(nameof(CategoryList));
+    }
+
+    private void ValidateIcon(string? icon)
+    {
+        if (!string.IsNullOrEmpty(icon) && !CategoryIcons.IsValid(icon)) ModelState.AddModelError(nameof(CreateCategoryDto.Icon), Localizer["Category.InvalidIcon"]);
     }
 }

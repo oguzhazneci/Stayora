@@ -1,0 +1,63 @@
+﻿@using Stayora.Dtos.DistrictDtos
+@model CreateDistrictDto
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["District.Name"] <span class="text-danger">*</span></legend>
+    <div class="st-lang-fields">
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="DistrictNameTr">TR</label>
+                <input asp-for="DistrictNameTr" class="form-control" lang="tr" autocomplete="off" />
+            </div>
+            <span asp-validation-for="DistrictNameTr"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="DistrictNameEn">EN</label>
+                <input asp-for="DistrictNameEn" class="form-control" lang="en" autocomplete="off" />
+            </div>
+            <span asp-validation-for="DistrictNameEn"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="DistrictNameIt">IT</label>
+                <input asp-for="DistrictNameIt" class="form-control" lang="it" autocomplete="off" />
+            </div>
+            <span asp-validation-for="DistrictNameIt"></span>
+        </div>
+    </div>
+    <div class="form-text">@L["Translation.Hint"]</div>
+</fieldset>
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Common.Description"]</legend>
+    <div class="st-lang-fields is-stacked">
+        <div>
+            <label asp-for="DescriptionTr" class="form-label small text-body-secondary mb-1">TR</label>
+            <textarea asp-for="DescriptionTr" class="form-control" rows="3" lang="tr"></textarea>
+            <span asp-validation-for="DescriptionTr"></span>
+        </div>
+        <div>
+            <label asp-for="DescriptionEn" class="form-label small text-body-secondary mb-1">EN</label>
+            <textarea asp-for="DescriptionEn" class="form-control" rows="3" lang="en"></textarea>
+            <span asp-validation-for="DescriptionEn"></span>
+        </div>
+        <div>
+            <label asp-for="DescriptionIt" class="form-label small text-body-secondary mb-1">IT</label>
+            <textarea asp-for="DescriptionIt" class="form-control" rows="3" lang="it"></textarea>
+            <span asp-validation-for="DescriptionIt"></span>
+        </div>
+    </div>
+</fieldset>
+
+<div class="mb-4">
+    <label asp-for="ImageUrl" class="form-label fw-semibold">@L["District.ImageUrl"]</label>
+    <input asp-for="ImageUrl" type="url" class="form-control" placeholder="https://..." autocomplete="off" />
+    <div class="form-text">@L["District.ImageUrlHint"]</div>
+    <span asp-validation-for="ImageUrl"></span>
+</div>
+
+<div class="form-check form-switch">
+    <input asp-for="IsActive" class="form-check-input" role="switch" />
+    <label asp-for="IsActive" class="form-check-label">@L["District.IsActive"]</label>
+</div>

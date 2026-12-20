@@ -8,8 +8,8 @@ public class House
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string? HouseId { get; set; }
-    public string Title { get; set; } = string.Empty;
-    public string? Description { get; set; }
+    public LocalizedText Title { get; set; } = new();
+    public LocalizedText Description { get; set; } = new();
     public string CategoryId { get; set; } = string.Empty;
     public string DistrictId { get; set; } = string.Empty;
     public List<string> AmenityIds { get; set; } = new();

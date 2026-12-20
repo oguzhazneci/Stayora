@@ -1,42 +1,106 @@
 ﻿[
   {
     "key": "brera",
-    "districtName": "Brera",
-    "description": "Sanat galerileri, Pinacoteca di Brera ve Arnavut kaldırımlı sokaklarıyla Milano'nun bohem kalbi."
+    "districtName": {
+      "tr": "Brera",
+      "en": "Brera",
+      "it": "Brera"
+    },
+    "description": {
+      "tr": "Sanat galerileri, Pinacoteca di Brera ve Arnavut kaldırımlı sokaklarıyla Milano'nun bohem kalbi.",
+      "en": "Milan's bohemian heart, with art galleries, the Pinacoteca di Brera and cobbled streets.",
+      "it": "Il cuore bohémien di Milano, con gallerie d'arte, la Pinacoteca di Brera e strade acciottolate."
+    }
   },
   {
     "key": "navigli",
-    "districtName": "Navigli",
-    "description": "Naviglio Grande ve Naviglio Pavese kanalları boyunca uzanan, akşamüstü aperitivo'larıyla ünlü canlı bölge."
+    "districtName": {
+      "tr": "Navigli",
+      "en": "Navigli",
+      "it": "Navigli"
+    },
+    "description": {
+      "tr": "Naviglio Grande ve Naviglio Pavese kanalları boyunca uzanan, akşamüstü aperitivo'larıyla ünlü canlı bölge.",
+      "en": "A lively district along the Naviglio Grande and Naviglio Pavese canals, famous for its evening aperitivo.",
+      "it": "Un quartiere vivace lungo il Naviglio Grande e il Naviglio Pavese, famoso per l'aperitivo serale."
+    }
   },
   {
     "key": "duomo",
-    "districtName": "Duomo",
-    "description": "Duomo Katedrali, Galleria Vittorio Emanuele II ve La Scala'ya yürüme mesafesindeki tarihi merkez."
+    "districtName": {
+      "tr": "Duomo",
+      "en": "Duomo",
+      "it": "Duomo"
+    },
+    "description": {
+      "tr": "Duomo Katedrali, Galleria Vittorio Emanuele II ve La Scala'ya yürüme mesafesindeki tarihi merkez.",
+      "en": "The historic centre, within walking distance of the Duomo, the Galleria Vittorio Emanuele II and La Scala.",
+      "it": "Il centro storico, a pochi passi dal Duomo, dalla Galleria Vittorio Emanuele II e dalla Scala."
+    }
   },
   {
     "key": "porta-nuova",
-    "districtName": "Porta Nuova",
-    "description": "Bosco Verticale ve Gae Aulenti Meydanı ile modern mimarinin simgesi olan iş ve yaşam bölgesi."
+    "districtName": {
+      "tr": "Porta Nuova",
+      "en": "Porta Nuova",
+      "it": "Porta Nuova"
+    },
+    "description": {
+      "tr": "Bosco Verticale ve Gae Aulenti Meydanı ile modern mimarinin simgesi olan iş ve yaşam bölgesi.",
+      "en": "A business and residential district that symbolises modern architecture, home to the Bosco Verticale and Piazza Gae Aulenti.",
+      "it": "Quartiere di uffici e residenze simbolo dell'architettura moderna, con il Bosco Verticale e Piazza Gae Aulenti."
+    }
   },
   {
     "key": "isola",
-    "districtName": "Isola",
-    "description": "Porta Nuova'nın hemen yanında, küçük tasarım dükkânları ve yerel restoranlarıyla samimi bir mahalle."
+    "districtName": {
+      "tr": "Isola",
+      "en": "Isola",
+      "it": "Isola"
+    },
+    "description": {
+      "tr": "Porta Nuova'nın hemen yanında, küçük tasarım dükkânları ve yerel restoranlarıyla samimi bir mahalle.",
+      "en": "A friendly neighbourhood right next to Porta Nuova, with small design shops and local restaurants.",
+      "it": "Un quartiere accogliente accanto a Porta Nuova, con piccoli negozi di design e ristoranti locali."
+    }
   },
   {
     "key": "porta-venezia",
-    "districtName": "Porta Venezia",
-    "description": "Liberty üslubundaki binaları, Indro Montanelli bahçeleri ve çok kültürlü sokak hayatıyla dikkat çeken bölge."
+    "districtName": {
+      "tr": "Porta Venezia",
+      "en": "Porta Venezia",
+      "it": "Porta Venezia"
+    },
+    "description": {
+      "tr": "Liberty üslubundaki binaları, Indro Montanelli bahçeleri ve çok kültürlü sokak hayatıyla dikkat çeken bölge.",
+      "en": "A district known for its Liberty-style buildings, the Indro Montanelli gardens and multicultural street life.",
+      "it": "Un quartiere noto per gli edifici in stile Liberty, i Giardini Indro Montanelli e la vivace vita multiculturale."
+    }
   },
   {
     "key": "citylife",
-    "districtName": "CityLife",
-    "description": "Zaha Hadid, Arata Isozaki ve Daniel Libeskind'in tasarladığı kulelerin çevrelediği yeşil ve modern yerleşim."
+    "districtName": {
+      "tr": "CityLife",
+      "en": "CityLife",
+      "it": "CityLife"
+    },
+    "description": {
+      "tr": "Zaha Hadid, Arata Isozaki ve Daniel Libeskind'in tasarladığı kulelerin çevrelediği yeşil ve modern yerleşim.",
+      "en": "A green, modern development surrounded by towers designed by Zaha Hadid, Arata Isozaki and Daniel Libeskind.",
+      "it": "Un'area verde e moderna circondata dalle torri progettate da Zaha Hadid, Arata Isozaki e Daniel Libeskind."
+    }
   },
   {
     "key": "tortona",
-    "districtName": "Tortona",
-    "description": "Eski fabrika binalarından dönüşen tasarım stüdyoları ve Milano Tasarım Haftası etkinlikleriyle bilinen yaratıcı bölge."
+    "districtName": {
+      "tr": "Tortona",
+      "en": "Tortona",
+      "it": "Tortona"
+    },
+    "description": {
+      "tr": "Eski fabrika binalarından dönüşen tasarım stüdyoları ve Milano Tasarım Haftası etkinlikleriyle bilinen yaratıcı bölge.",
+      "en": "A creative district known for design studios in former factory buildings and for Milan Design Week events.",
+      "it": "Un quartiere creativo noto per gli studi di design ricavati da ex fabbriche e per gli eventi della Milano Design Week."
+    }
   }
 ]

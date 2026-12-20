@@ -1,14 +1,24 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
-namespace Stayora.Controllers
+namespace Stayora.Controllers;
+
+[Authorize]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+public abstract class AdminBaseController : Controller
 {
-    [Authorize]
-    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public class AdminBaseController : Controller
+    private IStringLocalizer<SharedResource>? _localizer;
+
+    protected IStringLocalizer<SharedResource> Localizer => _localizer ??= HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
+    protected void Success(string key, params object[] args) => TempData["Success"] = Localizer[key, args].Value;
+
+    protected void Error(string key, params object[] args) => TempData["Error"] = Localizer[key, args].Value;
+
+    protected void Notify(bool succeeded, string successKey, string errorKey, params object[] args)
     {
-        protected void Success(string message) => TempData["Success"] = message;
-        protected void Error(string message) => TempData["Error"] = message;
-        protected void Notify(bool succeeded, string successMessage, string errorMessage) => TempData[succeeded ? "Success" : "Error"] = succeeded ? successMessage : errorMessage;
+        if (succeeded) Success(successKey, args);
+        else Error(errorKey, args);
     }
 }

@@ -8,8 +8,8 @@ namespace Stayora.Entities
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
         public string? DistrictId { get; set; }
-        public string DistrictName { get; set; } = string.Empty;
-        public string? Description { get; set; }
+        public LocalizedText DistrictName { get; set; } = new();
+        public LocalizedText Description { get; set; } = new();
         public string? ImageUrl { get; set; }
         public bool IsActive { get; set; } = true;
     }

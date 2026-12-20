@@ -8,8 +8,8 @@ public class Category
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string? CategoryId { get; set; }
-    public string CategoryName { get; set; } = string.Empty;
-    public string? Description { get; set; }
+    public LocalizedText CategoryName { get; set; } = new();
+    public LocalizedText Description { get; set; } = new();
     public string? Icon { get; set; }
     public bool IsActive { get; set; } = true;
 }
