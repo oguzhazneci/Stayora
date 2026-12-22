@@ -47,12 +47,30 @@ public class DistrictController(IDistrictService districtService, IMapper mapper
         return RedirectToAction(nameof(DistrictList));
     }
 
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetActive(string id, bool isActive)
+    {
+        var changed = await districtService.SetActiveAsync(id, isActive);
+        Notify(changed, isActive ? "Common.Activated" : "Common.Deactivated", "District.NotFound");
+        return RedirectToAction(nameof(DistrictList));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetFeatured(string id, bool isFeatured)
+    {
+        var changed = await districtService.SetFeaturedAsync(id, isFeatured);
+        Notify(changed, isFeatured ? "Common.AddedToShowcase" : "Common.RemovedFromShowcase", "District.NotFound");
+        return RedirectToAction(nameof(DistrictList));
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteDistrict(string id)
     {
-        var deleted = await districtService.DeleteDistrictAsync(id);
-        Notify(deleted, "District.Deleted", "District.NotFound");
+        NotifyDelete(await districtService.DeleteDistrictAsync(id), "District");
         return RedirectToAction(nameof(DistrictList));
     }
 }

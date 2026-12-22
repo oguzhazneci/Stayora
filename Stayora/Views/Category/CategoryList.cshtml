@@ -31,6 +31,8 @@
                     <tr>
                         <th scope="col" class="ps-4">@L["Category.Column"]</th>
                         <th scope="col">@L["Common.Description"]</th>
+                        <th scope="col" class="text-end">@L["Common.Houses"]</th>
+                        <th scope="col">@L["Common.Showcase"]</th>
                         <th scope="col">@L["Common.Status"]</th>
                         <th scope="col" class="pe-4 text-end">@L["Common.Actions"]</th>
                     </tr>
@@ -52,12 +54,16 @@
                                 </div>
                             </td>
                             <td class="text-body-secondary">@(string.IsNullOrWhiteSpace(item.Description.ToString()) ? "—" : item.Description.ToString())</td>
+                            <td class="text-end fw-semibold">@item.HouseCount</td>
                             <td>
-                                <span class="st-badge @(item.IsActive ? "st-badge-active" : "st-badge-passive")">@(item.IsActive ? L["Common.Active"] : L["Common.Passive"])</span>
+                                <partial name="_FeaturedToggle" model="new FeaturedToggleModel(item.CategoryId, item.IsFeatured, item.DisplayOrder)" />
+                            </td>
+                            <td>
+                                <partial name="_ActiveToggle" model="new ActiveToggleModel(item.CategoryId, item.IsActive)" />
                             </td>
                             <td class="pe-4 text-end text-nowrap">
                                 <a class="btn btn-sm btn-outline-primary" asp-action="UpdateCategory" asp-route-id="@item.CategoryId">@L["Common.Edit"]</a>
-                                <button type="button" class="btn btn-sm btn-outline-danger ms-1" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal" data-delete-url="@Url.Action("DeleteCategory", new { id = item.CategoryId })" data-delete-name="@item.CategoryName">@L["Common.Delete"]</button>
+                                <partial name="_DeleteButton" model='new DeleteButtonModel(Url.Action("DeleteCategory", new { id = item.CategoryId })!, item.CategoryName.ToString(), item.HouseCount, "ms-1")' />
                             </td>
                         </tr>
                     }

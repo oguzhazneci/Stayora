@@ -68,6 +68,21 @@
     <span asp-validation-for="Icon"></span>
 </fieldset>
 
+<div class="row g-3 align-items-end mb-4">
+    <div class="col-sm-7">
+        <div class="form-check form-switch mb-2">
+            <input asp-for="IsFeatured" class="form-check-input" role="switch" />
+            <label asp-for="IsFeatured" class="form-check-label">@L["Common.ShowcaseLabel"]</label>
+        </div>
+    </div>
+    <div class="col-sm-5">
+        <label asp-for="DisplayOrder" class="form-label fw-semibold">@L["Common.DisplayOrder"]</label>
+        <input asp-for="DisplayOrder" class="form-control" />
+        <div class="form-text">@L["Common.DisplayOrderHint"]</div>
+        <span asp-validation-for="DisplayOrder"></span>
+    </div>
+</div>
+
 <div class="form-check form-switch">
     <input asp-for="IsActive" class="form-check-input" role="switch" />
     <label asp-for="IsActive" class="form-check-label">@L["Category.IsActive"]</label>

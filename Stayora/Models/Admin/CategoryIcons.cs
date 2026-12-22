@@ -1,10 +1,8 @@
 ﻿namespace Stayora.Models.Admin;
 
-public record CategoryIcon(string Key, string Svg);
-
 public static class CategoryIcons
 {
-    public static readonly IReadOnlyList<CategoryIcon> All =
+    public static readonly IReadOnlyList<IconOption> All =
     [
         new("home", "<path d='M4 11 12 4.5 20 11'/><path d='M6 9.5v10h12v-10'/><path d='M10 19.5v-5h4v5'/>"),
         new("beach", "<path d='M4 12a8 8 0 0 1 16 0z'/><path d='M12 12v6'/><path d='M3 20c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0'/>"),

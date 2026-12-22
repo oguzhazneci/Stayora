@@ -12,4 +12,6 @@ public class Category
     public LocalizedText Description { get; set; } = new();
     public string? Icon { get; set; }
     public bool IsActive { get; set; } = true;
+    public bool IsFeatured { get; set; }
+    public int DisplayOrder { get; set; }
 }

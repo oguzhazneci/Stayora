@@ -1,8 +1,8 @@
 ﻿using Stayora.Entities;
 namespace Stayora.Seeding;
 
-public record CategorySeed(string Key, LocalizedText CategoryName, LocalizedText Description, string Icon);
-public record DistrictSeed(string Key, LocalizedText DistrictName, LocalizedText Description);
+public record CategorySeed(string Key, LocalizedText CategoryName, LocalizedText Description, string Icon, bool IsFeatured, int DisplayOrder);
+public record DistrictSeed(string Key, LocalizedText DistrictName, LocalizedText Description, bool IsFeatured, int DisplayOrder);
 
 public record ImageSeed(string Url, string Credit);
 

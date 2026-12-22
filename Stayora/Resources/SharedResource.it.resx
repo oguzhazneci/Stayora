@@ -166,4 +166,63 @@
 	<data name="Amenity.NameRequired" xml:space="preserve"><value>Il nome del servizio in turco è obbligatorio.</value></data>
 	<data name="Amenity.NameLength" xml:space="preserve"><value>Il nome del servizio può contenere al massimo {1} caratteri.</value></data>
 	<data name="Amenity.IconRequired" xml:space="preserve"><value>Scegli un'icona.</value></data>
+	<data name="Nav.Amenities" xml:space="preserve"><value>Servizi</value></data>
+	<data name="Amenity.ListSubtitle" xml:space="preserve"><value>Gestisci i servizi offerti negli alloggi.</value></data>
+	<data name="Amenity.New" xml:space="preserve"><value>Nuovo servizio</value></data>
+	<data name="Amenity.ListHeading" xml:space="preserve"><value>Elenco servizi</value></data>
+	<data name="Amenity.Column" xml:space="preserve"><value>Servizio</value></data>
+	<data name="Amenity.EmptyTitle" xml:space="preserve"><value>Nessun servizio ancora.</value></data>
+	<data name="Amenity.EmptyHint" xml:space="preserve"><value>Aggiungi il primo con il pulsante “Nuovo servizio”.</value></data>
+	<data name="Amenity.CreateTitle" xml:space="preserve"><value>Nuovo servizio</value></data>
+	<data name="Amenity.CreateSubtitle" xml:space="preserve"><value>Crea un nuovo servizio da aggiungere agli alloggi.</value></data>
+	<data name="Amenity.EditTitle" xml:space="preserve"><value>Modifica servizio</value></data>
+	<data name="Amenity.EditSubtitle" xml:space="preserve"><value>Aggiorna nome e icona del servizio.</value></data>
+	<data name="Amenity.Name" xml:space="preserve"><value>Nome del servizio</value></data>
+	<data name="Amenity.Icon" xml:space="preserve"><value>Icona</value></data>
+	<data name="Amenity.IsActive" xml:space="preserve"><value>Servizio attivo (visibile sul sito)</value></data>
+	<data name="Amenity.Created" xml:space="preserve"><value>Il servizio “{0}” è stato aggiunto.</value></data>
+	<data name="Amenity.Updated" xml:space="preserve"><value>Il servizio “{0}” è stato aggiornato.</value></data>
+	<data name="Amenity.Deleted" xml:space="preserve"><value>Servizio eliminato.</value></data>
+	<data name="Amenity.NotFound" xml:space="preserve"><value>Servizio non trovato; potrebbe essere stato eliminato.</value></data>
+	<data name="Amenity.InvalidIcon" xml:space="preserve"><value>Scegli un'icona valida dall'elenco.</value></data>
+	<data name="AmenityIcon.wifi" xml:space="preserve"><value>Wi-Fi</value></data>
+	<data name="AmenityIcon.ac" xml:space="preserve"><value>Aria condizionata</value></data>
+	<data name="AmenityIcon.kitchen" xml:space="preserve"><value>Cucina</value></data>
+	<data name="AmenityIcon.washer" xml:space="preserve"><value>Lavatrice</value></data>
+	<data name="AmenityIcon.workspace" xml:space="preserve"><value>Spazio di lavoro</value></data>
+	<data name="AmenityIcon.tv" xml:space="preserve"><value>TV</value></data>
+	<data name="AmenityIcon.balcony" xml:space="preserve"><value>Balcone</value></data>
+	<data name="AmenityIcon.elevator" xml:space="preserve"><value>Ascensore</value></data>
+	<data name="AmenityIcon.parking" xml:space="preserve"><value>Parcheggio</value></data>
+	<data name="AmenityIcon.heating" xml:space="preserve"><value>Riscaldamento</value></data>
+	<data name="AmenityIcon.coffee" xml:space="preserve"><value>Caffè</value></data>
+	<data name="AmenityIcon.pets" xml:space="preserve"><value>Animali</value></data>
+	<data name="Common.MakeActive" xml:space="preserve"><value>attiva</value></data>
+	<data name="Common.MakePassive" xml:space="preserve"><value>disattiva</value></data>
+	<data name="Common.Activated" xml:space="preserve"><value>Elemento attivato.</value></data>
+	<data name="Common.Deactivated" xml:space="preserve"><value>Elemento disattivato.</value></data>
+	<data name="Category.InUse.One" xml:space="preserve"><value>Questa categoria è usata da {0} alloggio. Invece di eliminarla puoi disattivarla.</value></data>
+	<data name="Category.InUse.Other" xml:space="preserve"><value>Questa categoria è usata da {0} alloggi. Invece di eliminarla puoi disattivarla.</value></data>
+	<data name="District.InUse.One" xml:space="preserve"><value>In questo quartiere c'è {0} alloggio. Invece di eliminarlo puoi disattivarlo.</value></data>
+	<data name="District.InUse.Other" xml:space="preserve"><value>In questo quartiere ci sono {0} alloggi. Invece di eliminarlo puoi disattivarlo.</value></data>
+	<data name="Amenity.InUse.One" xml:space="preserve"><value>Questo servizio è offerto da {0} alloggio. Invece di eliminarlo puoi disattivarlo.</value></data>
+	<data name="Amenity.InUse.Other" xml:space="preserve"><value>Questo servizio è offerto da {0} alloggi. Invece di eliminarlo puoi disattivarlo.</value></data>
+	<data name="Common.Houses" xml:space="preserve"><value>Alloggi</value></data>
+	<data name="Common.InUseHint.One" xml:space="preserve"><value>In uso in {0} alloggio</value></data>
+	<data name="Common.InUseHint.Other" xml:space="preserve"><value>In uso in {0} alloggi</value></data>
+	<data name="District.AvgPerNight" xml:space="preserve"><value>Media a notte</value></data>
+	<data name="District.Revenue" xml:space="preserve"><value>Ricavi</value></data>
+	<data name="District.RevenueNote" xml:space="preserve"><value>I ricavi sono il totale dei soggiorni completati. Le prenotazioni annullate e future non sono incluse.</value></data>
+	<data name="Common.Showcase" xml:space="preserve"><value>Vetrina</value></data>
+	<data name="Common.AddToShowcase" xml:space="preserve"><value>Aggiungi alla vetrina</value></data>
+	<data name="Common.RemoveFromShowcase" xml:space="preserve"><value>Rimuovi dalla vetrina</value></data>
+	<data name="Common.AddedToShowcase" xml:space="preserve"><value>Aggiunto alla vetrina.</value></data>
+	<data name="Common.RemovedFromShowcase" xml:space="preserve"><value>Rimosso dalla vetrina.</value></data>
+	<data name="Common.ShowcaseLabel" xml:space="preserve"><value>Mostra nella vetrina della home page</value></data>
+	<data name="Common.DisplayOrder" xml:space="preserve"><value>Ordine in vetrina</value></data>
+	<data name="Common.DisplayOrderHint" xml:space="preserve"><value>I numeri più bassi vengono mostrati per primi.</value></data>
+	<data name="Validation.DisplayOrderRange" xml:space="preserve"><value>L'ordine deve essere compreso tra {1} e {2}.</value></data>
+	<data name="Validation.ValueRequired" xml:space="preserve"><value>Questo campo non può essere vuoto.</value></data>
+	<data name="Validation.InvalidValue" xml:space="preserve"><value>“{0}” non è un valore valido.</value></data>
+	<data name="Validation.Number" xml:space="preserve"><value>Inserisci un numero.</value></data>
 </root>

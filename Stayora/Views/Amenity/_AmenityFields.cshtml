@@ -1,0 +1,53 @@
+﻿@using Stayora.Dtos.AmenityDtos
+@using Stayora.Models.Admin
+@model CreateAmenityDto
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Amenity.Name"] <span class="text-danger">*</span></legend>
+    <div class="st-lang-fields">
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="AmenityNameTr">TR</label>
+                <input asp-for="AmenityNameTr" class="form-control" lang="tr" autocomplete="off" />
+            </div>
+            <span asp-validation-for="AmenityNameTr"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="AmenityNameEn">EN</label>
+                <input asp-for="AmenityNameEn" class="form-control" lang="en" autocomplete="off" />
+            </div>
+            <span asp-validation-for="AmenityNameEn"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="AmenityNameIt">IT</label>
+                <input asp-for="AmenityNameIt" class="form-control" lang="it" autocomplete="off" />
+            </div>
+            <span asp-validation-for="AmenityNameIt"></span>
+        </div>
+    </div>
+    <div class="form-text">@L["Translation.Hint"]</div>
+</fieldset>
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Amenity.Icon"] <span class="text-danger">*</span></legend>
+    <div class="st-icon-grid">
+        @foreach (var icon in AmenityIcons.All)
+        {
+            <div>
+                <input type="radio" asp-for="Icon" value="@icon.Key" id="icon-@icon.Key" class="btn-check" />
+                <label class="st-icon-option" for="icon-@icon.Key">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(icon.Svg)</svg>
+                    <span>@L[$"AmenityIcon.{icon.Key}"]</span>
+                </label>
+            </div>
+        }
+    </div>
+    <span asp-validation-for="Icon"></span>
+</fieldset>
+
+<div class="form-check form-switch">
+    <input asp-for="IsActive" class="form-check-input" role="switch" />
+    <label asp-for="IsActive" class="form-check-label">@L["Amenity.IsActive"]</label>
+</div>

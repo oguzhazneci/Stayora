@@ -10,7 +10,9 @@
       "tr": "Sanat galerileri, Pinacoteca di Brera ve Arnavut kaldırımlı sokaklarıyla Milano'nun bohem kalbi.",
       "en": "Milan's bohemian heart, with art galleries, the Pinacoteca di Brera and cobbled streets.",
       "it": "Il cuore bohémien di Milano, con gallerie d'arte, la Pinacoteca di Brera e strade acciottolate."
-    }
+    },
+    "isFeatured": true,
+    "displayOrder": 2
   },
   {
     "key": "navigli",
@@ -23,7 +25,9 @@
       "tr": "Naviglio Grande ve Naviglio Pavese kanalları boyunca uzanan, akşamüstü aperitivo'larıyla ünlü canlı bölge.",
       "en": "A lively district along the Naviglio Grande and Naviglio Pavese canals, famous for its evening aperitivo.",
       "it": "Un quartiere vivace lungo il Naviglio Grande e il Naviglio Pavese, famoso per l'aperitivo serale."
-    }
+    },
+    "isFeatured": true,
+    "displayOrder": 3
   },
   {
     "key": "duomo",
@@ -36,7 +40,9 @@
       "tr": "Duomo Katedrali, Galleria Vittorio Emanuele II ve La Scala'ya yürüme mesafesindeki tarihi merkez.",
       "en": "The historic centre, within walking distance of the Duomo, the Galleria Vittorio Emanuele II and La Scala.",
       "it": "Il centro storico, a pochi passi dal Duomo, dalla Galleria Vittorio Emanuele II e dalla Scala."
-    }
+    },
+    "isFeatured": true,
+    "displayOrder": 1
   },
   {
     "key": "porta-nuova",
@@ -49,7 +55,9 @@
       "tr": "Bosco Verticale ve Gae Aulenti Meydanı ile modern mimarinin simgesi olan iş ve yaşam bölgesi.",
       "en": "A business and residential district that symbolises modern architecture, home to the Bosco Verticale and Piazza Gae Aulenti.",
       "it": "Quartiere di uffici e residenze simbolo dell'architettura moderna, con il Bosco Verticale e Piazza Gae Aulenti."
-    }
+    },
+    "isFeatured": true,
+    "displayOrder": 4
   },
   {
     "key": "isola",

@@ -56,7 +56,7 @@ public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> optio
     private async Task<Dictionary<string, string>> SeedCategoriesAsync()
     {
         var seeds = await ReadAsync<CategorySeed>("categories.json");
-        var entities = seeds.Select(s => new Category { CategoryName = s.CategoryName, Description = s.Description, Icon = s.Icon }).ToList();
+        var entities = seeds.Select(s => new Category { CategoryName = s.CategoryName, Description = s.Description, Icon = s.Icon , IsFeatured = s.IsFeatured, DisplayOrder = s.DisplayOrder }).ToList();
         await database.GetCollection<Category>(_settings.CategoryCollectionName).InsertManyAsync(entities);
         return seeds.Zip(entities).ToDictionary(p => p.First.Key, p => p.Second.CategoryId!);
     }
@@ -65,7 +65,7 @@ public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> optio
     {
         var seeds = await ReadAsync<DistrictSeed>("districts.json");
         var images = (await ReadAsync<DistrictImageSeed>("district-images.json")).ToDictionary(i => i.Key, i => i.Url);
-        var entities = seeds.Select(s => new District { DistrictName = s.DistrictName, Description = s.Description, ImageUrl = images.GetValueOrDefault(s.Key) }).ToList(); await database.GetCollection<District>(_settings.DistrictCollectionName).InsertManyAsync(entities);
+        var entities = seeds.Select(s => new District { DistrictName = s.DistrictName, Description = s.Description, ImageUrl = images.GetValueOrDefault(s.Key), IsFeatured = s.IsFeatured, DisplayOrder = s.DisplayOrder }).ToList(); await database.GetCollection<District>(_settings.DistrictCollectionName).InsertManyAsync(entities);
         return seeds.Zip(entities).ToDictionary(p => p.First.Key, p => p.Second.DistrictId!);
     }
 

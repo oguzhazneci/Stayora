@@ -1,0 +1,70 @@
+﻿@using Stayora.Dtos.AmenityDtos
+@using Stayora.Models.Admin
+@model List<ResultAmenityDto>
+@{
+    ViewData["Title"] = L["Nav.Amenities"].Value;
+    ViewData["Subtitle"] = L["Amenity.ListSubtitle"].Value;
+    Layout = "_AdminLayout";
+}
+
+@section PageActions {
+    <a class="btn btn-primary" asp-action="CreateAmenity">@L["Amenity.New"]</a>
+}
+
+<div class="card">
+    <div class="card-header bg-transparent py-3 px-4">
+        <h2 class="h6 mb-0">@L["Amenity.ListHeading"] <small class="text-body-secondary fw-normal">· @L.Plural("Common.RecordCount", Model.Count)</small></h2>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="st-empty">
+            <p class="mb-1 fw-semibold">@L["Amenity.EmptyTitle"]</p>
+            <p class="text-body-secondary mb-0">@L["Amenity.EmptyHint"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table st-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-4">@L["Amenity.Column"]</th>
+                        <th scope="col" class="text-end">@L["Common.Houses"]</th>
+                        <th scope="col">@L["Common.Status"]</th>
+                        <th scope="col" class="pe-4 text-end">@L["Common.Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="st-icon-chip">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(AmenityIcons.GetSvg(item.Icon))</svg>
+                                    </span>
+                                    <span class="fw-semibold">@item.AmenityName</span>
+                                    @if (item.AmenityName.NeedsTranslation)
+                                    {
+                                        <span class="st-badge st-badge-warning">@L["Translation.Missing"]</span>
+                                    }
+                                </div>
+                            </td>
+                            <td class="text-end fw-semibold">@item.HouseCount</td>
+                            <td>
+                                <partial name="_ActiveToggle" model="new ActiveToggleModel(item.AmenityId, item.IsActive)" />
+                            </td>
+                            <td class="pe-4 text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="UpdateAmenity" asp-route-id="@item.AmenityId">@L["Common.Edit"]</a>
+                                <partial name="_DeleteButton" model='new DeleteButtonModel(Url.Action("DeleteAmenity", new { id = item.AmenityId })!, item.AmenityName.ToString(), item.HouseCount, "ms-1")' />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<partial name="_DeleteConfirmModal" />

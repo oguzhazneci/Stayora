@@ -29,6 +29,12 @@ public class CreateCategoryDto
 
     public bool IsActive { get; set; } = true;
 
+    public bool IsFeatured { get; set; }
+
+    [Required(ErrorMessage = "Validation.ValueRequired")]
+    [Range(0, 99, ErrorMessage = "Validation.DisplayOrderRange")]
+    public int DisplayOrder { get; set; }
+
     public LocalizedText LocalizedName => LocalizedText.From(CategoryNameTr, CategoryNameEn, CategoryNameIt);
 
     public LocalizedText LocalizedDescription => LocalizedText.From(DescriptionTr, DescriptionEn, DescriptionIt);

@@ -1,0 +1,12 @@
+﻿@model Stayora.Models.Admin.DeleteButtonModel
+
+@if (Model.UsageCount > 0)
+{
+    <span class="d-inline-block @Model.CssClass" tabindex="0" title="@L.Plural("Common.InUseHint", Model.UsageCount)">
+        <button type="button" class="btn btn-sm btn-outline-danger" disabled>@L["Common.Delete"]</button>
+    </span>
+}
+else
+{
+    <button type="button" class="btn btn-sm btn-outline-danger @Model.CssClass" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal" data-delete-url="@Model.Url" data-delete-name="@Model.Name">@L["Common.Delete"]</button>
+}

@@ -166,4 +166,63 @@
 	<data name="Amenity.NameRequired" xml:space="preserve"><value>Türkçe olanak adı zorunludur.</value></data>
 	<data name="Amenity.NameLength" xml:space="preserve"><value>Olanak adı en fazla {1} karakter olabilir.</value></data>
 	<data name="Amenity.IconRequired" xml:space="preserve"><value>Lütfen bir ikon seçin.</value></data>
+	<data name="Nav.Amenities" xml:space="preserve"><value>Olanaklar</value></data>
+	<data name="Amenity.ListSubtitle" xml:space="preserve"><value>Konaklamalarda sunulan olanakları yönetin.</value></data>
+	<data name="Amenity.New" xml:space="preserve"><value>Yeni olanak</value></data>
+	<data name="Amenity.ListHeading" xml:space="preserve"><value>Olanak listesi</value></data>
+	<data name="Amenity.Column" xml:space="preserve"><value>Olanak</value></data>
+	<data name="Amenity.EmptyTitle" xml:space="preserve"><value>Henüz olanak eklenmemiş.</value></data>
+	<data name="Amenity.EmptyHint" xml:space="preserve"><value>İlk olanağı “Yeni olanak” düğmesiyle ekleyebilirsiniz.</value></data>
+	<data name="Amenity.CreateTitle" xml:space="preserve"><value>Yeni Olanak</value></data>
+	<data name="Amenity.CreateSubtitle" xml:space="preserve"><value>Konaklamalara eklenebilecek yeni bir olanak oluşturun.</value></data>
+	<data name="Amenity.EditTitle" xml:space="preserve"><value>Olanağı Düzenle</value></data>
+	<data name="Amenity.EditSubtitle" xml:space="preserve"><value>Olanağın adını ve ikonunu güncelleyin.</value></data>
+	<data name="Amenity.Name" xml:space="preserve"><value>Olanak adı</value></data>
+	<data name="Amenity.Icon" xml:space="preserve"><value>İkon</value></data>
+	<data name="Amenity.IsActive" xml:space="preserve"><value>Olanak aktif (sitede görünsün)</value></data>
+	<data name="Amenity.Created" xml:space="preserve"><value>“{0}” olanağı eklendi.</value></data>
+	<data name="Amenity.Updated" xml:space="preserve"><value>“{0}” olanağı güncellendi.</value></data>
+	<data name="Amenity.Deleted" xml:space="preserve"><value>Olanak silindi.</value></data>
+	<data name="Amenity.NotFound" xml:space="preserve"><value>Olanak bulunamadı; silinmiş olabilir.</value></data>
+	<data name="Amenity.InvalidIcon" xml:space="preserve"><value>Lütfen listeden geçerli bir ikon seçin.</value></data>
+	<data name="AmenityIcon.wifi" xml:space="preserve"><value>Wi-Fi</value></data>
+	<data name="AmenityIcon.ac" xml:space="preserve"><value>Klima</value></data>
+	<data name="AmenityIcon.kitchen" xml:space="preserve"><value>Mutfak</value></data>
+	<data name="AmenityIcon.washer" xml:space="preserve"><value>Çamaşır makinesi</value></data>
+	<data name="AmenityIcon.workspace" xml:space="preserve"><value>Çalışma alanı</value></data>
+	<data name="AmenityIcon.tv" xml:space="preserve"><value>Televizyon</value></data>
+	<data name="AmenityIcon.balcony" xml:space="preserve"><value>Balkon</value></data>
+	<data name="AmenityIcon.elevator" xml:space="preserve"><value>Asansör</value></data>
+	<data name="AmenityIcon.parking" xml:space="preserve"><value>Otopark</value></data>
+	<data name="AmenityIcon.heating" xml:space="preserve"><value>Isıtma</value></data>
+	<data name="AmenityIcon.coffee" xml:space="preserve"><value>Kahve</value></data>
+	<data name="AmenityIcon.pets" xml:space="preserve"><value>Evcil hayvan</value></data>
+	<data name="Common.MakeActive" xml:space="preserve"><value>aktif yap</value></data>
+	<data name="Common.MakePassive" xml:space="preserve"><value>pasif yap</value></data>
+	<data name="Common.Activated" xml:space="preserve"><value>Kayıt aktif yapıldı.</value></data>
+	<data name="Common.Deactivated" xml:space="preserve"><value>Kayıt pasif yapıldı.</value></data>
+	<data name="Category.InUse.One" xml:space="preserve"><value>Bu kategoriyi {0} konaklama kullanıyor. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="Category.InUse.Other" xml:space="preserve"><value>Bu kategoriyi {0} konaklama kullanıyor. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="District.InUse.One" xml:space="preserve"><value>Bu bölgede {0} konaklama var. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="District.InUse.Other" xml:space="preserve"><value>Bu bölgede {0} konaklama var. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="Amenity.InUse.One" xml:space="preserve"><value>Bu olanağı {0} konaklama sunuyor. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="Amenity.InUse.Other" xml:space="preserve"><value>Bu olanağı {0} konaklama sunuyor. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="Common.Houses" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Common.InUseHint.One" xml:space="preserve"><value>{0} konaklama kullanıyor</value></data>
+	<data name="Common.InUseHint.Other" xml:space="preserve"><value>{0} konaklama kullanıyor</value></data>
+	<data name="District.AvgPerNight" xml:space="preserve"><value>Ort. gecelik</value></data>
+	<data name="District.Revenue" xml:space="preserve"><value>Gelir</value></data>
+	<data name="District.RevenueNote" xml:space="preserve"><value>Gelir, tamamlanmış konaklamaların toplam tutarıdır. İptal edilen ve henüz gerçekleşmemiş rezervasyonlar dahil değildir.</value></data>
+	<data name="Common.Showcase" xml:space="preserve"><value>Vitrin</value></data>
+	<data name="Common.AddToShowcase" xml:space="preserve"><value>Vitrine ekle</value></data>
+	<data name="Common.RemoveFromShowcase" xml:space="preserve"><value>Vitrinden çıkar</value></data>
+	<data name="Common.AddedToShowcase" xml:space="preserve"><value>Kayıt vitrine eklendi.</value></data>
+	<data name="Common.RemovedFromShowcase" xml:space="preserve"><value>Kayıt vitrinden çıkarıldı.</value></data>
+	<data name="Common.ShowcaseLabel" xml:space="preserve"><value>Ana sayfa vitrininde göster</value></data>
+	<data name="Common.DisplayOrder" xml:space="preserve"><value>Vitrin sırası</value></data>
+	<data name="Common.DisplayOrderHint" xml:space="preserve"><value>Küçük sayı önce gösterilir.</value></data>
+	<data name="Validation.DisplayOrderRange" xml:space="preserve"><value>Sıra {1} ile {2} arasında olmalıdır.</value></data>
+	<data name="Validation.ValueRequired" xml:space="preserve"><value>Bu alan boş bırakılamaz.</value></data>
+	<data name="Validation.InvalidValue" xml:space="preserve"><value>“{0}” geçerli bir değer değil.</value></data>
+	<data name="Validation.Number" xml:space="preserve"><value>Lütfen bir sayı girin.</value></data>
 </root>

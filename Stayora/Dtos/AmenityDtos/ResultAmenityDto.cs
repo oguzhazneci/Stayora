@@ -7,4 +7,5 @@ public class ResultAmenityDto
     public LocalizedText AmenityName { get; set; } = new();
     public string? Icon { get; set; }
     public bool IsActive { get; set; }
+    public int HouseCount { get; set; }
 }

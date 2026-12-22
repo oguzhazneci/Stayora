@@ -12,6 +12,7 @@ using Stayora.Services.Abstract;
 using Stayora.Services.Concrete;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -62,6 +63,13 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.RequestCultureProviders = [new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()];
 });
 builder.Services.AddControllersWithViews().AddDataAnnotationsLocalization(options => options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
+builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizerFactory>((options, factory) =>
+{
+    var localizer = factory.Create(typeof(SharedResource));
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => localizer["Validation.ValueRequired"]);
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((value, _) => localizer["Validation.InvalidValue", value]);
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(_ => localizer["Validation.Number"]);
+});
 
 var app = builder.Build();
 

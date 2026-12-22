@@ -12,5 +12,7 @@ namespace Stayora.Entities
         public LocalizedText Description { get; set; } = new();
         public string? ImageUrl { get; set; }
         public bool IsActive { get; set; } = true;
+        public bool IsFeatured { get; set; }
+        public int DisplayOrder { get; set; }
     }
 }

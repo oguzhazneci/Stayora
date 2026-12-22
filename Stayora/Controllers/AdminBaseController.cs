@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
+using Stayora.Dtos;
+using Stayora.Localization;
 
 namespace Stayora.Controllers;
 
@@ -20,5 +22,15 @@ public abstract class AdminBaseController : Controller
     {
         if (succeeded) Success(successKey, args);
         else Error(errorKey, args);
+    }
+
+    protected void NotifyDelete(DeletionResult result, string entity)
+    {
+        switch (result.Outcome)
+        {
+            case DeletionOutcome.Deleted: Success($"{entity}.Deleted"); break;
+            case DeletionOutcome.InUse: TempData["Error"] = Localizer.Plural($"{entity}.InUse", result.UsageCount).Value; break;
+            default: Error($"{entity}.NotFound"); break;
+        }
     }
 }

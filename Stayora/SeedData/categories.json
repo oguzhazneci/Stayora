@@ -25,7 +25,9 @@
       "en": "Spacious, high-ceilinged living spaces converted from former workshops and factories.",
       "it": "Ampi spazi abitativi dai soffitti alti, ricavati da ex laboratori e fabbriche."
     },
-    "icon": "city"
+    "icon": "city",
+    "isFeatured": true,
+    "displayOrder": 3
   },
   {
     "key": "penthouse",
@@ -39,7 +41,9 @@
       "en": "Exclusive top-floor stays with terraces and city views.",
       "it": "Soggiorni esclusivi agli ultimi piani, con terrazza e vista sulla città."
     },
-    "icon": "luxury"
+    "icon": "luxury",
+    "isFeatured": true,
+    "displayOrder": 1
   },
   {
     "key": "canal",
@@ -53,7 +57,9 @@
       "en": "Homes overlooking the Navigli canals, ideal for evening strolls.",
       "it": "Case affacciate sui Navigli, ideali per le passeggiate serali."
     },
-    "icon": "lake"
+    "icon": "lake",
+    "isFeatured": true,
+    "displayOrder": 4
   },
   {
     "key": "garden",
@@ -81,6 +87,8 @@
       "en": "Apartments in century-old buildings, renovated while preserving their original architecture.",
       "it": "Appartamenti in edifici secolari, ristrutturati preservandone l'architettura originale."
     },
-    "icon": "historic"
+    "icon": "historic",
+    "isFeatured": true,
+    "displayOrder": 2
   }
 ]

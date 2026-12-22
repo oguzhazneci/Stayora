@@ -1,0 +1,26 @@
+﻿@using Stayora.Dtos.AmenityDtos
+@model UpdateAmenityDto
+@{
+    ViewData["Title"] = L["Amenity.EditTitle"].Value;
+    ViewData["Subtitle"] = L["Amenity.EditSubtitle"].Value;
+    Layout = "_AdminLayout";
+}
+
+<div class="card st-form-card">
+    <form asp-action="UpdateAmenity" method="post">
+        <input type="hidden" asp-for="AmenityId" />
+
+        <div class="card-body p-4">
+            <partial name="_AmenityFields" model="Model" />
+        </div>
+
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
+            <a asp-action="AmenityList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.SaveChanges"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

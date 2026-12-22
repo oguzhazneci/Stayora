@@ -1,4 +1,5 @@
 ﻿@using Stayora.Dtos.DistrictDtos
+@using Stayora.Models.Admin
 @model List<ResultDistrictDto>
 @{
     ViewData["Title"] = L["Nav.Districts"].Value;
@@ -29,7 +30,8 @@ else
                     {
                         <img src="@item.ImageUrl" alt="" loading="lazy" />
                     }
-                    <span class="st-badge @(item.IsActive ? "st-badge-active" : "st-badge-passive") st-city-status">@(item.IsActive ? L["Common.Active"] : L["Common.Passive"])</span>
+                    <partial name="_ActiveToggle" model='new ActiveToggleModel(item.DistrictId, item.IsActive, "st-city-status")' />
+                    <partial name="_FeaturedToggle" model='new FeaturedToggleModel(item.DistrictId, item.IsFeatured, item.DisplayOrder, "st-city-feature")' />
                 </div>
 
                 <div class="card-body">
@@ -40,15 +42,23 @@ else
                     }
                     <p class="st-city-country"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-6-5.4-6-10.5a6 6 0 0 1 12 0c0 5.1-6 10.5-6 10.5z" /><circle cx="12" cy="10" r="2.2" /></svg> @L["Common.Milan"]</p>
                     <p class="st-city-desc">@(string.IsNullOrWhiteSpace(item.Description.ToString()) ? L["District.NoDescription"].Value : item.Description.ToString())</p>
+                    <dl class="st-city-stats">
+                        <div><dt>@L["Common.Houses"]</dt><dd>@item.HouseCount</dd></div>
+                        <div><dt>@L["District.AvgPerNight"]</dt><dd>@(item.HouseCount == 0 ? "—" : CurrencyFormat.Euro(item.AveragePrice))</dd></div>
+                        <div><dt>@L["District.Revenue"]</dt><dd>@CurrencyFormat.Euro(item.Revenue)</dd></div>
+                    </dl>
                 </div>
 
                 <div class="card-footer bg-transparent d-flex gap-2 py-3">
                     <a class="btn btn-sm btn-outline-primary flex-fill" asp-action="UpdateDistrict" asp-route-id="@item.DistrictId">@L["Common.Edit"]</a>
-                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal" data-delete-url="@Url.Action("DeleteDistrict", new { id = item.DistrictId })" data-delete-name="@item.DistrictName">@L["Common.Delete"]</button>
+                    <partial name="_DeleteButton" model='new DeleteButtonModel(Url.Action("DeleteDistrict", new { id = item.DistrictId })!, item.DistrictName.ToString(), item.HouseCount)' />
                 </div>
             </article>
         }
     </div>
 }
-
+@if (Model.Count > 0)
+{
+    <p class="form-text mt-3">@L["District.RevenueNote"]</p>
+}
 <partial name="_DeleteConfirmModal" />

@@ -8,4 +8,6 @@ public class GetByIdDistrictDto
     public LocalizedText Description { get; set; } = new();
     public string? ImageUrl { get; set; }
     public bool IsActive { get; set; }
+    public bool IsFeatured { get; set; }
+    public int DisplayOrder { get; set; }
 }
