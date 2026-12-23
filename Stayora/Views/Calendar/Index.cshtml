@@ -1,0 +1,112 @@
+﻿@using System.Globalization
+@using Stayora.Entities
+@using Stayora.Models.Admin
+@model ReservationCalendarViewModel
+@{
+    ViewData["Title"] = L["Nav.Calendar"].Value;
+    ViewData["Subtitle"] = L["Calendar.Subtitle"].Value;
+    Layout = "_AdminLayout";
+
+    var culture = CultureInfo.CurrentCulture;
+    var firstDay = (int)culture.DateTimeFormat.FirstDayOfWeek;
+    var monthTitle = Model.Month.ToString("Y", culture);
+    monthTitle = culture.TextInfo.ToUpper(monthTitle[0]) + monthTitle[1..];
+    var previous = Model.Month.AddMonths(-1);
+    var next = Model.Month.AddMonths(1);
+    var legend = new[] { ReservationStatus.Pending, ReservationStatus.Confirmed, ReservationStatus.Completed };
+}
+
+<div class="row g-4">
+    <div class="col-xl-9">
+        <div class="card">
+            <div class="card-header bg-transparent py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <h2 class="h5 mb-0">@monthTitle</h2>
+                <nav class="btn-group" aria-label="@L["Calendar.MonthNav"]">
+                    <a class="btn btn-light" asp-action="Index" asp-route-year="@previous.Year" asp-route-month="@previous.Month" aria-label="@L["Calendar.Previous"]" title="@L["Calendar.Previous"]">‹</a>
+                    <a class="btn btn-light" asp-action="Index">@L["Calendar.ThisMonth"]</a>
+                    <a class="btn btn-light" asp-action="Index" asp-route-year="@next.Year" asp-route-month="@next.Month" aria-label="@L["Calendar.Next"]" title="@L["Calendar.Next"]">›</a>
+                </nav>
+            </div>
+
+            <div class="table-responsive">
+                <table class="st-calendar">
+                    <thead>
+                        <tr>
+                            @for (var i = 0; i < 7; i++)
+                            {
+                                var dayIndex = (firstDay + i) % 7;
+                                <th scope="col"><span aria-hidden="true">@culture.DateTimeFormat.AbbreviatedDayNames[dayIndex]</span><span class="visually-hidden">@culture.DateTimeFormat.DayNames[dayIndex]</span></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var week = 0; week < Model.Days.Count / 7; week++)
+                        {
+                            <tr>
+                                @foreach (var day in Model.Days.Skip(week * 7).Take(7))
+                                {
+                                    var isToday = day == Model.Today;
+                                    <td class="@(day.Month != Model.Month.Month ? "is-outside" : null) @(isToday ? "is-today" : null)" aria-current="@(isToday ? "date" : null)">
+                                        <span class="st-cal-date">@day.Day</span>
+                                        @foreach (var movement in Model.Movements[day])
+                                        {
+                                            var reservation = movement.Reservation;
+                                            <a class="st-cal-chip @ReservationDisplay.StatusCssClass(reservation.Status)" asp-controller="Reservation" asp-action="ReservationList" asp-route-HouseId="@reservation.HouseId" asp-route-From="@reservation.CheckInDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-To="@reservation.CheckInDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" title="@(reservation.CustomerName ?? L["Common.UnknownCustomer"].Value)">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(ReservationDisplay.MovementIcon(movement.IsCheckIn))</svg>
+                                                <span class="st-cal-title"><span class="visually-hidden">@(movement.IsCheckIn ? L["Calendar.CheckIn"] : L["Calendar.CheckOut"]): </span>@(reservation.HouseTitle?.ToString() ?? L["Common.UnknownHouse"].Value)<span class="visually-hidden"> – @(reservation.CustomerName ?? L["Common.UnknownCustomer"].Value), @L[ReservationDisplay.StatusLabelKey(reservation.Status)]</span></span>
+                                            </a>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer bg-transparent py-3 px-4 d-flex flex-wrap align-items-center gap-3 small">
+                <span class="fw-semibold">@L["Calendar.Legend"]:</span>
+                <span class="d-inline-flex align-items-center gap-1"><svg class="st-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(ReservationDisplay.MovementIcon(true))</svg>@L["Calendar.CheckIn"]</span>
+                <span class="d-inline-flex align-items-center gap-1"><svg class="st-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(ReservationDisplay.MovementIcon(false))</svg>@L["Calendar.CheckOut"]</span>
+                @foreach (var status in legend)
+                {
+                    <span class="st-badge @ReservationDisplay.StatusCssClass(status)">@L[ReservationDisplay.StatusLabelKey(status)]</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3">
+        <div class="card h-100">
+            <div class="card-header bg-transparent py-3 px-4">
+                <h2 class="h6 mb-0">@L["Calendar.Upcoming"]</h2>
+            </div>
+            <div class="card-body px-4">
+                @if (Model.Upcoming.Count == 0)
+                {
+                    <p class="text-body-secondary mb-0">@L["Calendar.UpcomingEmpty"]</p>
+                }
+                else
+                {
+                    @foreach (var group in Model.Upcoming)
+                    {
+                        <h3 class="st-agenda-day">@group.Key.ToString("dddd, d MMMM", culture)</h3>
+                        <ul class="list-unstyled mb-3">
+                            @foreach (var movement in group)
+                            {
+                                var reservation = movement.Reservation;
+                                <li class="st-agenda-item">
+                                    <span class="st-badge @(movement.IsCheckIn ? "st-badge-active" : "st-badge-passive")">@(movement.IsCheckIn ? L["Calendar.CheckIn"] : L["Calendar.CheckOut"])</span>
+                                    <div>
+                                        <div class="fw-semibold">@(reservation.HouseTitle?.ToString() ?? L["Common.UnknownHouse"].Value)</div>
+                                        <div class="small text-body-secondary">@(reservation.CustomerName ?? L["Common.UnknownCustomer"].Value) · @L.Plural("Calendar.GuestCount", reservation.GuestCount)</div>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

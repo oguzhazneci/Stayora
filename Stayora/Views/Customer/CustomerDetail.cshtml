@@ -8,6 +8,11 @@
     Layout = "_AdminLayout";
 }
 
+@if (customer.IsActive)
+{
+    <a class="btn btn-outline-primary" asp-controller="Reservation" asp-action="CreateReservation" asp-route-customerId="@customer.CustomerId">@L["Reservation.New"]</a>
+}
+
 @section PageActions {
     <a class="btn btn-light" asp-action="CustomerList">@L["Customer.BackToList"]</a>
     <a class="btn btn-primary" asp-action="UpdateCustomer" asp-route-id="@customer.CustomerId">@L["Common.Edit"]</a>

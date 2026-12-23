@@ -1,0 +1,75 @@
+﻿@using System.Globalization
+@using Stayora.Dtos.ReservationDtos
+@using Stayora.Models.Admin
+@model CreateReservationDto
+@{
+    ViewData["Title"] = L["Reservation.CreateTitle"].Value;
+    ViewData["Subtitle"] = L["Reservation.CreateSubtitle"].Value;
+    Layout = "_AdminLayout";
+
+    var options = (ReservationFormOptions)ViewData["Options"]!;
+}
+
+<div class="card st-form-card">
+    <form asp-action="CreateReservation" method="post" data-reservation-form>
+        <div class="card-body p-4">
+            <div class="mb-3">
+                <label asp-for="CustomerId" class="form-label fw-semibold">@L["Reservation.Customer"] <span class="text-danger">*</span></label>
+                <select asp-for="CustomerId" class="form-select">
+                    <option value="">@L["Reservation.SelectCustomer"]</option>
+                    @foreach (var customer in options.Customers)
+                    {
+                        <option value="@customer.CustomerId">@customer.FullName · @customer.Email</option>
+                    }
+                </select>
+                <span asp-validation-for="CustomerId"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="HouseId" class="form-label fw-semibold">@L["Reservation.House"] <span class="text-danger">*</span></label>
+                <select asp-for="HouseId" class="form-select">
+                    <option value="">@L["Reservation.SelectHouse"]</option>
+                    @foreach (var house in options.Houses)
+                    {
+                        <option value="@house.HouseId" data-price="@house.PricePerNight.ToString(CultureInfo.InvariantCulture)" data-capacity="@house.GuestCapacity">@house.Title · @CurrencyFormat.Euro(house.PricePerNight)</option>
+                    }
+                </select>
+                <span asp-validation-for="HouseId"></span>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-sm-4">
+                    <label asp-for="CheckInDate" class="form-label fw-semibold">@L["Reservation.CheckIn"] <span class="text-danger">*</span></label>
+                    <input asp-for="CheckInDate" type="date" value="@Model.CheckInDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control" />
+                    <span asp-validation-for="CheckInDate"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label asp-for="CheckOutDate" class="form-label fw-semibold">@L["Reservation.CheckOut"] <span class="text-danger">*</span></label>
+                    <input asp-for="CheckOutDate" type="date" value="@Model.CheckOutDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control" />
+                    <span asp-validation-for="CheckOutDate"></span>
+                </div>
+                <div class="col-sm-4">
+                    <label asp-for="GuestCount" class="form-label fw-semibold">@L["Reservation.GuestCount"] <span class="text-danger">*</span></label>
+                    <input asp-for="GuestCount" type="number" class="form-control" aria-describedby="capacityHint" />
+                    <div id="capacityHint" class="form-text" data-capacity-hint data-template="@L["Reservation.CapacityHint"]" hidden></div>
+                    <span asp-validation-for="GuestCount"></span>
+                </div>
+            </div>
+
+            <div aria-live="polite">
+                <p class="st-price-summary" data-reservation-summary data-template="@L["Reservation.Summary"]" data-night-one="@L["Reservation.Nights.One"]" data-night-other="@L["Reservation.Nights.Other"]" hidden></p>
+            </div>
+            <p class="form-text mb-0">@L["Reservation.SummaryHint"]</p>
+        </div>
+
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
+            <a asp-action="ReservationList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.Save"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/reservation-form.js" asp-append-version="true"></script>
+}

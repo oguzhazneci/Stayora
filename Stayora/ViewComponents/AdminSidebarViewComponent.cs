@@ -12,6 +12,8 @@ public class AdminSidebarViewComponent : ViewComponent
     private const string AmenityIcon = "<path d='M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z'/><path d='M18 15l.8 2 2 .8-2 .7-.8 2-.7-2-2-.7 2-.8z'/>";
     private const string CustomerIcon = "<circle cx='9' cy='8' r='3.5'/><path d='M3 19.5c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5'/><path d='M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c1.6.8 2.7 2.6 3 5.1'/>";
     private const string ReviewIcon = "<path d='M4 5.5h16v10.5H9.5L5 19.5V16H4z'/><path d='M8.5 9.5h7M8.5 12.5h4.5'/>";
+    private const string ReservationIcon = "<rect x='3.5' y='5' width='17' height='15.5' rx='2'/><path d='M3.5 9.5h17M8 3v4M16 3v4'/><path d='m9 15 2 2 4-4'/>";
+    private const string CalendarIcon = "<rect x='3.5' y='5' width='17' height='15.5' rx='2'/><path d='M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2'/>";
 
     public IViewComponentResult Invoke()
     {
@@ -23,6 +25,7 @@ public class AdminSidebarViewComponent : ViewComponent
         {
             new("Nav.General", [Item("Nav.Dashboard", "Dashboard", "Index", DashboardIcon)]),
             new("Nav.Accommodation", [Item("Nav.Houses", "House", "HouseList", HouseIcon), Item("Nav.Categories", "Category", "CategoryList", CategoryIcon), Item("Nav.Districts", "District", "DistrictList", DistrictIcon), Item("Nav.Amenities", "Amenity", "AmenityList", AmenityIcon)]),
+            new("Nav.Operations", [Item("Nav.Reservations", "Reservation", "ReservationList", ReservationIcon), Item("Nav.Calendar", "Calendar", "Index", CalendarIcon)]),
             new("Nav.Guests", [Item("Nav.Customers", "Customer", "CustomerList", CustomerIcon), Item("Nav.Reviews", "Review", "ReviewList", ReviewIcon)])
         };
 

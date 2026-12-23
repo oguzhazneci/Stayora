@@ -1,10 +1,11 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
-using Microsoft.AspNetCore.Identity;
 using MongoDB.Driver;
 using Stayora.Entities;
+using Stayora.Services;
 using Stayora.Settings;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Stayora.Seeding;
 
@@ -114,8 +115,7 @@ public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> optio
         var statusMatchesDates = s.Status switch { ReservationStatus.Completed => checkOut <= today, ReservationStatus.Pending => checkIn > today, ReservationStatus.Confirmed => checkOut > today, _ => true };
         if (s.Nights < 1 || s.GuestCount < 1 || s.GuestCount > house.GuestCapacity || !house.IsActive || (!customer.IsActive && checkOut > today) || created < customer.CreatedDate || created > today || !statusMatchesDates) throw new InvalidOperationException($"Invalid reservation seed: {s.Key}");
         var price = s.PricePerNight ?? house.PricePerNight;
-        var payment = s.Status switch { ReservationStatus.Pending => PaymentStatus.Unpaid, ReservationStatus.Cancelled => PaymentStatus.Refunded, _ => PaymentStatus.Paid };
-        return new Reservation { HouseId = house.HouseId!, AppUserId = customer.AppUserId!, CheckInDate = checkIn, CheckOutDate = checkOut, GuestCount = s.GuestCount, PricePerNight = price, TotalPrice = price * s.Nights, Status = s.Status, PaymentStatus = payment, CreatedDate = created };
+        var payment = ReservationRules.PaymentFor(s.Status, PaymentStatus.Paid); return new Reservation { HouseId = house.HouseId!, AppUserId = customer.AppUserId!, CheckInDate = checkIn, CheckOutDate = checkOut, GuestCount = s.GuestCount, PricePerNight = price, TotalPrice = price * s.Nights, Status = s.Status, PaymentStatus = payment, CreatedDate = created };
     }
 
     private async Task<List<T>> ReadAsync<T>(string fileName)

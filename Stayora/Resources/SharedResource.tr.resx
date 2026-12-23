@@ -400,4 +400,69 @@
 	<data name="Reservation.Payment.Unpaid" xml:space="preserve"><value>Ödenmedi</value></data>
 	<data name="Reservation.Payment.Paid" xml:space="preserve"><value>Ödendi</value></data>
 	<data name="Reservation.Payment.Refunded" xml:space="preserve"><value>İade edildi</value></data>
+	<data name="Nav.Operations" xml:space="preserve"><value>Operasyon</value></data>
+	<data name="Nav.Reservations" xml:space="preserve"><value>Rezervasyonlar</value></data>
+	<data name="Reservation.ListSubtitle" xml:space="preserve"><value>Rezervasyonları duruma, konaklamaya ve tarihe göre izleyin.</value></data>
+	<data name="Reservation.Customer" xml:space="preserve"><value>Müşteri</value></data>
+	<data name="Reservation.FilterAriaLabel" xml:space="preserve"><value>Rezervasyon filtreleri</value></data>
+	<data name="Reservation.AllHouses" xml:space="preserve"><value>Tüm konaklamalar</value></data>
+	<data name="Reservation.From" xml:space="preserve"><value>Başlangıç tarihi</value></data>
+	<data name="Reservation.To" xml:space="preserve"><value>Bitiş tarihi</value></data>
+	<data name="Reservation.Empty" xml:space="preserve"><value>Henüz rezervasyon yok.</value></data>
+	<data name="Reservation.NoResults" xml:space="preserve"><value>Filtrelere uyan rezervasyon bulunamadı.</value></data>
+	<data name="Common.UnknownCustomer" xml:space="preserve"><value>Bilinmeyen müşteri</value></data>
+	<data name="Reservation.New" xml:space="preserve"><value>Yeni rezervasyon</value></data>
+	<data name="Reservation.CreateTitle" xml:space="preserve"><value>Yeni rezervasyon</value></data>
+	<data name="Reservation.CreateSubtitle" xml:space="preserve"><value>Rezervasyon Beklemede durumunda oluşturulur. Tutar konaklamanın bugünkü gecelik fiyatından hesaplanır.</value></data>
+	<data name="Reservation.SelectCustomer" xml:space="preserve"><value>Müşteri seçin</value></data>
+	<data name="Reservation.SelectHouse" xml:space="preserve"><value>Konaklama seçin</value></data>
+	<data name="Reservation.CheckIn" xml:space="preserve"><value>Giriş</value></data>
+	<data name="Reservation.CheckOut" xml:space="preserve"><value>Çıkış</value></data>
+	<data name="Reservation.GuestCount" xml:space="preserve"><value>Kişi sayısı</value></data>
+	<data name="Reservation.CapacityHint" xml:space="preserve"><value>En fazla {0} kişi</value></data>
+	<data name="Reservation.Summary" xml:space="preserve"><value>{0} × {1} = {2}</value></data>
+	<data name="Reservation.SummaryHint" xml:space="preserve"><value>Tutar kayıt sırasında sunucuda yeniden hesaplanır.</value></data>
+	<data name="Reservation.CustomerRequired" xml:space="preserve"><value>Müşteri seçin.</value></data>
+	<data name="Reservation.HouseRequired" xml:space="preserve"><value>Konaklama seçin.</value></data>
+	<data name="Reservation.CheckInRequired" xml:space="preserve"><value>Giriş tarihini seçin.</value></data>
+	<data name="Reservation.CheckOutRequired" xml:space="preserve"><value>Çıkış tarihini seçin.</value></data>
+	<data name="Reservation.GuestRange" xml:space="preserve"><value>Kişi sayısı {1} ile {2} arasında olmalıdır.</value></data>
+	<data name="Reservation.CustomerInvalid" xml:space="preserve"><value>Seçilen müşteri bulunamadı.</value></data>
+	<data name="Reservation.CustomerPassive" xml:space="preserve"><value>Pasif müşteriler için yeni rezervasyon oluşturulamaz.</value></data>
+	<data name="Reservation.HouseInvalid" xml:space="preserve"><value>Seçilen konaklama bulunamadı.</value></data>
+	<data name="Reservation.HousePassive" xml:space="preserve"><value>Bu konaklama yayında değil (pasif).</value></data>
+	<data name="Reservation.CheckInPast" xml:space="preserve"><value>Giriş tarihi bugünden (Milano saati) önce olamaz.</value></data>
+	<data name="Reservation.CheckInTooFar" xml:space="preserve"><value>Giriş tarihi en fazla {0} gün sonrası olabilir.</value></data>
+	<data name="Reservation.CheckOutBeforeCheckIn" xml:space="preserve"><value>Çıkış tarihi girişten en az bir gün sonra olmalıdır.</value></data>
+	<data name="Reservation.TooManyNights" xml:space="preserve"><value>Bir rezervasyon en fazla {0} gece olabilir.</value></data>
+	<data name="Reservation.OverCapacity" xml:space="preserve"><value>Bu konaklama en fazla {0} kişi alır.</value></data>
+	<data name="Reservation.Created" xml:space="preserve"><value>Rezervasyon oluşturuldu. Durumu: Beklemede.</value></data>
+	<data name="Reservation.Overlap" xml:space="preserve"><value>Seçilen tarihler başka bir rezervasyonla çakışıyor ({0:d MMM yyyy} – {1:d MMM yyyy}).</value></data>
+	<data name="Common.GoBack" xml:space="preserve"><value>Vazgeç</value></data>
+	<data name="Reservation.Action.Confirmed" xml:space="preserve"><value>Onayla</value></data>
+	<data name="Reservation.Action.Completed" xml:space="preserve"><value>Tamamla</value></data>
+	<data name="Reservation.Action.Cancelled" xml:space="preserve"><value>İptal et</value></data>
+	<data name="Reservation.CancelConfirm" xml:space="preserve"><value>{0} için {1:d MMM yyyy} – {2:d MMM yyyy} tarihli rezervasyon iptal edilecek. Bu işlem geri alınamaz. Ödeme yapıldıysa iade edildi olarak işaretlenir.</value></data>
+	<data name="Reservation.AwaitingCompletion" xml:space="preserve"><value>Tamamlanmayı bekliyor</value></data>
+	<data name="Reservation.AwaitingBanner.One" xml:space="preserve"><value>{0} rezervasyonun çıkış tarihi geldi ve tamamlanmayı bekliyor.</value></data>
+	<data name="Reservation.AwaitingBanner.Other" xml:space="preserve"><value>{0} rezervasyonun çıkış tarihi geldi ve tamamlanmayı bekliyor.</value></data>
+	<data name="Reservation.ShowAwaiting" xml:space="preserve"><value>Göster</value></data>
+	<data name="Reservation.StatusChanged" xml:space="preserve"><value>Rezervasyon durumu güncellendi: {0}.</value></data>
+	<data name="Reservation.NotFound" xml:space="preserve"><value>Rezervasyon bulunamadı.</value></data>
+	<data name="Reservation.NotAllowed" xml:space="preserve"><value>Bu durum değişikliğine izin verilmiyor.</value></data>
+	<data name="Reservation.TooEarly" xml:space="preserve"><value>Rezervasyon çıkış tarihinden önce tamamlanamaz.</value></data>
+	<data name="Reservation.Conflict" xml:space="preserve"><value>Rezervasyonun durumu bu arada değişmiş. Listeyi yenileyip tekrar deneyin.</value></data>
+	<data name="Nav.Calendar" xml:space="preserve"><value>Takvim</value></data>
+	<data name="Calendar.Subtitle" xml:space="preserve"><value>Giriş ve çıkışları ay ay izleyin. İptal edilen rezervasyonlar gösterilmez.</value></data>
+	<data name="Calendar.MonthNav" xml:space="preserve"><value>Ay seçimi</value></data>
+	<data name="Calendar.Previous" xml:space="preserve"><value>Önceki ay</value></data>
+	<data name="Calendar.Next" xml:space="preserve"><value>Sonraki ay</value></data>
+	<data name="Calendar.ThisMonth" xml:space="preserve"><value>Bu ay</value></data>
+	<data name="Calendar.CheckIn" xml:space="preserve"><value>Giriş</value></data>
+	<data name="Calendar.CheckOut" xml:space="preserve"><value>Çıkış</value></data>
+	<data name="Calendar.Upcoming" xml:space="preserve"><value>Yaklaşan 7 gün</value></data>
+	<data name="Calendar.UpcomingEmpty" xml:space="preserve"><value>Önümüzdeki 7 günde giriş ya da çıkış yok.</value></data>
+	<data name="Calendar.Legend" xml:space="preserve"><value>Gösterim</value></data>
+	<data name="Calendar.GuestCount.One" xml:space="preserve"><value>{0} kişi</value></data>
+	<data name="Calendar.GuestCount.Other" xml:space="preserve"><value>{0} kişi</value></data>
 </root>

@@ -618,6 +618,16 @@ h1, h2, h3, h4, h5, h6,
         }
 }
 
+.st-price-summary {
+    margin: 0 0 .5rem;
+    padding: .75rem 1rem;
+    border-radius: var(--st-radius-sm);
+    background: var(--st-primary-soft);
+    color: var(--st-primary-hover);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
 .st-check-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
@@ -1159,4 +1169,105 @@ a.st-stat:focus-visible {
     .st-auth-brand strong {
         font-size: 1.05rem;
         color: var(--st-text);
+    }
+/* ---------- Takvim ---------- */
+.st-calendar {
+    width: 100%;
+    min-width: 48rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+    .st-calendar th {
+        padding: .5rem;
+        font-size: .75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--st-muted);
+    }
+
+    .st-calendar td {
+        height: 7rem;
+        padding: .375rem;
+        vertical-align: top;
+        border: 1px solid var(--st-border);
+    }
+
+        .st-calendar td.is-outside {
+            background: var(--st-bg);
+        }
+
+            .st-calendar td.is-outside .st-cal-date {
+                color: var(--st-muted);
+                font-weight: 500;
+            }
+
+        .st-calendar td.is-today .st-cal-date {
+            background: var(--st-primary-strong);
+            color: #fff;
+        }
+
+.st-cal-date {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: .125rem;
+    border-radius: 50%;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.st-cal-chip {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-top: .125rem;
+    padding: .125rem .375rem;
+    border-radius: .375rem;
+    font-size: .75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .st-cal-chip:hover {
+        text-decoration: underline;
+    }
+
+    .st-cal-chip:focus-visible {
+        outline: 2px solid var(--st-primary);
+        outline-offset: 1px;
+    }
+
+    .st-cal-chip svg {
+        width: .75rem;
+        height: .75rem;
+        flex-shrink: 0;
+    }
+
+.st-cal-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.st-agenda-day {
+    margin: 0 0 .5rem;
+    font-size: .8125rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--st-muted);
+}
+
+.st-agenda-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .625rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--st-border);
+}
+
+    .st-agenda-item:last-child {
+        border-bottom: 0;
     }

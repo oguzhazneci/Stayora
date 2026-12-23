@@ -25,6 +25,11 @@ public abstract class AdminBaseController : Controller
     }
 
 
+    protected void AddViolations(IEnumerable<RuleViolation> violations)
+    {
+        foreach (var violation in violations) ModelState.AddModelError(violation.Field, Localizer[violation.MessageKey, violation.Args]);
+    }
+
     protected IActionResult RedirectToLocal(string? returnUrl, string fallbackAction) => Url.IsLocalUrl(returnUrl) ? Redirect(returnUrl) : RedirectToAction(fallbackAction);
 
     protected void NotifyDelete(DeletionResult result, string entity)

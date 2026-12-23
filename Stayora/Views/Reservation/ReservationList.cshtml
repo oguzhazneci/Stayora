@@ -1,0 +1,157 @@
+﻿@using System.Globalization
+@using Stayora.Entities
+@using Stayora.Infrastructure
+@using Stayora.Models.Admin
+@using Stayora.Services
+@model ReservationListViewModel
+@{
+    ViewData["Title"] = L["Nav.Reservations"].Value;
+    ViewData["Subtitle"] = $"{L["Reservation.ListSubtitle"]} · {L.Plural("Common.RecordCount", Model.Reservations.Count)}";
+    Layout = "_AdminLayout";
+
+    var query = Model.Query;
+    var today = MilanTime.Today;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+@section PageActions {
+    <a class="btn btn-primary" asp-action="CreateReservation">@L["Reservation.New"]</a>
+}
+
+@if (Model.AwaitingCompletionCount > 0 && !query.AwaitingCompletion)
+{
+    <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2" role="status">
+        <span>@L.Plural("Reservation.AwaitingBanner", Model.AwaitingCompletionCount)</span>
+        <a class="btn btn-sm btn-warning" asp-action="ReservationList" asp-route-AwaitingCompletion="true">@L["Reservation.ShowAwaiting"]</a>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header bg-transparent py-3 px-4">
+        <form method="get" role="search" aria-label="@L["Reservation.FilterAriaLabel"]" class="row g-2 align-items-center">
+            @if (query.AwaitingCompletion)
+            {
+                <input type="hidden" name="AwaitingCompletion" value="true" />
+            }
+            <div class="col-sm-6 col-lg-2">
+                <label for="filterStatus" class="visually-hidden">@L["Common.Status"]</label>
+                <select id="filterStatus" name="Status" class="form-select">
+                    <option value="">@L["Filter.AllStatuses"]</option>
+                    @foreach (var status in Enum.GetValues<ReservationStatus>())
+                    {
+                        <option value="@status" selected="@(status == query.Status)">@L[ReservationDisplay.StatusLabelKey(status)]</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <label for="filterHouse" class="visually-hidden">@L["Reservation.House"]</label>
+                <select id="filterHouse" name="HouseId" class="form-select">
+                    <option value="">@L["Reservation.AllHouses"]</option>
+                    @foreach (var house in Model.Houses)
+                    {
+                        <option value="@house.HouseId" selected="@(house.HouseId == query.HouseId)">@house.Title</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="filterFrom" class="visually-hidden">@L["Reservation.From"]</label>
+                <input type="date" id="filterFrom" name="From" value="@query.From?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control" title="@L["Reservation.From"]" />
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="filterTo" class="visually-hidden">@L["Reservation.To"]</label>
+                <input type="date" id="filterTo" name="To" value="@query.To?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" class="form-control" title="@L["Reservation.To"]" />
+            </div>
+            <div class="col-sm-12 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">@L["Filter.Apply"]</button>
+                <a asp-action="ReservationList" class="btn btn-light">@L["Filter.Clear"]</a>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Reservations.Count == 0)
+    {
+        <div class="st-empty">
+            <p class="mb-0 text-body-secondary">@(query.HasFilters ? L["Reservation.NoResults"] : L["Reservation.Empty"])</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table st-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-4">@L["Reservation.House"]</th>
+                        <th scope="col">@L["Reservation.Customer"]</th>
+                        <th scope="col">@L["Reservation.Dates"]</th>
+                        <th scope="col" class="text-end">@L["Reservation.Guests"]</th>
+                        <th scope="col" class="text-end">@L["Reservation.PricePerNight"]</th>
+                        <th scope="col" class="text-end">@L["Reservation.Total"]</th>
+                        <th scope="col">@L["Common.Status"]</th>
+                        <th scope="col" class="pe-4 text-end">@L["Common.Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Reservations)
+                    {
+                        var awaitsCompletion = ReservationRules.AwaitsCompletion(item.Status, item.CheckOutDate, today);
+                        <tr>
+                            <td class="ps-4">
+                                @if (item.HouseTitle is null)
+                                {
+                                    <span class="text-body-secondary fst-italic">@L["Common.UnknownHouse"]</span>
+                                }
+                                else
+                                {
+                                    <a class="fw-semibold" asp-controller="House" asp-action="UpdateHouse" asp-route-id="@item.HouseId">@item.HouseTitle</a>
+                                }
+                            </td>
+                            <td>
+                                @if (item.CustomerName is null)
+                                {
+                                    <span class="text-body-secondary fst-italic">@L["Common.UnknownCustomer"]</span>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Customer" asp-action="CustomerDetail" asp-route-id="@item.CustomerId">@item.CustomerName</a>
+                                }
+                            </td>
+                            <td class="text-nowrap">
+                                @item.CheckInDate.ToString("d MMM yyyy") – @item.CheckOutDate.ToString("d MMM yyyy")
+                                <span class="d-block small text-body-secondary">@L.Plural("Reservation.Nights", item.Nights)</span>
+                            </td>
+                            <td class="text-end st-num">@item.GuestCount</td>
+                            <td class="text-end st-num">@CurrencyFormat.Euro(item.PricePerNight)</td>
+                            <td class="text-end fw-semibold st-num">@CurrencyFormat.Euro(item.TotalPrice)</td>
+                            <td>
+                                <span class="st-badge @ReservationDisplay.StatusCssClass(item.Status)">@L[ReservationDisplay.StatusLabelKey(item.Status)]</span>
+                                <span class="d-block small text-body-secondary mt-1">@L[ReservationDisplay.PaymentLabelKey(item.PaymentStatus)]</span>
+                                @if (awaitsCompletion)
+                                {
+                                    <span class="d-block small fw-semibold text-warning-emphasis mt-1">@L["Reservation.AwaitingCompletion"]</span>
+                                }
+                            </td>
+                            <td class="pe-4 text-end text-nowrap">
+                                @foreach (var next in ReservationRules.NextStatuses(item.Status))
+                                {
+                                    if (next == ReservationStatus.Completed && !awaitsCompletion) continue;
+
+                                    <form asp-action="ChangeStatus" asp-route-id="@item.ReservationId" method="post" class="d-inline">
+                                        <input type="hidden" name="status" value="@next" />
+                                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                        <button type="submit" class="btn btn-sm @ReservationDisplay.ActionCssClass(next) ms-1" data-confirm="@(next == ReservationStatus.Cancelled ? L["Reservation.CancelConfirm", item.CustomerName ?? L["Common.UnknownCustomer"].Value, item.CheckInDate, item.CheckOutDate].Value : null)">@L[ReservationDisplay.ActionLabelKey(next)]</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<partial name="_ConfirmModal" />
+
+@section Scripts {
+    <script src="~/js/confirm-modal.js" asp-append-version="true"></script>
+}

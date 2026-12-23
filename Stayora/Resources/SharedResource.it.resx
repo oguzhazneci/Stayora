@@ -400,4 +400,69 @@
 	<data name="Reservation.Payment.Unpaid" xml:space="preserve"><value>Non pagata</value></data>
 	<data name="Reservation.Payment.Paid" xml:space="preserve"><value>Pagata</value></data>
 	<data name="Reservation.Payment.Refunded" xml:space="preserve"><value>Rimborsata</value></data>
+	<data name="Nav.Operations" xml:space="preserve"><value>Operazioni</value></data>
+	<data name="Nav.Reservations" xml:space="preserve"><value>Prenotazioni</value></data>
+	<data name="Reservation.ListSubtitle" xml:space="preserve"><value>Segui le prenotazioni per stato, alloggio e data.</value></data>
+	<data name="Reservation.Customer" xml:space="preserve"><value>Cliente</value></data>
+	<data name="Reservation.FilterAriaLabel" xml:space="preserve"><value>Filtri prenotazioni</value></data>
+	<data name="Reservation.AllHouses" xml:space="preserve"><value>Tutti gli alloggi</value></data>
+	<data name="Reservation.From" xml:space="preserve"><value>Data iniziale</value></data>
+	<data name="Reservation.To" xml:space="preserve"><value>Data finale</value></data>
+	<data name="Reservation.Empty" xml:space="preserve"><value>Nessuna prenotazione.</value></data>
+	<data name="Reservation.NoResults" xml:space="preserve"><value>Nessuna prenotazione corrisponde ai filtri.</value></data>
+	<data name="Common.UnknownCustomer" xml:space="preserve"><value>Cliente sconosciuto</value></data>
+	<data name="Reservation.New" xml:space="preserve"><value>Nuova prenotazione</value></data>
+	<data name="Reservation.CreateTitle" xml:space="preserve"><value>Nuova prenotazione</value></data>
+	<data name="Reservation.CreateSubtitle" xml:space="preserve"><value>Le prenotazioni vengono create In attesa. Il totale è calcolato dal prezzo attuale per notte dell'alloggio.</value></data>
+	<data name="Reservation.SelectCustomer" xml:space="preserve"><value>Seleziona un cliente</value></data>
+	<data name="Reservation.SelectHouse" xml:space="preserve"><value>Seleziona un alloggio</value></data>
+	<data name="Reservation.CheckIn" xml:space="preserve"><value>Arrivo</value></data>
+	<data name="Reservation.CheckOut" xml:space="preserve"><value>Partenza</value></data>
+	<data name="Reservation.GuestCount" xml:space="preserve"><value>Ospiti</value></data>
+	<data name="Reservation.CapacityHint" xml:space="preserve"><value>Fino a {0} ospiti</value></data>
+	<data name="Reservation.Summary" xml:space="preserve"><value>{0} × {1} = {2}</value></data>
+	<data name="Reservation.SummaryHint" xml:space="preserve"><value>Il totale viene ricalcolato sul server al salvataggio.</value></data>
+	<data name="Reservation.CustomerRequired" xml:space="preserve"><value>Seleziona un cliente.</value></data>
+	<data name="Reservation.HouseRequired" xml:space="preserve"><value>Seleziona un alloggio.</value></data>
+	<data name="Reservation.CheckInRequired" xml:space="preserve"><value>Seleziona la data di arrivo.</value></data>
+	<data name="Reservation.CheckOutRequired" xml:space="preserve"><value>Seleziona la data di partenza.</value></data>
+	<data name="Reservation.GuestRange" xml:space="preserve"><value>Il numero di ospiti deve essere tra {1} e {2}.</value></data>
+	<data name="Reservation.CustomerInvalid" xml:space="preserve"><value>Il cliente selezionato non è stato trovato.</value></data>
+	<data name="Reservation.CustomerPassive" xml:space="preserve"><value>Per i clienti inattivi non si possono creare nuove prenotazioni.</value></data>
+	<data name="Reservation.HouseInvalid" xml:space="preserve"><value>L'alloggio selezionato non è stato trovato.</value></data>
+	<data name="Reservation.HousePassive" xml:space="preserve"><value>Questo alloggio non è pubblicato (inattivo).</value></data>
+	<data name="Reservation.CheckInPast" xml:space="preserve"><value>L'arrivo non può essere prima di oggi (ora di Milano).</value></data>
+	<data name="Reservation.CheckInTooFar" xml:space="preserve"><value>L'arrivo può essere al massimo tra {0} giorni.</value></data>
+	<data name="Reservation.CheckOutBeforeCheckIn" xml:space="preserve"><value>La partenza deve essere almeno un giorno dopo l'arrivo.</value></data>
+	<data name="Reservation.TooManyNights" xml:space="preserve"><value>Una prenotazione può durare al massimo {0} notti.</value></data>
+	<data name="Reservation.OverCapacity" xml:space="preserve"><value>Questo alloggio ospita al massimo {0} persone.</value></data>
+	<data name="Reservation.Created" xml:space="preserve"><value>Prenotazione creata. Stato: In attesa.</value></data>
+	<data name="Reservation.Overlap" xml:space="preserve"><value>Le date selezionate si sovrappongono a un'altra prenotazione ({0:d MMM yyyy} – {1:d MMM yyyy}).</value></data>
+	<data name="Common.GoBack" xml:space="preserve"><value>Indietro</value></data>
+	<data name="Reservation.Action.Confirmed" xml:space="preserve"><value>Conferma</value></data>
+	<data name="Reservation.Action.Completed" xml:space="preserve"><value>Completa</value></data>
+	<data name="Reservation.Action.Cancelled" xml:space="preserve"><value>Annulla prenotazione</value></data>
+	<data name="Reservation.CancelConfirm" xml:space="preserve"><value>La prenotazione di {0} dal {1:d MMM yyyy} al {2:d MMM yyyy} sarà annullata. L'operazione non può essere annullata. Se è stata pagata, verrà segnata come rimborsata.</value></data>
+	<data name="Reservation.AwaitingCompletion" xml:space="preserve"><value>Da completare</value></data>
+	<data name="Reservation.AwaitingBanner.One" xml:space="preserve"><value>{0} prenotazione ha raggiunto la data di partenza ed è da completare.</value></data>
+	<data name="Reservation.AwaitingBanner.Other" xml:space="preserve"><value>{0} prenotazioni hanno raggiunto la data di partenza e sono da completare.</value></data>
+	<data name="Reservation.ShowAwaiting" xml:space="preserve"><value>Mostra</value></data>
+	<data name="Reservation.StatusChanged" xml:space="preserve"><value>Stato della prenotazione aggiornato: {0}.</value></data>
+	<data name="Reservation.NotFound" xml:space="preserve"><value>Prenotazione non trovata.</value></data>
+	<data name="Reservation.NotAllowed" xml:space="preserve"><value>Questo cambio di stato non è consentito.</value></data>
+	<data name="Reservation.TooEarly" xml:space="preserve"><value>Una prenotazione non può essere completata prima della data di partenza.</value></data>
+	<data name="Reservation.Conflict" xml:space="preserve"><value>Lo stato della prenotazione è cambiato nel frattempo. Aggiorna l'elenco e riprova.</value></data>
+	<data name="Nav.Calendar" xml:space="preserve"><value>Calendario</value></data>
+	<data name="Calendar.Subtitle" xml:space="preserve"><value>Segui arrivi e partenze mese per mese. Le prenotazioni annullate non sono mostrate.</value></data>
+	<data name="Calendar.MonthNav" xml:space="preserve"><value>Navigazione mesi</value></data>
+	<data name="Calendar.Previous" xml:space="preserve"><value>Mese precedente</value></data>
+	<data name="Calendar.Next" xml:space="preserve"><value>Mese successivo</value></data>
+	<data name="Calendar.ThisMonth" xml:space="preserve"><value>Questo mese</value></data>
+	<data name="Calendar.CheckIn" xml:space="preserve"><value>Arrivo</value></data>
+	<data name="Calendar.CheckOut" xml:space="preserve"><value>Partenza</value></data>
+	<data name="Calendar.Upcoming" xml:space="preserve"><value>Prossimi 7 giorni</value></data>
+	<data name="Calendar.UpcomingEmpty" xml:space="preserve"><value>Nessun arrivo o partenza nei prossimi 7 giorni.</value></data>
+	<data name="Calendar.Legend" xml:space="preserve"><value>Legenda</value></data>
+	<data name="Calendar.GuestCount.One" xml:space="preserve"><value>{0} ospite</value></data>
+	<data name="Calendar.GuestCount.Other" xml:space="preserve"><value>{0} ospiti</value></data>
 </root>
