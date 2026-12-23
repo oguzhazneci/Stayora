@@ -78,12 +78,11 @@ namespace Stayora.Services.Concrete
 
         private async Task<List<DistrictStatisticsDto>> GetStatisticsAsync()
         {
-            const string addKey = "{ $addFields: { HouseKey: { $toString: '$_id' } } }";
-            var lookup = $"{{ $lookup: {{ from: '{_reservationCollectionName}', localField: 'HouseKey', foreignField: 'HouseId', as: 'Reservations' }} }}";
+            var lookup = $"{{ $lookup: {{ from: '{_reservationCollectionName}', localField: '_id', foreignField: 'HouseId', as: 'Reservations' }} }}";
             const string group = "{ $group: { _id: '$DistrictId', HouseCount: { $sum: 1 }, AveragePrice: { $avg: '$PricePerNight' }, Revenue: { $sum: { $sum: { $map: { input: { $filter: { input: '$Reservations', cond: { $eq: ['$$this.Status', 'Completed'] } } }, in: '$$this.TotalPrice' } } } } } }";
             const string project = "{ $project: { HouseCount: 1, AveragePrice: { $toDecimal: '$AveragePrice' }, Revenue: { $toDecimal: '$Revenue' } } }";
 
-            return await _houseCollection.Aggregate().AppendStage<BsonDocument>(addKey).AppendStage<BsonDocument>(lookup).AppendStage<BsonDocument>(group).AppendStage<DistrictStatisticsDto>(project).ToListAsync();
+            return await _houseCollection.Aggregate().AppendStage<BsonDocument>(lookup).AppendStage<BsonDocument>(group).AppendStage<DistrictStatisticsDto>(project).ToListAsync();
         }
         public async Task<GetByIdDistrictDto?> GetByIdDistrictAsync(string id)
         {

@@ -225,4 +225,76 @@
 	<data name="Validation.ValueRequired" xml:space="preserve"><value>Questo campo non può essere vuoto.</value></data>
 	<data name="Validation.InvalidValue" xml:space="preserve"><value>“{0}” non è un valore valido.</value></data>
 	<data name="Validation.Number" xml:space="preserve"><value>Inserisci un numero.</value></data>
+	<data name="Nav.Houses" xml:space="preserve"><value>Alloggi</value></data>
+	<data name="House.ListSubtitle" xml:space="preserve"><value>Gestisci i tuoi alloggi a Milano.</value></data>
+	<data name="House.ListHeading" xml:space="preserve"><value>Elenco alloggi</value></data>
+	<data name="House.Column" xml:space="preserve"><value>Alloggio</value></data>
+	<data name="House.Price" xml:space="preserve"><value>A notte</value></data>
+	<data name="House.Guests" xml:space="preserve"><value>Ospiti</value></data>
+	<data name="House.Bedrooms" xml:space="preserve"><value>Camere</value></data>
+	<data name="House.Empty" xml:space="preserve"><value>Nessun alloggio corrisponde ai filtri.</value></data>
+	<data name="District.Column" xml:space="preserve"><value>Quartiere</value></data>
+	<data name="Common.UnknownCategory" xml:space="preserve"><value>Categoria sconosciuta</value></data>
+	<data name="Common.UnknownDistrict" xml:space="preserve"><value>Quartiere sconosciuto</value></data>
+	<data name="Filter.AriaLabel" xml:space="preserve"><value>Filtri alloggi</value></data>
+	<data name="Filter.AllCategories" xml:space="preserve"><value>Tutte le categorie</value></data>
+	<data name="Filter.AllDistricts" xml:space="preserve"><value>Tutti i quartieri</value></data>
+	<data name="Filter.AllStatuses" xml:space="preserve"><value>Tutti gli stati</value></data>
+	<data name="Filter.Featured" xml:space="preserve"><value>In vetrina</value></data>
+	<data name="Filter.Apply" xml:space="preserve"><value>Filtra</value></data>
+	<data name="Filter.Clear" xml:space="preserve"><value>Azzera</value></data>
+	<data name="House.New" xml:space="preserve"><value>Nuovo alloggio</value></data>
+	<data name="House.CreateTitle" xml:space="preserve"><value>Nuovo alloggio</value></data>
+	<data name="House.CreateSubtitle" xml:space="preserve"><value>Aggiungi un nuovo alloggio a Milano.</value></data>
+	<data name="House.EditTitle" xml:space="preserve"><value>Modifica alloggio</value></data>
+	<data name="House.EditSubtitle" xml:space="preserve"><value>Aggiorna i dati dell'alloggio.</value></data>
+	<data name="House.SectionBasics" xml:space="preserve"><value>Informazioni di base</value></data>
+	<data name="House.SectionLocation" xml:space="preserve"><value>Posizione</value></data>
+	<data name="House.SectionCapacity" xml:space="preserve"><value>Prezzo e capacità</value></data>
+	<data name="House.Title" xml:space="preserve"><value>Titolo</value></data>
+	<data name="House.SelectCategory" xml:space="preserve"><value>Scegli una categoria</value></data>
+	<data name="House.SelectDistrict" xml:space="preserve"><value>Scegli un quartiere</value></data>
+	<data name="House.Address" xml:space="preserve"><value>Indirizzo</value></data>
+	<data name="House.Latitude" xml:space="preserve"><value>Latitudine</value></data>
+	<data name="House.Longitude" xml:space="preserve"><value>Longitudine</value></data>
+	<data name="House.CoordinatesHint" xml:space="preserve"><value>Facoltativo. Serve a mostrare l'alloggio sulla mappa.</value></data>
+	<data name="House.PricePerNight" xml:space="preserve"><value>Prezzo a notte (€)</value></data>
+	<data name="House.GuestCapacity" xml:space="preserve"><value>Numero massimo di ospiti</value></data>
+	<data name="House.BedCount" xml:space="preserve"><value>Letti</value></data>
+	<data name="House.BathroomCount" xml:space="preserve"><value>Bagni</value></data>
+	<data name="House.SquareMeters" xml:space="preserve"><value>Superficie (m²)</value></data>
+	<data name="House.IsActive" xml:space="preserve"><value>Alloggio pubblicato (visibile sul sito)</value></data>
+	<data name="House.IsFeatured" xml:space="preserve"><value>Alloggio in evidenza (mostrato nella home page)</value></data>
+	<data name="House.TitleRequired" xml:space="preserve"><value>Il titolo in turco è obbligatorio.</value></data>
+	<data name="House.TitleLength" xml:space="preserve"><value>Il titolo può contenere al massimo {1} caratteri.</value></data>
+	<data name="House.CategoryRequired" xml:space="preserve"><value>Scegli una categoria.</value></data>
+	<data name="House.DistrictRequired" xml:space="preserve"><value>Scegli un quartiere.</value></data>
+	<data name="House.InvalidCategory" xml:space="preserve"><value>La categoria selezionata non è stata trovata.</value></data>
+	<data name="House.InvalidDistrict" xml:space="preserve"><value>Il quartiere selezionato non è stato trovato.</value></data>
+	<data name="House.AddressRequired" xml:space="preserve"><value>L'indirizzo è obbligatorio.</value></data>
+	<data name="House.AddressLength" xml:space="preserve"><value>L'indirizzo può contenere al massimo {1} caratteri.</value></data>
+	<data name="House.BedsBelowBedrooms" xml:space="preserve"><value>Il numero di letti non può essere inferiore al numero di camere.</value></data>
+	<data name="House.Created" xml:space="preserve"><value>L'alloggio “{0}” è stato aggiunto.</value></data>
+	<data name="House.Updated" xml:space="preserve"><value>L'alloggio “{0}” è stato aggiornato.</value></data>
+	<data name="House.NotFound" xml:space="preserve"><value>Alloggio non trovato; potrebbe essere stato eliminato.</value></data>
+	<data name="Common.PassiveSuffix" xml:space="preserve"><value>(inattivo)</value></data>
+	<data name="Validation.Range" xml:space="preserve"><value>Il valore deve essere compreso tra {1} e {2}.</value></data>
+	<data name="House.SectionImages" xml:space="preserve"><value>Immagini</value></data>
+	<data name="House.ImagesHint" xml:space="preserve"><value>La prima immagine viene usata come copertina. Usa le frecce per cambiare l'ordine. Massimo {0} immagini.</value></data>
+	<data name="House.AddImage" xml:space="preserve"><value>Aggiungi immagine</value></data>
+	<data name="House.ImageUrl" xml:space="preserve"><value>URL dell'immagine</value></data>
+	<data name="House.MoveUp" xml:space="preserve"><value>Sposta su</value></data>
+	<data name="House.MoveDown" xml:space="preserve"><value>Sposta giù</value></data>
+	<data name="House.RemoveImage" xml:space="preserve"><value>Rimuovi immagine</value></data>
+	<data name="House.Cover" xml:space="preserve"><value>Copertina</value></data>
+	<data name="House.NoImages" xml:space="preserve"><value>Nessuna immagine.</value></data>
+	<data name="House.TooManyImages" xml:space="preserve"><value>Puoi aggiungere al massimo {0} immagini.</value></data>
+	<data name="House.InvalidImageUrl" xml:space="preserve"><value>Gli URL delle immagini devono essere indirizzi validi che iniziano con https:// (massimo 500 caratteri).</value></data>
+	<data name="House.Deleted" xml:space="preserve"><value>Alloggio eliminato.</value></data>
+	<data name="House.InUse.One" xml:space="preserve"><value>Questo alloggio ha {0} prenotazione. Invece di eliminarlo puoi disattivarlo.</value></data>
+	<data name="House.InUse.Other" xml:space="preserve"><value>Questo alloggio ha {0} prenotazioni. Invece di eliminarlo puoi disattivarlo.</value></data>
+	<data name="House.ReservationHint.One" xml:space="preserve"><value>Ha {0} prenotazione</value></data>
+	<data name="House.ReservationHint.Other" xml:space="preserve"><value>Ha {0} prenotazioni</value></data>
+	<data name="House.MissingCategory" xml:space="preserve"><value>La categoria di questo alloggio non esiste più. Scegli una nuova categoria.</value></data>
+	<data name="House.MissingDistrict" xml:space="preserve"><value>Il quartiere di questo alloggio non esiste più. Scegli un nuovo quartiere.</value></data>
 </root>

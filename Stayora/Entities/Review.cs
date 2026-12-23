@@ -8,7 +8,9 @@ public class Review
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string? ReviewId { get; set; }
+    [BsonRepresentation(BsonType.ObjectId)]
     public string HouseId { get; set; } = string.Empty;
+    [BsonRepresentation(BsonType.ObjectId)]
     public string AppUserId { get; set; } = string.Empty;
     public string Comment { get; set; } = string.Empty;
     public int Rating { get; set; }

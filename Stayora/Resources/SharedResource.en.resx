@@ -225,4 +225,76 @@
 	<data name="Validation.ValueRequired" xml:space="preserve"><value>This field cannot be empty.</value></data>
 	<data name="Validation.InvalidValue" xml:space="preserve"><value>“{0}” is not a valid value.</value></data>
 	<data name="Validation.Number" xml:space="preserve"><value>Please enter a number.</value></data>
+	<data name="Nav.Houses" xml:space="preserve"><value>Stays</value></data>
+	<data name="House.ListSubtitle" xml:space="preserve"><value>Manage your stays in Milan.</value></data>
+	<data name="House.ListHeading" xml:space="preserve"><value>Stay list</value></data>
+	<data name="House.Column" xml:space="preserve"><value>Stay</value></data>
+	<data name="House.Price" xml:space="preserve"><value>Per night</value></data>
+	<data name="House.Guests" xml:space="preserve"><value>Guests</value></data>
+	<data name="House.Bedrooms" xml:space="preserve"><value>Bedrooms</value></data>
+	<data name="House.Empty" xml:space="preserve"><value>No stays match these filters.</value></data>
+	<data name="District.Column" xml:space="preserve"><value>District</value></data>
+	<data name="Common.UnknownCategory" xml:space="preserve"><value>Unknown category</value></data>
+	<data name="Common.UnknownDistrict" xml:space="preserve"><value>Unknown district</value></data>
+	<data name="Filter.AriaLabel" xml:space="preserve"><value>Stay filters</value></data>
+	<data name="Filter.AllCategories" xml:space="preserve"><value>All categories</value></data>
+	<data name="Filter.AllDistricts" xml:space="preserve"><value>All districts</value></data>
+	<data name="Filter.AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+	<data name="Filter.Featured" xml:space="preserve"><value>In showcase</value></data>
+	<data name="Filter.Apply" xml:space="preserve"><value>Filter</value></data>
+	<data name="Filter.Clear" xml:space="preserve"><value>Clear</value></data>
+	<data name="House.New" xml:space="preserve"><value>New stay</value></data>
+	<data name="House.CreateTitle" xml:space="preserve"><value>New Stay</value></data>
+	<data name="House.CreateSubtitle" xml:space="preserve"><value>Add a new stay in Milan.</value></data>
+	<data name="House.EditTitle" xml:space="preserve"><value>Edit Stay</value></data>
+	<data name="House.EditSubtitle" xml:space="preserve"><value>Update the stay details.</value></data>
+	<data name="House.SectionBasics" xml:space="preserve"><value>Basic details</value></data>
+	<data name="House.SectionLocation" xml:space="preserve"><value>Location</value></data>
+	<data name="House.SectionCapacity" xml:space="preserve"><value>Price and capacity</value></data>
+	<data name="House.Title" xml:space="preserve"><value>Title</value></data>
+	<data name="House.SelectCategory" xml:space="preserve"><value>Choose a category</value></data>
+	<data name="House.SelectDistrict" xml:space="preserve"><value>Choose a district</value></data>
+	<data name="House.Address" xml:space="preserve"><value>Address</value></data>
+	<data name="House.Latitude" xml:space="preserve"><value>Latitude</value></data>
+	<data name="House.Longitude" xml:space="preserve"><value>Longitude</value></data>
+	<data name="House.CoordinatesHint" xml:space="preserve"><value>Optional. Used to show the stay on a map.</value></data>
+	<data name="House.PricePerNight" xml:space="preserve"><value>Price per night (€)</value></data>
+	<data name="House.GuestCapacity" xml:space="preserve"><value>Guest capacity</value></data>
+	<data name="House.BedCount" xml:space="preserve"><value>Beds</value></data>
+	<data name="House.BathroomCount" xml:space="preserve"><value>Bathrooms</value></data>
+	<data name="House.SquareMeters" xml:space="preserve"><value>Area (m²)</value></data>
+	<data name="House.IsActive" xml:space="preserve"><value>Stay is published (visible on the site)</value></data>
+	<data name="House.IsFeatured" xml:space="preserve"><value>Featured stay (shown on the home page)</value></data>
+	<data name="House.TitleRequired" xml:space="preserve"><value>The Turkish title is required.</value></data>
+	<data name="House.TitleLength" xml:space="preserve"><value>Title can be at most {1} characters.</value></data>
+	<data name="House.CategoryRequired" xml:space="preserve"><value>Please choose a category.</value></data>
+	<data name="House.DistrictRequired" xml:space="preserve"><value>Please choose a district.</value></data>
+	<data name="House.InvalidCategory" xml:space="preserve"><value>The selected category was not found.</value></data>
+	<data name="House.InvalidDistrict" xml:space="preserve"><value>The selected district was not found.</value></data>
+	<data name="House.AddressRequired" xml:space="preserve"><value>The address is required.</value></data>
+	<data name="House.AddressLength" xml:space="preserve"><value>Address can be at most {1} characters.</value></data>
+	<data name="House.BedsBelowBedrooms" xml:space="preserve"><value>The number of beds cannot be lower than the number of bedrooms.</value></data>
+	<data name="House.Created" xml:space="preserve"><value>Stay “{0}” was added.</value></data>
+	<data name="House.Updated" xml:space="preserve"><value>Stay “{0}” was updated.</value></data>
+	<data name="House.NotFound" xml:space="preserve"><value>Stay not found; it may have been deleted.</value></data>
+	<data name="Common.PassiveSuffix" xml:space="preserve"><value>(inactive)</value></data>
+	<data name="Validation.Range" xml:space="preserve"><value>The value must be between {1} and {2}.</value></data>
+	<data name="House.SectionImages" xml:space="preserve"><value>Images</value></data>
+	<data name="House.ImagesHint" xml:space="preserve"><value>The first image is used as the cover. Use the arrows to change the order. Up to {0} images.</value></data>
+	<data name="House.AddImage" xml:space="preserve"><value>Add image</value></data>
+	<data name="House.ImageUrl" xml:space="preserve"><value>Image URL</value></data>
+	<data name="House.MoveUp" xml:space="preserve"><value>Move up</value></data>
+	<data name="House.MoveDown" xml:space="preserve"><value>Move down</value></data>
+	<data name="House.RemoveImage" xml:space="preserve"><value>Remove image</value></data>
+	<data name="House.Cover" xml:space="preserve"><value>Cover</value></data>
+	<data name="House.NoImages" xml:space="preserve"><value>No images yet.</value></data>
+	<data name="House.TooManyImages" xml:space="preserve"><value>You can add up to {0} images.</value></data>
+	<data name="House.InvalidImageUrl" xml:space="preserve"><value>Image URLs must be valid addresses starting with https:// (up to 500 characters).</value></data>
+	<data name="House.Deleted" xml:space="preserve"><value>Stay deleted.</value></data>
+	<data name="House.InUse.One" xml:space="preserve"><value>This stay has {0} reservation. You can deactivate it instead of deleting it.</value></data>
+	<data name="House.InUse.Other" xml:space="preserve"><value>This stay has {0} reservations. You can deactivate it instead of deleting it.</value></data>
+	<data name="House.ReservationHint.One" xml:space="preserve"><value>Has {0} reservation</value></data>
+	<data name="House.ReservationHint.Other" xml:space="preserve"><value>Has {0} reservations</value></data>
+	<data name="House.MissingCategory" xml:space="preserve"><value>This stay's category no longer exists. Please choose a new category.</value></data>
+	<data name="House.MissingDistrict" xml:space="preserve"><value>This stay's district no longer exists. Please choose a new district.</value></data>
 </root>

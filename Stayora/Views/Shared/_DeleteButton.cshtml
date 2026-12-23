@@ -2,7 +2,7 @@
 
 @if (Model.UsageCount > 0)
 {
-    <span class="d-inline-block @Model.CssClass" tabindex="0" title="@L.Plural("Common.InUseHint", Model.UsageCount)">
+    <span class="d-inline-block @Model.CssClass" tabindex="0" title="@L.Plural(Model.HintKey, Model.UsageCount)">
         <button type="button" class="btn btn-sm btn-outline-danger" disabled>@L["Common.Delete"]</button>
     </span>
 }

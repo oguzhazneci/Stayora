@@ -10,10 +10,12 @@ public class House
     public string? HouseId { get; set; }
     public LocalizedText Title { get; set; } = new();
     public LocalizedText Description { get; set; } = new();
+    [BsonRepresentation(BsonType.ObjectId)]
     public string CategoryId { get; set; } = string.Empty;
+    [BsonRepresentation(BsonType.ObjectId)]
     public string DistrictId { get; set; } = string.Empty;
-    public List<string> AmenityIds { get; set; } = new();
-    public string Address { get; set; } = string.Empty;
+    [BsonRepresentation(BsonType.ObjectId)]
+    public List<string> AmenityIds { get; set; } = new(); public string Address { get; set; } = string.Empty;
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
     public decimal PricePerNight { get; set; }

@@ -29,10 +29,10 @@ public class GeneralMapping : Profile
         CreateMap<Amenity, GetByIdAmenityDto>();
         CreateMap<GetByIdAmenityDto, UpdateAmenityDto>();
 
-        CreateMap<CreateHouseDto, House>().ForMember(d => d.Title, o => o.MapFrom(s => s.LocalizedTitle)).ForMember(d => d.Description, o => o.MapFrom(s => s.LocalizedDescription));
-        CreateMap<UpdateHouseDto, House>().IncludeBase<CreateHouseDto, House>();
+        CreateMap<CreateHouseDto, House>().ForMember(d => d.Title, o => o.MapFrom(s => s.LocalizedTitle)).ForMember(d => d.Description, o => o.MapFrom(s => s.LocalizedDescription)).ForMember(d => d.ImageUrl, o => o.MapFrom(s => s.Images.FirstOrDefault())); CreateMap<UpdateHouseDto, House>().IncludeBase<CreateHouseDto, House>();
         CreateMap<House, ResultHouseDto>();
         CreateMap<House, GetByIdHouseDto>();
+        CreateMap<GetByIdHouseDto, UpdateHouseDto>();
 
         CreateMap<CreateReviewDto, Review>();
         CreateMap<Review, ResultReviewDto>();

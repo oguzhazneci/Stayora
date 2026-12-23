@@ -13,6 +13,8 @@ using Stayora.Services.Concrete;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Stayora.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -69,6 +71,8 @@ builder.Services.AddOptions<MvcOptions>().Configure<IStringLocalizerFactory>((op
     options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => localizer["Validation.ValueRequired"]);
     options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((value, _) => localizer["Validation.InvalidValue", value]);
     options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(_ => localizer["Validation.Number"]);
+    var formFactory = options.ValueProviderFactories.OfType<FormValueProviderFactory>().First();
+    options.ValueProviderFactories[options.ValueProviderFactories.IndexOf(formFactory)] = new InvariantFormValueProviderFactory();
 });
 
 var app = builder.Build();

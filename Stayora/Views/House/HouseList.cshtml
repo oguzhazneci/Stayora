@@ -1,0 +1,143 @@
+﻿@using Stayora.Dtos.HouseDtos
+@using Stayora.Models.Admin
+@model HouseListViewModel
+@{
+    ViewData["Title"] = L["Nav.Houses"].Value;
+    ViewData["Subtitle"] = $"{L["House.ListSubtitle"]} · {L.Plural("Common.RecordCount", Model.Houses.Count)}";
+    Layout = "_AdminLayout";
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+
+    var statuses = new (HouseStatusFilter Value, string LabelKey)[]
+    {
+        (HouseStatusFilter.All, "Filter.AllStatuses"),
+        (HouseStatusFilter.Active, "Common.Active"),
+        (HouseStatusFilter.Passive, "Common.Passive"),
+        (HouseStatusFilter.Featured, "Filter.Featured")
+    };
+}
+
+@section PageActions {
+    <a class="btn btn-primary" asp-action="CreateHouse">@L["House.New"]</a>
+}
+
+<div class="card">
+    <div class="card-header bg-transparent py-3 px-4">
+        <form method="get" role="search" aria-label="@L["Filter.AriaLabel"]" class="row g-2 align-items-center">
+            <div class="col-sm-6 col-lg-3">
+                <label for="filterCategory" class="visually-hidden">@L["Category.Column"]</label>
+                <select id="filterCategory" name="CategoryId" class="form-select">
+                    <option value="">@L["Filter.AllCategories"]</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.CategoryId" selected="@(category.CategoryId == Model.Query.CategoryId)">@category.CategoryName</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="filterDistrict" class="visually-hidden">@L["District.Column"]</label>
+                <select id="filterDistrict" name="DistrictId" class="form-select">
+                    <option value="">@L["Filter.AllDistricts"]</option>
+                    @foreach (var district in Model.Districts)
+                    {
+                        <option value="@district.DistrictId" selected="@(district.DistrictId == Model.Query.DistrictId)">@district.DistrictName</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <label for="filterStatus" class="visually-hidden">@L["Common.Status"]</label>
+                <select id="filterStatus" name="Status" class="form-select">
+                    @foreach (var status in statuses)
+                    {
+                        <option value="@status.Value" selected="@(status.Value == Model.Query.Status)">@L[status.LabelKey]</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">@L["Filter.Apply"]</button>
+                <a asp-action="HouseList" class="btn btn-light">@L["Filter.Clear"]</a>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Houses.Count == 0)
+    {
+        <div class="st-empty">
+            <p class="mb-0 text-body-secondary">@L["House.Empty"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table st-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-4">@L["House.Column"]</th>
+                        <th scope="col">@L["Category.Column"]</th>
+                        <th scope="col">@L["District.Column"]</th>
+                        <th scope="col" class="text-end">@L["House.Price"]</th>
+                        <th scope="col" class="text-end">@L["House.Guests"]</th>
+                        <th scope="col" class="text-end">@L["House.Bedrooms"]</th>
+                        <th scope="col">@L["Common.Showcase"]</th>
+                        <th scope="col">@L["Common.Status"]</th>
+                        <th scope="col" class="pe-4 text-end">@L["Common.Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Houses)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    @if (string.IsNullOrWhiteSpace(item.ImageUrl))
+                                    {
+                                        <span class="st-house-thumb" aria-hidden="true">@(item.Title.ToString() is { Length: > 0 } title ? title[..1] : "?")</span>
+                                    }
+                                    else
+                                    {
+                                        <img class="st-house-thumb" src="@item.ImageUrl" alt="" loading="lazy" />
+                                    }
+                                    <span class="fw-semibold">@item.Title</span>
+                                </div>
+                            </td>
+                            <td>
+                                @if (item.CategoryName is null)
+                                {
+                                    <span class="text-body-secondary fst-italic">@L["Common.UnknownCategory"]</span>
+                                }
+                                else
+                                {
+                                    @item.CategoryName
+                                }
+                            </td>
+                            <td>
+                                @if (item.DistrictName is null)
+                                {
+                                    <span class="text-body-secondary fst-italic">@L["Common.UnknownDistrict"]</span>
+                                }
+                                else
+                                {
+                                    @item.DistrictName
+                                }
+                            </td>
+                            <td class="text-end fw-semibold st-num">@CurrencyFormat.Euro(item.PricePerNight)</td>
+                            <td class="text-end st-num">@item.GuestCapacity</td>
+                            <td class="text-end st-num">@item.BedroomCount</td>
+                            <td>
+                                <partial name="_FeaturedToggle" model="new FeaturedToggleModel(item.HouseId, item.IsFeatured, null, ReturnUrl: returnUrl)" />
+                            </td>
+                            <td>
+                                <partial name="_ActiveToggle" model="new ActiveToggleModel(item.HouseId, item.IsActive, ReturnUrl: returnUrl)" />
+                            </td>
+                            <td class="pe-4 text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="UpdateHouse" asp-route-id="@item.HouseId">@L["Common.Edit"]</a>
+                                <partial name="_DeleteButton" model='new DeleteButtonModel(Url.Action("DeleteHouse", new { id = item.HouseId, returnUrl })!, item.Title.ToString(), item.ReservationCount, "ms-1", "House.ReservationHint")' />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<partial name="_DeleteConfirmModal" />

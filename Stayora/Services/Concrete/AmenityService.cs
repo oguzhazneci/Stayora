@@ -28,7 +28,7 @@ public class AmenityService : IAmenityService
     {
         var values = await _amenityCollection.Find(x => true).SortBy(x => x.AmenityName.Tr).ToListAsync();
         var usage = await _houseCollection.Aggregate().AppendStage<BsonDocument>("{ $unwind: '$AmenityIds' }").AppendStage<BsonDocument>("{ $group: { _id: '$AmenityIds', Count: { $sum: 1 } } }").ToListAsync();
-        var counts = usage.ToDictionary(x => x["_id"].AsString, x => x["Count"].AsInt32);
+        var counts = usage.ToDictionary(x => x["_id"].ToString(), x => x["Count"].AsInt32);
 
         var result = _mapper.Map<List<ResultAmenityDto>>(values);
         result.ForEach(x => x.HouseCount = counts.GetValueOrDefault(x.AmenityId));

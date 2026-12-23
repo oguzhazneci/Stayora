@@ -1,0 +1,182 @@
+﻿@using System.Globalization
+@using Stayora.Dtos.HouseDtos
+@using Stayora.Models.Admin
+@model CreateHouseDto
+@{
+    var options = (HouseFormOptions)ViewData["Options"]!;
+}
+
+<h2 class="st-form-section">@L["House.SectionBasics"]</h2>
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["House.Title"] <span class="text-danger">*</span></legend>
+    <div class="st-lang-fields">
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="TitleTr">TR</label>
+                <input asp-for="TitleTr" class="form-control" lang="tr" autocomplete="off" />
+            </div>
+            <span asp-validation-for="TitleTr"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="TitleEn">EN</label>
+                <input asp-for="TitleEn" class="form-control" lang="en" autocomplete="off" />
+            </div>
+            <span asp-validation-for="TitleEn"></span>
+        </div>
+        <div>
+            <div class="input-group">
+                <label class="input-group-text" asp-for="TitleIt">IT</label>
+                <input asp-for="TitleIt" class="form-control" lang="it" autocomplete="off" />
+            </div>
+            <span asp-validation-for="TitleIt"></span>
+        </div>
+    </div>
+    <div class="form-text">@L["Translation.Hint"]</div>
+</fieldset>
+
+<fieldset class="mb-4">
+    <legend class="form-label fw-semibold fs-6">@L["Common.Description"]</legend>
+    <div class="st-lang-fields is-stacked">
+        <div>
+            <label asp-for="DescriptionTr" class="form-label small text-body-secondary mb-1">TR</label>
+            <textarea asp-for="DescriptionTr" class="form-control" rows="3" lang="tr"></textarea>
+            <span asp-validation-for="DescriptionTr"></span>
+        </div>
+        <div>
+            <label asp-for="DescriptionEn" class="form-label small text-body-secondary mb-1">EN</label>
+            <textarea asp-for="DescriptionEn" class="form-control" rows="3" lang="en"></textarea>
+            <span asp-validation-for="DescriptionEn"></span>
+        </div>
+        <div>
+            <label asp-for="DescriptionIt" class="form-label small text-body-secondary mb-1">IT</label>
+            <textarea asp-for="DescriptionIt" class="form-control" rows="3" lang="it"></textarea>
+            <span asp-validation-for="DescriptionIt"></span>
+        </div>
+    </div>
+</fieldset>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6">
+        <label asp-for="CategoryId" class="form-label fw-semibold">@L["Category.Column"] <span class="text-danger">*</span></label>
+        <select asp-for="CategoryId" class="form-select">
+            <option value="">@L["House.SelectCategory"]</option>
+            @foreach (var category in options.Categories)
+            {
+                <option value="@category.CategoryId">@category.CategoryName @(category.IsActive ? null : L["Common.PassiveSuffix"])</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="DistrictId" class="form-label fw-semibold">@L["District.Column"] <span class="text-danger">*</span></label>
+        <select asp-for="DistrictId" class="form-select">
+            <option value="">@L["House.SelectDistrict"]</option>
+            @foreach (var district in options.Districts)
+            {
+                <option value="@district.DistrictId">@district.DistrictName @(district.IsActive ? null : L["Common.PassiveSuffix"])</option>
+            }
+        </select>
+        <span asp-validation-for="DistrictId"></span>
+    </div>
+</div>
+
+<h2 class="st-form-section">@L["House.SectionLocation"]</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <label asp-for="Address" class="form-label fw-semibold">@L["House.Address"] <span class="text-danger">*</span></label>
+        <input asp-for="Address" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Address"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="Latitude" class="form-label fw-semibold">@L["House.Latitude"]</label>
+        <input asp-for="Latitude" type="number" class="form-control" value="@Model.Latitude?.ToString(CultureInfo.InvariantCulture)" />
+        <span asp-validation-for="Latitude"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="Longitude" class="form-label fw-semibold">@L["House.Longitude"]</label>
+        <input asp-for="Longitude" type="number" class="form-control" value="@Model.Longitude?.ToString(CultureInfo.InvariantCulture)" />
+        <span asp-validation-for="Longitude"></span>
+    </div>
+    <div class="col-12 form-text mt-1">@L["House.CoordinatesHint"]</div>
+</div>
+
+<h2 class="st-form-section">@L["House.SectionCapacity"]</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <label asp-for="PricePerNight" class="form-label fw-semibold">@L["House.PricePerNight"] <span class="text-danger">*</span></label>
+        <input asp-for="PricePerNight" type="number" class="form-control" value="@Model.PricePerNight?.ToString(CultureInfo.InvariantCulture)" />
+        <span asp-validation-for="PricePerNight"></span>
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="GuestCapacity" class="form-label fw-semibold">@L["House.GuestCapacity"] <span class="text-danger">*</span></label>
+        <input asp-for="GuestCapacity" class="form-control" />
+        <span asp-validation-for="GuestCapacity"></span>
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="SquareMeters" class="form-label fw-semibold">@L["House.SquareMeters"] <span class="text-danger">*</span></label>
+        <input asp-for="SquareMeters" class="form-control" />
+        <span asp-validation-for="SquareMeters"></span>
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="BedroomCount" class="form-label fw-semibold">@L["House.Bedrooms"] <span class="text-danger">*</span></label>
+        <input asp-for="BedroomCount" class="form-control" />
+        <span asp-validation-for="BedroomCount"></span>
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="BedCount" class="form-label fw-semibold">@L["House.BedCount"] <span class="text-danger">*</span></label>
+        <input asp-for="BedCount" class="form-control" />
+        <span asp-validation-for="BedCount"></span>
+    </div>
+    <div class="col-sm-4">
+        <label asp-for="BathroomCount" class="form-label fw-semibold">@L["House.BathroomCount"] <span class="text-danger">*</span></label>
+        <input asp-for="BathroomCount" class="form-control" />
+        <span asp-validation-for="BathroomCount"></span>
+    </div>
+</div>
+
+<fieldset class="mb-4">
+    <legend class="st-form-section">@L["House.SectionImages"]</legend>
+    <p class="form-text mt-0 mb-2">@L["House.ImagesHint", CreateHouseDto.MaxImages]</p>
+    <ol class="st-image-list" data-image-list data-max="@CreateHouseDto.MaxImages">
+        @foreach (var image in Model.Images)
+        {
+            <partial name="_HouseImageRow" model="image" />
+        }
+    </ol>
+    <p class="text-body-secondary small" hidden="@(Model.Images.Count > 0)" data-image-empty>@L["House.NoImages"]</p>
+    <button type="button" class="btn btn-outline-primary btn-sm" data-image-add>@L["House.AddImage"]</button>
+    <template data-image-template>
+        <partial name="_HouseImageRow" model="string.Empty" />
+    </template>
+    <div><span asp-validation-for="Images"></span></div>
+</fieldset>
+
+<fieldset class="mb-4">
+    <legend class="st-form-section">@L["Nav.Amenities"]</legend>
+    <div class="st-check-grid">
+        @foreach (var amenity in options.Amenities)
+        {
+            var inputId = $"amenity-{amenity.AmenityId}";
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="AmenityIds" value="@amenity.AmenityId" id="@inputId" checked="@Model.AmenityIds.Contains(amenity.AmenityId)" />
+                <label class="form-check-label d-inline-flex align-items-center gap-2" for="@inputId">
+                    <svg class="st-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(AmenityIcons.GetSvg(amenity.Icon))</svg>
+                    @amenity.AmenityName @(amenity.IsActive ? null : L["Common.PassiveSuffix"])
+                </label>
+            </div>
+        }
+    </div>
+</fieldset>
+
+<div class="form-check form-switch mb-2">
+    <input asp-for="IsActive" class="form-check-input" role="switch" />
+    <label asp-for="IsActive" class="form-check-label">@L["House.IsActive"]</label>
+</div>
+<div class="form-check form-switch">
+    <input asp-for="IsFeatured" class="form-check-input" role="switch" />
+    <label asp-for="IsFeatured" class="form-check-label">@L["House.IsFeatured"]</label>
+</div>

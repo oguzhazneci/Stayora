@@ -1,0 +1,20 @@
+﻿@model string
+
+<li class="st-image-row">
+    <span class="st-image-preview">
+        <img src="@(Model.StartsWith("https://") ? Model : null)" alt="" loading="lazy" data-image-preview />
+        <span class="st-image-cover">@L["House.Cover"]</span>
+    </span>
+    <input type="url" name="Images" value="@Model" class="form-control" placeholder="https://..." aria-label="@L["House.ImageUrl"]" autocomplete="off" data-image-input />
+    <div class="btn-group btn-group-sm" role="group">
+        <button type="button" class="btn btn-light" title="@L["House.MoveUp"]" aria-label="@L["House.MoveUp"]" data-image-up>
+            <svg class="st-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        </button>
+        <button type="button" class="btn btn-light" title="@L["House.MoveDown"]" aria-label="@L["House.MoveDown"]" data-image-down>
+            <svg class="st-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        </button>
+        <button type="button" class="btn btn-light" title="@L["House.RemoveImage"]" aria-label="@L["House.RemoveImage"]" data-image-remove>
+            <svg class="st-inline-icon text-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+    </div>
+</li>

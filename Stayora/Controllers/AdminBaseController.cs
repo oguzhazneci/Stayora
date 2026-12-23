@@ -24,6 +24,9 @@ public abstract class AdminBaseController : Controller
         else Error(errorKey, args);
     }
 
+
+    protected IActionResult RedirectToLocal(string? returnUrl, string fallbackAction) => Url.IsLocalUrl(returnUrl) ? Redirect(returnUrl) : RedirectToAction(fallbackAction);
+
     protected void NotifyDelete(DeletionResult result, string entity)
     {
         switch (result.Outcome)

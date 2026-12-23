@@ -2,5 +2,9 @@
 
 <form asp-action="SetActive" asp-route-id="@Model.Id" method="post" class="@Model.CssClass">
     <input type="hidden" name="isActive" value="@(Model.IsActive ? "false" : "true")" />
+    @if (Model.ReturnUrl is not null)
+    {
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+    }
     <button type="submit" class="st-badge st-badge-toggle @(Model.IsActive ? "st-badge-active" : "st-badge-passive")">@(Model.IsActive ? L["Common.Active"] : L["Common.Passive"])<span class="visually-hidden"> – @(Model.IsActive ? L["Common.MakePassive"] : L["Common.MakeActive"])</span></button>
 </form>

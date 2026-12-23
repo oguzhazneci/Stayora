@@ -1,0 +1,27 @@
+﻿@using Stayora.Dtos.HouseDtos
+@model UpdateHouseDto
+@{
+    ViewData["Title"] = L["House.EditTitle"].Value;
+    ViewData["Subtitle"] = L["House.EditSubtitle"].Value;
+    Layout = "_AdminLayout";
+}
+
+<div class="card st-form-card is-wide">
+    <form asp-action="UpdateHouse" method="post">
+        <input type="hidden" asp-for="HouseId" />
+
+        <div class="card-body p-4">
+            <partial name="_HouseFields" model="Model" />
+        </div>
+
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
+            <a asp-action="HouseList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.SaveChanges"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/house-images.js" asp-append-version="true"></script>
+}

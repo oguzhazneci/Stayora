@@ -8,7 +8,9 @@ public class Reservation
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
     public string? ReservationId { get; set; }
+    [BsonRepresentation(BsonType.ObjectId)]
     public string HouseId { get; set; } = string.Empty;
+    [BsonRepresentation(BsonType.ObjectId)]
     public string AppUserId { get; set; } = string.Empty;
     public DateTime CheckInDate { get; set; }
     public DateTime CheckOutDate { get; set; }
