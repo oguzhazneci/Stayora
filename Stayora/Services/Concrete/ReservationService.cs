@@ -15,12 +15,14 @@ public class ReservationService : IReservationService
     private readonly IMongoCollection<Reservation> _reservationCollection;
     private readonly IMongoCollection<House> _houseCollection;
     private readonly IMongoCollection<AppUser> _customerCollection;
+    private readonly string _reviewCollectionName;
 
     public ReservationService(IMongoDatabase database, IOptions<MongoDbSettings> settings)
     {
         _reservationCollection = database.GetCollection<Reservation>(settings.Value.ReservationCollectionName);
         _houseCollection = database.GetCollection<House>(settings.Value.HouseCollectionName);
         _customerCollection = database.GetCollection<AppUser>(settings.Value.AppUserCollectionName);
+        _reviewCollectionName = settings.Value.ReviewCollectionName;
     }
 
     public async Task<List<ReservationListItemDto>> GetReservationListAsync(ReservationListQuery query)
@@ -47,6 +49,12 @@ public class ReservationService : IReservationService
         var checksIn = builder.Gte(x => x.CheckInDate, start) & builder.Lte(x => x.CheckInDate, end);
         var checksOut = builder.Gte(x => x.CheckOutDate, start) & builder.Lte(x => x.CheckOutDate, end);
         return await QueryAsync(builder.Ne(x => x.Status, ReservationStatus.Cancelled) & (checksIn | checksOut));
+    }
+
+    public async Task<ReservationListItemDto?> GetReservationAsync(string id)
+    {
+        if (!ObjectId.TryParse(id, out _)) return null;
+        return (await QueryAsync(Builders<Reservation>.Filter.Eq(x => x.ReservationId, id))).FirstOrDefault();
     }
 
     public async Task<long> CountAwaitingCompletionAsync()
@@ -109,9 +117,10 @@ public class ReservationService : IReservationService
     {
         var houseLookup = $"{{ $lookup: {{ from: '{_houseCollection.CollectionNamespace.CollectionName}', localField: 'HouseId', foreignField: '_id', as: 'House' }} }}";
         var customerLookup = $"{{ $lookup: {{ from: '{_customerCollection.CollectionNamespace.CollectionName}', localField: 'AppUserId', foreignField: '_id', as: 'Customer' }} }}";
-        const string project = "{ $project: { HouseId: 1, CustomerId: '$AppUserId', CheckInDate: 1, CheckOutDate: 1, GuestCount: 1, PricePerNight: 1, TotalPrice: 1, Status: 1, PaymentStatus: 1, HouseTitle: { $first: '$House.Title' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' } } }";
+        var reviewLookup = $"{{ $lookup: {{ from: '{_reviewCollectionName}', localField: '_id', foreignField: 'ReservationId', as: 'Reviews' }} }}";
+        const string project = "{ $project: { HouseId: 1, CustomerId: '$AppUserId', CheckInDate: 1, CheckOutDate: 1, GuestCount: 1, PricePerNight: 1, TotalPrice: 1, Status: 1, PaymentStatus: 1, HouseTitle: { $first: '$House.Title' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' }, HasReview: { $gt: [{ $size: '$Reviews' }, 0] } } }";
 
-        return await _reservationCollection.Aggregate().Match(filter).SortByDescending(x => x.CheckInDate).AppendStage<BsonDocument>(houseLookup).AppendStage<BsonDocument>(customerLookup).AppendStage<ReservationListItemDto>(project).ToListAsync();
+        return await _reservationCollection.Aggregate().Match(filter).SortByDescending(x => x.CheckInDate).AppendStage<BsonDocument>(houseLookup).AppendStage<BsonDocument>(customerLookup).AppendStage<BsonDocument>(reviewLookup).AppendStage<ReservationListItemDto>(project).ToListAsync();
     }
 
     private async Task<Reservation?> FindOverlapAsync(string houseId, DateTime checkIn, DateTime checkOut)

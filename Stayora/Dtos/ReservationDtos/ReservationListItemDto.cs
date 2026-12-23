@@ -31,6 +31,8 @@ public class ReservationListItemDto
     [BsonRepresentation(BsonType.String)]
     public PaymentStatus PaymentStatus { get; set; }
 
+    public bool HasReview { get; set; }
+
     [BsonIgnore]
     public string? CustomerName => CustomerFirstName is null ? null : $"{CustomerFirstName} {CustomerLastName}".Trim();
 

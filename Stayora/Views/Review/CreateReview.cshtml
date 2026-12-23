@@ -1,0 +1,64 @@
+﻿@using Stayora.Dtos.ReservationDtos
+@using Stayora.Dtos.ReviewDtos
+@model CreateReviewDto
+@{
+    ViewData["Title"] = L["Review.CreateTitle"].Value;
+    ViewData["Subtitle"] = L["Review.CreateSubtitle"].Value;
+    Layout = "_AdminLayout";
+
+    var reservation = (ReservationListItemDto)ViewData["Reservation"]!;
+}
+
+<div class="card st-form-card">
+    <form asp-action="CreateReview" method="post">
+        <input type="hidden" asp-for="ReservationId" />
+
+        <div class="card-body p-4">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" role="alert"></div>
+
+            <h2 class="st-form-section">@L["Review.Stay"]</h2>
+            <dl class="st-detail-list mb-4">
+                <div>
+                    <dt>@L["Reservation.House"]</dt>
+                    <dd>@(reservation.HouseTitle?.ToString() ?? L["Common.UnknownHouse"].Value)</dd>
+                </div>
+                <div>
+                    <dt>@L["Reservation.Customer"]</dt>
+                    <dd>@(reservation.CustomerName ?? L["Common.UnknownCustomer"].Value)</dd>
+                </div>
+                <div>
+                    <dt>@L["Reservation.Dates"]</dt>
+                    <dd>@reservation.CheckInDate.ToString("d MMM yyyy") – @reservation.CheckOutDate.ToString("d MMM yyyy") <small class="text-body-secondary fw-normal">· @L.Plural("Reservation.Nights", reservation.Nights)</small></dd>
+                </div>
+            </dl>
+
+            <fieldset class="mb-3">
+                <legend class="form-label fw-semibold fs-6">@L["Review.RatingFilter"] <span class="text-danger">*</span></legend>
+                <div class="st-rating-picker">
+                    @for (var stars = 1; stars <= 5; stars++)
+                    {
+                        <input type="radio" asp-for="Rating" value="@stars" id="rating-@stars" class="btn-check" />
+                        <label class="btn btn-outline-secondary" for="rating-@stars"><span aria-hidden="true">@stars ★</span><span class="visually-hidden">@L.Plural("Review.Stars", stars)</span></label>
+                    }
+                </div>
+                <span asp-validation-for="Rating"></span>
+            </fieldset>
+
+            <div>
+                <label asp-for="Comment" class="form-label fw-semibold">@L["Review.Comment"] <span class="text-danger">*</span></label>
+                <textarea asp-for="Comment" class="form-control" rows="5" maxlength="@CreateReviewDto.MaxCommentLength" aria-describedby="commentHint"></textarea>
+                <div id="commentHint" class="form-text">@L["Review.CommentHint"]</div>
+                <span asp-validation-for="Comment"></span>
+            </div>
+        </div>
+
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
+            <a asp-controller="Reservation" asp-action="ReservationList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.Save"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

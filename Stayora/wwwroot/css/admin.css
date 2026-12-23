@@ -1271,3 +1271,17 @@ a.st-stat:focus-visible {
     .st-agenda-item:last-child {
         border-bottom: 0;
     }
+/* ---------- Yorum ekleme ---------- */
+.st-rating-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+    .st-rating-picker .btn {
+        min-width: 4rem;
+    }
+
+.validation-summary-valid.alert {
+    display: none;
+}

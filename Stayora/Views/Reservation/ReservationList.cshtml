@@ -141,6 +141,10 @@
                                         <button type="submit" class="btn btn-sm @ReservationDisplay.ActionCssClass(next) ms-1" data-confirm="@(next == ReservationStatus.Cancelled ? L["Reservation.CancelConfirm", item.CustomerName ?? L["Common.UnknownCustomer"].Value, item.CheckInDate, item.CheckOutDate].Value : null)">@L[ReservationDisplay.ActionLabelKey(next)]</button>
                                     </form>
                                 }
+                                @if (ReviewRules.CanBeReviewed(item.Status, item.HasReview))
+                                {
+                                    <a class="btn btn-sm btn-outline-primary ms-1" asp-controller="Review" asp-action="CreateReview" asp-route-reservationId="@item.ReservationId">@L["Review.Add"]</a>
+                                }
                             </td>
                         </tr>
                     }

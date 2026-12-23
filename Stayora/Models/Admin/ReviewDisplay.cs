@@ -6,8 +6,8 @@ namespace Stayora.Models.Admin;
 public static class ReviewDisplay
 {
 
-    // Rozet metni ve CSS sınıfı. Gizlilik onay durumundan önce gelir.
-    public static (string LabelKey, string CssClass) Status(ResultReviewDto review) => review switch
+    // Hidden takes precedence over the approval status.
+    public static (string LabelKey, string CssClass) Status(ReviewListItemDto review) => review switch
     {
         { IsActive: false } => ("Review.Status.Hidden", "st-badge-passive"),
         { Status: ReviewStatus.Approved } => ("Review.Status.Published", "st-badge-active"),

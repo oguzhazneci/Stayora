@@ -138,6 +138,6 @@ public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> optio
     {
         var created = reservation.CheckOutDate.AddDays(s.DaysAfterCheckout);
         if (reservation.Status != ReservationStatus.Completed || s.Rating is < 1 or > 5 || s.DaysAfterCheckout < 0 || created > now) throw new InvalidOperationException($"Invalid review seed: {s.Reservation}");
-        return new Review { HouseId = reservation.HouseId, AppUserId = reservation.AppUserId, Rating = s.Rating, Comment = s.Comment, Status = s.Status, CreatedDate = created };
+        return new Review { ReservationId = reservation.ReservationId, HouseId = reservation.HouseId, AppUserId = reservation.AppUserId, Rating = s.Rating, Comment = s.Comment, Status = s.Status, CreatedDate = created };
     }
 }

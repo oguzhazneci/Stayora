@@ -465,4 +465,29 @@
 	<data name="Calendar.Legend" xml:space="preserve"><value>Legenda</value></data>
 	<data name="Calendar.GuestCount.One" xml:space="preserve"><value>{0} ospite</value></data>
 	<data name="Calendar.GuestCount.Other" xml:space="preserve"><value>{0} ospiti</value></data>
+	<data name="Review.AllRatings" xml:space="preserve"><value>Tutti i voti</value></data>
+	<data name="Review.RatingFilter" xml:space="preserve"><value>Voto</value></data>
+	<data name="Review.Stars.One" xml:space="preserve"><value>{0} stella</value></data>
+	<data name="Review.Stars.Other" xml:space="preserve"><value>{0} stelle</value></data>
+	<data name="Review.NoResults" xml:space="preserve"><value>Nessuna recensione corrisponde ai filtri.</value></data>
+	<data name="Review.Stats.Positive" xml:space="preserve"><value>Quota positiva</value></data>
+	<data name="Review.Stats.PositiveHint" xml:space="preserve"><value>Recensioni da 4 e 5 stelle</value></data>
+	<data name="Review.Stats.NewReviews" xml:space="preserve"><value>Nuove recensioni</value></data>
+	<data name="Review.Stats.NewReviewsHint" xml:space="preserve"><value>Tutti gli stati</value></data>
+	<data name="Review.Stats.RecentPublished" xml:space="preserve"><value>Recensioni pubblicate</value></data>
+	<data name="Review.Stats.Overall" xml:space="preserve"><value>Generale: {0}</value></data>
+	<data name="Review.NotAllowed" xml:space="preserve"><value>Questa azione non è consentita per questa recensione.</value></data>
+	<data name="Review.Conflict" xml:space="preserve"><value>Lo stato della recensione è cambiato nel frattempo. Aggiorna l'elenco e riprova.</value></data>
+	<data name="Review.Add" xml:space="preserve"><value>Aggiungi recensione</value></data>
+	<data name="Review.CreateTitle" xml:space="preserve"><value>Aggiungi recensione</value></data>
+	<data name="Review.CreateSubtitle" xml:space="preserve"><value>Registra la recensione dell'ospite per un soggiorno completato. La recensione viene aggiunta in attesa di approvazione.</value></data>
+	<data name="Review.Stay" xml:space="preserve"><value>Soggiorno</value></data>
+	<data name="Review.Comment" xml:space="preserve"><value>Recensione</value></data>
+	<data name="Review.CommentHint" xml:space="preserve"><value>Con le parole dell'ospite, tra 10 e 1000 caratteri.</value></data>
+	<data name="Review.RatingRequired" xml:space="preserve"><value>Seleziona un voto da 1 a 5.</value></data>
+	<data name="Review.CommentRequired" xml:space="preserve"><value>Inserisci il testo della recensione.</value></data>
+	<data name="Review.CommentLength" xml:space="preserve"><value>La recensione deve avere tra {2} e {1} caratteri.</value></data>
+	<data name="Review.ReservationNotFound" xml:space="preserve"><value>Prenotazione non trovata.</value></data>
+	<data name="Review.ReservationNotEligible" xml:space="preserve"><value>Non è possibile aggiungere una recensione: la prenotazione non è completata o ha già una recensione.</value></data>
+	<data name="Review.Created" xml:space="preserve"><value>Recensione aggiunta e in attesa di approvazione.</value></data>
 </root>

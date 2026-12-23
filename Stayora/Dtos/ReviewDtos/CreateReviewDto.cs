@@ -4,17 +4,16 @@ namespace Stayora.Dtos.ReviewDtos;
 
 public class CreateReviewDto
 {
-    [Required]
-    public string HouseId { get; set; } = string.Empty;
+    public const int MaxCommentLength = 1000;
 
-    // Geçici: kimlik doğrulama gelince formdan değil, giriş yapmış kullanıcıdan alınacak
-    [Required]
-    public string AppUserId { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Validation.ValueRequired")]
+    public string ReservationId { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Yorum zorunludur.")]
-    [StringLength(1000, ErrorMessage = "Yorum en fazla {1} karakter olabilir.")]
-    public string Comment { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Review.RatingRequired")]
+    [Range(1, 5, ErrorMessage = "Review.RatingRequired")]
+    public int? Rating { get; set; }
 
-    [Range(1, 5, ErrorMessage = "Puan 1 ile 5 arasında olmalı.")]
-    public int Rating { get; set; }
+    [Required(ErrorMessage = "Review.CommentRequired")]
+    [StringLength(MaxCommentLength, MinimumLength = 10, ErrorMessage = "Review.CommentLength")]
+    public string? Comment { get; set; }
 }

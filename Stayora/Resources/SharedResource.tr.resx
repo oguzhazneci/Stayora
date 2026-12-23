@@ -465,4 +465,29 @@
 	<data name="Calendar.Legend" xml:space="preserve"><value>Gösterim</value></data>
 	<data name="Calendar.GuestCount.One" xml:space="preserve"><value>{0} kişi</value></data>
 	<data name="Calendar.GuestCount.Other" xml:space="preserve"><value>{0} kişi</value></data>
+	<data name="Review.AllRatings" xml:space="preserve"><value>Tüm puanlar</value></data>
+	<data name="Review.RatingFilter" xml:space="preserve"><value>Puan</value></data>
+	<data name="Review.Stars.One" xml:space="preserve"><value>{0} yıldız</value></data>
+	<data name="Review.Stars.Other" xml:space="preserve"><value>{0} yıldız</value></data>
+	<data name="Review.NoResults" xml:space="preserve"><value>Filtrelere uyan yorum bulunamadı.</value></data>
+	<data name="Review.Stats.Positive" xml:space="preserve"><value>Olumlu oran</value></data>
+	<data name="Review.Stats.PositiveHint" xml:space="preserve"><value>4 ve 5 yıldızlı yorumlar</value></data>
+	<data name="Review.Stats.NewReviews" xml:space="preserve"><value>Yeni yorum</value></data>
+	<data name="Review.Stats.NewReviewsHint" xml:space="preserve"><value>Bütün durumlar</value></data>
+	<data name="Review.Stats.RecentPublished" xml:space="preserve"><value>Yayındaki yorum</value></data>
+	<data name="Review.Stats.Overall" xml:space="preserve"><value>Genel: {0}</value></data>
+	<data name="Review.NotAllowed" xml:space="preserve"><value>Bu yorum için bu işleme izin verilmiyor.</value></data>
+	<data name="Review.Conflict" xml:space="preserve"><value>Yorumun durumu bu arada değişmiş. Listeyi yenileyip tekrar deneyin.</value></data>
+	<data name="Review.Add" xml:space="preserve"><value>Yorum ekle</value></data>
+	<data name="Review.CreateTitle" xml:space="preserve"><value>Yorum ekle</value></data>
+	<data name="Review.CreateSubtitle" xml:space="preserve"><value>Tamamlanmış bir konaklama için misafirin yorumunu kaydedin. Yorum onay bekleyen olarak eklenir.</value></data>
+	<data name="Review.Stay" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Review.Comment" xml:space="preserve"><value>Yorum</value></data>
+	<data name="Review.CommentHint" xml:space="preserve"><value>Misafirin kendi sözleriyle, 10 ile 1000 karakter arasında.</value></data>
+	<data name="Review.RatingRequired" xml:space="preserve"><value>1 ile 5 arasında bir puan seçin.</value></data>
+	<data name="Review.CommentRequired" xml:space="preserve"><value>Yorum metnini girin.</value></data>
+	<data name="Review.CommentLength" xml:space="preserve"><value>Yorum {2} ile {1} karakter arasında olmalıdır.</value></data>
+	<data name="Review.ReservationNotFound" xml:space="preserve"><value>Rezervasyon bulunamadı.</value></data>
+	<data name="Review.ReservationNotEligible" xml:space="preserve"><value>Bu rezervasyon için yorum eklenemez: rezervasyon tamamlanmamış ya da zaten bir yorumu var.</value></data>
+	<data name="Review.Created" xml:space="preserve"><value>Yorum eklendi ve onay bekleyenlere alındı.</value></data>
 </root>

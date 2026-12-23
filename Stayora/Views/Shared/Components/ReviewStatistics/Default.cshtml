@@ -1,6 +1,12 @@
 ﻿@using System.Globalization
 @using Stayora.Dtos.ReviewDtos
 @model ReviewStatisticsDto
+@{
+    var all = Model.Published;
+    var recent = Model.PublishedInRecentDays;
+    string Average(RatingSummary summary) => summary.Average?.ToString("0.0") ?? "—";
+    string Positive(RatingSummary summary) => summary.PositiveRatio?.ToString("P0") ?? "—";
+}
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-xl">
@@ -21,13 +27,12 @@
             </span>
             <div class="st-stat-body">
                 <span class="st-stat-label">@L["Review.Filter.Published"]</span>
-                <span class="st-stat-value">@Model.PublishedCount</span>
+                <span class="st-stat-value">@all.Count</span>
             </div>
         </div>
     </div>
     <div class="col-6 col-xl">
-        <a class="card st-stat h-100 text-decoration-none @(Model.PendingCount > 0 ? "st-stat-alert" : null)"
-           asp-controller="Review" asp-action="ReviewList" asp-route-filter="@ReviewFilter.Pending">
+        <a class="card st-stat h-100 text-decoration-none @(Model.PendingCount > 0 ? "st-stat-alert" : null)" asp-controller="Review" asp-action="ReviewList" asp-route-Filter="@ReviewFilter.Pending">
             <span class="st-stat-icon st-tone-amber" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
             </span>
@@ -44,39 +49,66 @@
             </span>
             <div class="st-stat-body">
                 <span class="st-stat-label">@L["Review.Stats.Average"]</span>
-                <span class="st-stat-value">
-                    @(Model.PublishedCount == 0 ? "—" : Model.AverageRating.ToString("0.0"))
-                    <small>/ 5</small>
-                </span>
+                <span class="st-stat-value">@Average(all) <small>/ 5</small></span>
             </div>
         </div>
     </div>
     <div class="col-12 col-xl">
         <div class="card st-stat h-100">
             <span class="st-stat-icon st-tone-blue" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-6.5a2 2 0 0 1 3.5 1.7L13.5 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7" /></svg>
             </span>
             <div class="st-stat-body">
-                <span class="st-stat-label">@L["Review.Stats.Last30Days"]</span>
-                <span class="st-stat-value">@Model.Last30DaysCount</span>
+                <span class="st-stat-label">@L["Review.Stats.Positive"]</span>
+                <span class="st-stat-value">@Positive(all)</span>
+                <span class="small text-body-secondary">@L["Review.Stats.PositiveHint"]</span>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-body p-4">
-        <h2 class="h6 mb-3">Puan dağılımı <small class="text-body-secondary fw-normal">(yayındaki yorumlar)</small></h2>
-        @foreach (var (stars, count) in Model.RatingDistribution.OrderByDescending(d => d.Key))
-        {
-            var percent = Model.PublishedCount == 0 ? 0 : count * 100.0 / Model.PublishedCount;
-            <div class="st-dist-row">
-                <span class="st-dist-label">@stars ★</span>
-                <span class="st-dist-bar" aria-hidden="true">
-                    <span style="width: @percent.ToString("0.#", CultureInfo.InvariantCulture)%"></span>
-                </span>
-                <span class="st-dist-count">@count</span>
+<div class="row g-3 mb-4">
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Review.Stats.Distribution"] <small class="text-body-secondary fw-normal">@L["Review.Stats.DistributionNote"]</small></h2>
+                @foreach (var (stars, count) in all.Distribution.OrderByDescending(d => d.Key))
+                {
+                    var percent = all.Count == 0 ? 0 : count * 100.0 / all.Count;
+                    <div class="st-dist-row">
+                        <span class="st-dist-label">@stars ★</span>
+                        <span class="st-dist-bar" aria-hidden="true">
+                            <span style="width: @percent.ToString("0.#", CultureInfo.InvariantCulture)%"></span>
+                        </span>
+                        <span class="st-dist-count">@count</span>
+                    </div>
+                }
             </div>
-        }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3">@L["Review.Stats.Last30Days"]</h2>
+                <dl class="st-detail-list mb-0">
+                    <div>
+                        <dt>@L["Review.Stats.NewReviews"]</dt>
+                        <dd>@Model.NewInRecentDays <small class="text-body-secondary fw-normal">· @L["Review.Stats.NewReviewsHint"]</small></dd>
+                    </div>
+                    <div>
+                        <dt>@L["Review.Stats.RecentPublished"]</dt>
+                        <dd>@recent.Count</dd>
+                    </div>
+                    <div>
+                        <dt>@L["Review.Stats.Average"]</dt>
+                        <dd>@Average(recent) <small class="text-body-secondary fw-normal">· @L["Review.Stats.Overall", Average(all)]</small></dd>
+                    </div>
+                    <div>
+                        <dt>@L["Review.Stats.Positive"]</dt>
+                        <dd>@Positive(recent) <small class="text-body-secondary fw-normal">· @L["Review.Stats.Overall", Positive(all)]</small></dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
     </div>
 </div>

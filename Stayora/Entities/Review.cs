@@ -12,6 +12,8 @@ public class Review
     public string HouseId { get; set; } = string.Empty;
     [BsonRepresentation(BsonType.ObjectId)]
     public string AppUserId { get; set; } = string.Empty;
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string? ReservationId { get; set; }
     public string Comment { get; set; } = string.Empty;
     public int Rating { get; set; }
     public DateTime CreatedDate { get; set; } = DateTime.UtcNow;

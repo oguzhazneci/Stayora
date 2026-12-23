@@ -465,4 +465,29 @@
 	<data name="Calendar.Legend" xml:space="preserve"><value>Legend</value></data>
 	<data name="Calendar.GuestCount.One" xml:space="preserve"><value>{0} guest</value></data>
 	<data name="Calendar.GuestCount.Other" xml:space="preserve"><value>{0} guests</value></data>
+	<data name="Review.AllRatings" xml:space="preserve"><value>All ratings</value></data>
+	<data name="Review.RatingFilter" xml:space="preserve"><value>Rating</value></data>
+	<data name="Review.Stars.One" xml:space="preserve"><value>{0} star</value></data>
+	<data name="Review.Stars.Other" xml:space="preserve"><value>{0} stars</value></data>
+	<data name="Review.NoResults" xml:space="preserve"><value>No reviews match the filters.</value></data>
+	<data name="Review.Stats.Positive" xml:space="preserve"><value>Positive share</value></data>
+	<data name="Review.Stats.PositiveHint" xml:space="preserve"><value>4- and 5-star reviews</value></data>
+	<data name="Review.Stats.NewReviews" xml:space="preserve"><value>New reviews</value></data>
+	<data name="Review.Stats.NewReviewsHint" xml:space="preserve"><value>All statuses</value></data>
+	<data name="Review.Stats.RecentPublished" xml:space="preserve"><value>Published reviews</value></data>
+	<data name="Review.Stats.Overall" xml:space="preserve"><value>Overall: {0}</value></data>
+	<data name="Review.NotAllowed" xml:space="preserve"><value>This action is not allowed for this review.</value></data>
+	<data name="Review.Conflict" xml:space="preserve"><value>The review status changed in the meantime. Refresh the list and try again.</value></data>
+	<data name="Review.Add" xml:space="preserve"><value>Add review</value></data>
+	<data name="Review.CreateTitle" xml:space="preserve"><value>Add review</value></data>
+	<data name="Review.CreateSubtitle" xml:space="preserve"><value>Record the guest's review for a completed stay. The review is added as pending.</value></data>
+	<data name="Review.Stay" xml:space="preserve"><value>Stay</value></data>
+	<data name="Review.Comment" xml:space="preserve"><value>Review</value></data>
+	<data name="Review.CommentHint" xml:space="preserve"><value>In the guest's own words, between 10 and 1000 characters.</value></data>
+	<data name="Review.RatingRequired" xml:space="preserve"><value>Select a rating between 1 and 5.</value></data>
+	<data name="Review.CommentRequired" xml:space="preserve"><value>Enter the review text.</value></data>
+	<data name="Review.CommentLength" xml:space="preserve"><value>The review must be between {2} and {1} characters.</value></data>
+	<data name="Review.ReservationNotFound" xml:space="preserve"><value>Reservation not found.</value></data>
+	<data name="Review.ReservationNotEligible" xml:space="preserve"><value>A review cannot be added for this reservation: it is not completed or already has a review.</value></data>
+	<data name="Review.Created" xml:space="preserve"><value>Review added and waiting for approval.</value></data>
 </root>
