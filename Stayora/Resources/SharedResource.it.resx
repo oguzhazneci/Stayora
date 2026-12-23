@@ -67,7 +67,7 @@
 	<data name="Dashboard.GoodAfternoon" xml:space="preserve"><value>Buon pomeriggio</value></data>
 	<data name="Dashboard.GoodEvening" xml:space="preserve"><value>Buonasera</value></data>
 	<data name="Dashboard.GoodNight" xml:space="preserve"><value>Buonanotte</value></data>
-	<data name="Dashboard.Welcome" xml:space="preserve"><value>Benvenuto nel pannello di amministrazione di Stayora. Da qui puoi gestire categorie, quartieri e recensioni degli ospiti.</value></data>
+	<data name="Dashboard.Welcome" xml:space="preserve"><value>Da qui puoi seguire prenotazioni, alloggi e ospiti.</value></data>
 	<data name="Dashboard.CategoryCount.One" xml:space="preserve"><value>{0} categoria</value></data>
 	<data name="Dashboard.CategoryCount.Other" xml:space="preserve"><value>{0} categorie</value></data>
 	<data name="Dashboard.DistrictCount.One" xml:space="preserve"><value>{0} quartiere</value></data>
@@ -490,4 +490,51 @@
 	<data name="Review.ReservationNotFound" xml:space="preserve"><value>Prenotazione non trovata.</value></data>
 	<data name="Review.ReservationNotEligible" xml:space="preserve"><value>Non è possibile aggiungere una recensione: la prenotazione non è completata o ha già una recensione.</value></data>
 	<data name="Review.Created" xml:space="preserve"><value>Recensione aggiunta e in attesa di approvazione.</value></data>
+	<data name="Dashboard.ActiveHouses.One" xml:space="preserve"><value>{0} alloggio attivo</value></data>
+	<data name="Dashboard.ActiveHouses.Other" xml:space="preserve"><value>{0} alloggi attivi</value></data>
+	<data name="Dashboard.CustomerCount.One" xml:space="preserve"><value>{0} cliente</value></data>
+	<data name="Dashboard.CustomerCount.Other" xml:space="preserve"><value>{0} clienti</value></data>
+	<data name="Dashboard.ThisMonth" xml:space="preserve"><value>Questo mese</value></data>
+	<data name="Dashboard.PeriodNote" xml:space="preserve"><value>{0} · confronto con {1}</value></data>
+	<data name="Dashboard.Revenue" xml:space="preserve"><value>Ricavi realizzati</value></data>
+	<data name="Dashboard.RevenueHint" xml:space="preserve"><value>Soggiorni con partenza in questo periodo</value></data>
+	<data name="Dashboard.Expected" xml:space="preserve"><value>Ricavi attesi</value></data>
+	<data name="Dashboard.ConfirmedCount.One" xml:space="preserve"><value>{0} prenotazione confermata</value></data>
+	<data name="Dashboard.ConfirmedCount.Other" xml:space="preserve"><value>{0} prenotazioni confermate</value></data>
+	<data name="Dashboard.Adr" xml:space="preserve"><value>Ricavo medio per notte</value></data>
+	<data name="Dashboard.AdrHint" xml:space="preserve"><value>Ricavi / notti vendute</value></data>
+	<data name="Dashboard.Occupancy" xml:space="preserve"><value>Tasso di occupazione</value></data>
+	<data name="Dashboard.AverageStay" xml:space="preserve"><value>Soggiorno medio</value></data>
+	<data name="Dashboard.NightsValue" xml:space="preserve"><value>{0} notti</value></data>
+	<data name="Dashboard.Cancellation" xml:space="preserve"><value>Tasso di cancellazione</value></data>
+	<data name="Dashboard.CancellationHint" xml:space="preserve"><value>Arrivi in questo periodo</value></data>
+	<data name="Dashboard.Customers" xml:space="preserve"><value>Clienti</value></data>
+	<data name="Dashboard.Vip" xml:space="preserve"><value>Clienti VIP</value></data>
+	<data name="Dashboard.VipHint" xml:space="preserve"><value>Quota sui clienti: {0}</value></data>
+	<data name="Dashboard.Points" xml:space="preserve"><value>{0} punti</value></data>
+	<data name="Dashboard.Increase" xml:space="preserve"><value>Aumento:</value></data>
+	<data name="Dashboard.Decrease" xml:space="preserve"><value>Calo:</value></data>
+	<data name="Dashboard.NoChange" xml:space="preserve"><value>Nessuna variazione:</value></data>
+	<data name="Dashboard.Today" xml:space="preserve"><value>Oggi</value></data>
+	<data name="Dashboard.Movements" xml:space="preserve"><value>Arrivi e partenze</value></data>
+	<data name="Dashboard.NoMovements" xml:space="preserve"><value>Nessun arrivo o partenza oggi.</value></data>
+	<data name="Dashboard.OpenCalendar" xml:space="preserve"><value>Apri il calendario</value></data>
+	<data name="Dashboard.Tasks" xml:space="preserve"><value>Attività in sospeso</value></data>
+	<data name="Dashboard.PendingReservations" xml:space="preserve"><value>Prenotazioni da confermare</value></data>
+	<data name="Dashboard.AwaitingCompletion" xml:space="preserve"><value>Prenotazioni da completare</value></data>
+	<data name="Dashboard.PendingReviews" xml:space="preserve"><value>Recensioni da approvare</value></data>
+	<data name="Dashboard.OccupiedTonight" xml:space="preserve"><value>Alloggi occupati stanotte</value></data>
+	<data name="Dashboard.OccupiedTonightValue" xml:space="preserve"><value>{0} / {1}</value></data>
+	<data name="Dashboard.RevenueChart" xml:space="preserve"><value>Ricavi mensili</value></data>
+	<data name="Dashboard.RevenueChartNote" xml:space="preserve"><value>Per data di partenza · i mesi futuri sono prenotazioni confermate</value></data>
+	<data name="Dashboard.RevenueChartLabel" xml:space="preserve"><value>Grafico a barre dei ricavi realizzati e attesi degli ultimi 8 mesi e dei prossimi 3. I valori sono nella tabella sottostante.</value></data>
+	<data name="Dashboard.Realised" xml:space="preserve"><value>Realizzati</value></data>
+	<data name="Dashboard.ExpectedShort" xml:space="preserve"><value>Attesi</value></data>
+	<data name="Dashboard.Total" xml:space="preserve"><value>Totale</value></data>
+	<data name="Dashboard.Month" xml:space="preserve"><value>Mese</value></data>
+	<data name="Dashboard.ShowTable" xml:space="preserve"><value>Mostra tabella</value></data>
+	<data name="Dashboard.OccupancyChart" xml:space="preserve"><value>Occupazione mensile</value></data>
+	<data name="Dashboard.OccupancyChartNote" xml:space="preserve"><value>Alloggi attivi · linea tratteggiata: mesi futuri, prenotazioni confermate finora</value></data>
+	<data name="Dashboard.OccupancyChartLabel" xml:space="preserve"><value>Grafico a linee del tasso di occupazione degli ultimi 8 mesi e dei prossimi 3. I valori sono nella tabella sottostante.</value></data>
+	<data name="Dashboard.OccupiedNights" xml:space="preserve"><value>Notti occupate / disponibili</value></data>
 </root>

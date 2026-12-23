@@ -67,7 +67,7 @@
 	<data name="Dashboard.GoodAfternoon" xml:space="preserve"><value>Good afternoon</value></data>
 	<data name="Dashboard.GoodEvening" xml:space="preserve"><value>Good evening</value></data>
 	<data name="Dashboard.GoodNight" xml:space="preserve"><value>Good night</value></data>
-	<data name="Dashboard.Welcome" xml:space="preserve"><value>Welcome to the Stayora admin panel. Manage categories, districts and guest reviews from here.</value></data>
+	<data name="Dashboard.Welcome" xml:space="preserve"><value>Track reservations, stays and guests from here.</value></data>
 	<data name="Dashboard.CategoryCount.One" xml:space="preserve"><value>{0} category</value></data>
 	<data name="Dashboard.CategoryCount.Other" xml:space="preserve"><value>{0} categories</value></data>
 	<data name="Dashboard.DistrictCount.One" xml:space="preserve"><value>{0} district</value></data>
@@ -490,4 +490,51 @@
 	<data name="Review.ReservationNotFound" xml:space="preserve"><value>Reservation not found.</value></data>
 	<data name="Review.ReservationNotEligible" xml:space="preserve"><value>A review cannot be added for this reservation: it is not completed or already has a review.</value></data>
 	<data name="Review.Created" xml:space="preserve"><value>Review added and waiting for approval.</value></data>
+	<data name="Dashboard.ActiveHouses.One" xml:space="preserve"><value>{0} active stay</value></data>
+	<data name="Dashboard.ActiveHouses.Other" xml:space="preserve"><value>{0} active stays</value></data>
+	<data name="Dashboard.CustomerCount.One" xml:space="preserve"><value>{0} customer</value></data>
+	<data name="Dashboard.CustomerCount.Other" xml:space="preserve"><value>{0} customers</value></data>
+	<data name="Dashboard.ThisMonth" xml:space="preserve"><value>This month</value></data>
+	<data name="Dashboard.PeriodNote" xml:space="preserve"><value>{0} · compared with {1}</value></data>
+	<data name="Dashboard.Revenue" xml:space="preserve"><value>Realised revenue</value></data>
+	<data name="Dashboard.RevenueHint" xml:space="preserve"><value>Stays checking out in this period</value></data>
+	<data name="Dashboard.Expected" xml:space="preserve"><value>Expected revenue</value></data>
+	<data name="Dashboard.ConfirmedCount.One" xml:space="preserve"><value>{0} confirmed reservation</value></data>
+	<data name="Dashboard.ConfirmedCount.Other" xml:space="preserve"><value>{0} confirmed reservations</value></data>
+	<data name="Dashboard.Adr" xml:space="preserve"><value>Average daily rate</value></data>
+	<data name="Dashboard.AdrHint" xml:space="preserve"><value>Revenue / nights sold</value></data>
+	<data name="Dashboard.Occupancy" xml:space="preserve"><value>Occupancy</value></data>
+	<data name="Dashboard.AverageStay" xml:space="preserve"><value>Average stay</value></data>
+	<data name="Dashboard.NightsValue" xml:space="preserve"><value>{0} nights</value></data>
+	<data name="Dashboard.Cancellation" xml:space="preserve"><value>Cancellation rate</value></data>
+	<data name="Dashboard.CancellationHint" xml:space="preserve"><value>Check-ins in this period</value></data>
+	<data name="Dashboard.Customers" xml:space="preserve"><value>Customers</value></data>
+	<data name="Dashboard.Vip" xml:space="preserve"><value>VIP customers</value></data>
+	<data name="Dashboard.VipHint" xml:space="preserve"><value>Share of customers: {0}</value></data>
+	<data name="Dashboard.Points" xml:space="preserve"><value>{0} pts</value></data>
+	<data name="Dashboard.Increase" xml:space="preserve"><value>Increase:</value></data>
+	<data name="Dashboard.Decrease" xml:space="preserve"><value>Decrease:</value></data>
+	<data name="Dashboard.NoChange" xml:space="preserve"><value>No change:</value></data>
+	<data name="Dashboard.Today" xml:space="preserve"><value>Today</value></data>
+	<data name="Dashboard.Movements" xml:space="preserve"><value>Check-ins and check-outs</value></data>
+	<data name="Dashboard.NoMovements" xml:space="preserve"><value>No check-ins or check-outs today.</value></data>
+	<data name="Dashboard.OpenCalendar" xml:space="preserve"><value>Open calendar</value></data>
+	<data name="Dashboard.Tasks" xml:space="preserve"><value>Pending tasks</value></data>
+	<data name="Dashboard.PendingReservations" xml:space="preserve"><value>Reservations awaiting confirmation</value></data>
+	<data name="Dashboard.AwaitingCompletion" xml:space="preserve"><value>Reservations awaiting completion</value></data>
+	<data name="Dashboard.PendingReviews" xml:space="preserve"><value>Reviews awaiting approval</value></data>
+	<data name="Dashboard.OccupiedTonight" xml:space="preserve"><value>Stays occupied tonight</value></data>
+	<data name="Dashboard.OccupiedTonightValue" xml:space="preserve"><value>{0} / {1}</value></data>
+	<data name="Dashboard.RevenueChart" xml:space="preserve"><value>Monthly revenue</value></data>
+	<data name="Dashboard.RevenueChartNote" xml:space="preserve"><value>By check-out date · future months are confirmed reservations</value></data>
+	<data name="Dashboard.RevenueChartLabel" xml:space="preserve"><value>Bar chart of realised and expected revenue for the last 8 months and the next 3 months. Values are in the table below.</value></data>
+	<data name="Dashboard.Realised" xml:space="preserve"><value>Realised</value></data>
+	<data name="Dashboard.ExpectedShort" xml:space="preserve"><value>Expected</value></data>
+	<data name="Dashboard.Total" xml:space="preserve"><value>Total</value></data>
+	<data name="Dashboard.Month" xml:space="preserve"><value>Month</value></data>
+	<data name="Dashboard.ShowTable" xml:space="preserve"><value>Show table</value></data>
+	<data name="Dashboard.OccupancyChart" xml:space="preserve"><value>Monthly occupancy</value></data>
+	<data name="Dashboard.OccupancyChartNote" xml:space="preserve"><value>Active stays · dashed line: future months, reservations confirmed so far</value></data>
+	<data name="Dashboard.OccupancyChartLabel" xml:space="preserve"><value>Line chart of occupancy for the last 8 months and the next 3 months. Values are in the table below.</value></data>
+	<data name="Dashboard.OccupiedNights" xml:space="preserve"><value>Occupied / available nights</value></data>
 </root>

@@ -12,6 +12,5 @@ namespace Stayora.Services.Abstract
         Task<DeletionResult> DeleteDistrictAsync(string id);
         Task<bool> SetActiveAsync(string id, bool isActive);
         Task<bool> SetFeaturedAsync(string id, bool isFeatured);
-        Task<long> CountAsync();
     }
 }

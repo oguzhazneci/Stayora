@@ -24,10 +24,6 @@ namespace Stayora.Services.Concrete
             _reservationCollectionName = settings.Value.ReservationCollectionName;
             _mapper = mapper;
         }
-        public async Task<long> CountAsync()
-        {
-            return await _districtCollection.CountDocumentsAsync(x => true);
-        }
 
         public async Task CreateDistrictAsync(CreateDistrictDto createDistrictDto)
         {

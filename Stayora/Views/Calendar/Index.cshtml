@@ -94,14 +94,7 @@
                         <ul class="list-unstyled mb-3">
                             @foreach (var movement in group)
                             {
-                                var reservation = movement.Reservation;
-                                <li class="st-agenda-item">
-                                    <span class="st-badge @(movement.IsCheckIn ? "st-badge-active" : "st-badge-passive")">@(movement.IsCheckIn ? L["Calendar.CheckIn"] : L["Calendar.CheckOut"])</span>
-                                    <div>
-                                        <div class="fw-semibold">@(reservation.HouseTitle?.ToString() ?? L["Common.UnknownHouse"].Value)</div>
-                                        <div class="small text-body-secondary">@(reservation.CustomerName ?? L["Common.UnknownCustomer"].Value) · @L.Plural("Calendar.GuestCount", reservation.GuestCount)</div>
-                                    </div>
-                                </li>
+                                <partial name="_MovementItem" model="movement" />
                             }
                         </ul>
                     }

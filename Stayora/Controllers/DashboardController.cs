@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Stayora.Infrastructure;
 using Stayora.Models.Admin;
 using Stayora.Services.Abstract;
 
 namespace Stayora.Controllers;
 
-public class DashboardController(ICategoryService categoryService, IDistrictService districtService) : AdminBaseController
+public class DashboardController(IDashboardService dashboardService) : AdminBaseController
 {
-
     public async Task<IActionResult> Index()
     {
         var now = TurkeyTime.Now;
@@ -18,6 +18,6 @@ public class DashboardController(ICategoryService categoryService, IDistrictServ
             _ => "Dashboard.GoodNight"
         };
 
-        return View(new DashboardViewModel(greeting, now.ToString("D"), await categoryService.CountAsync(), await districtService.CountAsync()));
+        return View(new DashboardViewModel(greeting, now.ToString("D"), await dashboardService.GetSummaryAsync(MilanTime.Today)));
     }
 }

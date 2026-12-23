@@ -1,0 +1,18 @@
+﻿@using Stayora.Entities
+@using Stayora.Models.Admin
+@model CalendarMovement
+@{
+    var reservation = Model.Reservation;
+}
+
+<li class="st-agenda-item">
+    <span class="st-badge @(Model.IsCheckIn ? "st-badge-active" : "st-badge-passive")">@(Model.IsCheckIn ? L["Calendar.CheckIn"] : L["Calendar.CheckOut"])</span>
+    <div>
+        <div class="fw-semibold">@(reservation.HouseTitle?.ToString() ?? L["Common.UnknownHouse"].Value)</div>
+        <div class="small text-body-secondary">@(reservation.CustomerName ?? L["Common.UnknownCustomer"].Value) · @L.Plural("Calendar.GuestCount", reservation.GuestCount)</div>
+        @if (reservation.Status == ReservationStatus.Pending)
+        {
+            <span class="st-badge @ReservationDisplay.StatusCssClass(reservation.Status) mt-1">@L[ReservationDisplay.StatusLabelKey(reservation.Status)]</span>
+        }
+    </div>
+</li>

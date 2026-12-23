@@ -1,10 +1,40 @@
-﻿@using Stayora.Models.Admin
-@using Stayora.ViewComponents
+﻿@using Stayora.Dtos.DashboardDtos
+@using Stayora.Models.Admin
 @model DashboardViewModel
 @{
     ViewData["Title"] = L["Nav.Dashboard"].Value;
     ViewData["HidePageHeader"] = true;
     Layout = "_AdminLayout";
+
+    var summary = Model.Summary;
+    var current = summary.Current;
+    var previous = summary.Previous;
+    string Range(ReportingPeriod period) => $"{period.First:d MMM} – {period.Last:d MMM}";
+    string Percent(double? value, string format) => value?.ToString(format) ?? "—";
+
+    var months = summary.Months;
+    var revenueChart = new ChartData("bar", Model.MonthLabels, Model.MonthTitles, [new ChartSeries(L["Dashboard.Realised"].Value, months.Select(m => (double)m.Metrics.Revenue).ToList(), "--chart-realised"), new ChartSeries(L["Dashboard.ExpectedShort"].Value, months.Select(m => (double)m.Metrics.ExpectedRevenue).ToList(), "--chart-expected")], "currency", Model.CurrentMonthIndex, L["Dashboard.Total"].Value);
+    var occupancyChart = new ChartData("line", Model.MonthLabels, Model.MonthTitles, [new ChartSeries(L["Dashboard.Occupancy"].Value, months.Select(m => m.Metrics.Occupancy ?? 0).ToList(), "--chart-realised")], "percent", Model.CurrentMonthIndex);
+    var tasks = new (string LabelKey, long Count, string? Url)[]
+{
+        ("Dashboard.PendingReservations", summary.PendingReservations, Url.Action("ReservationList", "Reservation", new { Status = "Pending" })),
+        ("Dashboard.AwaitingCompletion", summary.AwaitingCompletion, Url.Action("ReservationList", "Reservation", new { AwaitingCompletion = true })),
+        ("Dashboard.PendingReviews", summary.PendingReviews, Url.Action("ReviewList", "Review", new { Filter = "Pending" }))
+};
+
+    var cards = new[]
+    {
+        new KpiCardModel("Dashboard.Revenue", CurrencyFormat.Euro(current.Revenue), DashboardIcons.Revenue, "st-tone-teal", L["Dashboard.RevenueHint"].Value, Kpi.Relative(current.Revenue, previous.Revenue)),
+        new KpiCardModel("Dashboard.Expected", CurrencyFormat.Euro(summary.ExpectedRevenue), DashboardIcons.Expected, "st-tone-blue", L.Plural("Dashboard.ConfirmedCount", summary.ConfirmedCount)),
+        new KpiCardModel("Dashboard.Adr", current.AverageDailyRate is { } adr ? CurrencyFormat.Euro(adr) : "—", DashboardIcons.Rate, "st-tone-violet", L["Dashboard.AdrHint"].Value, Kpi.Relative(current.AverageDailyRate, previous.AverageDailyRate)),
+        new KpiCardModel("Dashboard.Occupancy", Percent(current.Occupancy, "P1"), DashboardIcons.Occupancy, "st-tone-teal", L.Plural("Dashboard.ActiveHouses", summary.ActiveHouseCount), Kpi.Points(current.Occupancy, previous.Occupancy), ChangeKind.Points),
+        new KpiCardModel("Dashboard.AverageStay", current.AverageStay is { } stay ? L["Dashboard.NightsValue", stay.ToString("0.0")].Value : "—", DashboardIcons.Stay, "st-tone-blue", null, Kpi.Relative(current.AverageStay, previous.AverageStay)),
+        new KpiCardModel("Dashboard.Cancellation", Percent(current.CancellationRate, "P0"), DashboardIcons.Cancellation, "st-tone-coral", L["Dashboard.CancellationHint"].Value, Kpi.Points(current.CancellationRate, previous.CancellationRate), ChangeKind.Points, LowerIsBetter: true),
+        new KpiCardModel("Dashboard.Customers", summary.CustomerCount.ToString(), DashboardIcons.Customers, "st-tone-violet"),
+        new KpiCardModel("Dashboard.Vip", summary.VipCount.ToString(), DashboardIcons.Vip, "st-tone-amber", summary.CustomerCount == 0 ? null : L["Dashboard.VipHint", ((double)summary.VipCount / summary.CustomerCount).ToString("P0")].Value),
+        new KpiCardModel("Review.Stats.Average", summary.Ratings.Average is { } average ? $"{average:0.0} / 5" : "—", DashboardIcons.Rating, "st-tone-coral"),
+        new KpiCardModel("Review.Stats.Positive", Percent(summary.Ratings.PositiveRatio, "P0"), DashboardIcons.Positive, "st-tone-teal", L["Review.Stats.PositiveHint"].Value)
+    };
 }
 
 <section class="st-hero" aria-labelledby="heroTitle">
@@ -22,16 +52,168 @@
         <p class="mb-0">@L["Dashboard.Welcome"]</p>
 
         <div class="st-hero-pills">
-            <span>@L.Plural("Dashboard.CategoryCount", Model.CategoryCount)</span>
-            <span>@L.Plural("Dashboard.DistrictCount", Model.DistrictCount)</span>
+            <span>@L.Plural("Dashboard.ActiveHouses", summary.ActiveHouseCount)</span>
+            <span>@L.Plural("Dashboard.CustomerCount", summary.CustomerCount)</span>
         </div>
 
         <div class="st-hero-actions">
-            <a class="btn btn-light" asp-controller="District" asp-action="CreateDistrict">@L["Dashboard.AddDistrict"]</a>
-            <a class="btn btn-outline-light" asp-controller="Review" asp-action="ReviewList" asp-route-filter="Pending">@L["Dashboard.ModerateReviews"]</a>
+            <a class="btn btn-light" asp-controller="Reservation" asp-action="CreateReservation">@L["Reservation.New"]</a>
+            <a class="btn btn-outline-light" asp-controller="Calendar" asp-action="Index">@L["Nav.Calendar"]</a>
         </div>
     </div>
 </section>
 
-<h2 class="h5 mb-3">@L["Dashboard.ReviewOverview"]</h2>
-@await Component.InvokeAsync(typeof(ReviewStatisticsViewComponent))
+<div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+    <h2 class="h5 mb-0">@L["Dashboard.ThisMonth"]</h2>
+    <p class="small text-body-secondary mb-0">@L["Dashboard.PeriodNote", Range(summary.Period), Range(summary.PreviousPeriod)]</p>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3 mb-4">
+    @foreach (var card in cards)
+    {
+        <div class="col">
+            <partial name="_KpiCard" model="card" />
+        </div>
+    }
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-transparent py-3 px-4">
+        <h2 class="h6 mb-0">@L["Dashboard.RevenueChart"]</h2>
+        <p class="small text-body-secondary mb-0">@L["Dashboard.RevenueChartNote"]</p>
+    </div>
+    <div class="card-body px-4">
+        <div class="st-chart">
+            <canvas data-chart="revenueChartData" role="img" aria-label="@L["Dashboard.RevenueChartLabel"]"></canvas>
+        </div>
+        <script type="application/json" id="revenueChartData">@Json.Serialize(revenueChart)</script>
+        <details class="mt-3">
+            <summary class="small">@L["Dashboard.ShowTable"]</summary>
+            <div class="table-responsive mt-2">
+                <table class="table table-sm st-table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Dashboard.Month"]</th>
+                            <th scope="col" class="text-end">@L["Dashboard.Realised"]</th>
+                            <th scope="col" class="text-end">@L["Dashboard.ExpectedShort"]</th>
+                            <th scope="col" class="text-end">@L["Dashboard.Total"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var month in months)
+                        {
+                            <tr>
+                                <th scope="row" class="fw-normal">@month.Month.ToString("MMMM yyyy")</th>
+                                <td class="text-end st-num">@CurrencyFormat.Euro(month.Metrics.Revenue)</td>
+                                <td class="text-end st-num">@CurrencyFormat.Euro(month.Metrics.ExpectedRevenue)</td>
+                                <td class="text-end st-num fw-semibold">@CurrencyFormat.Euro(month.Metrics.Revenue + month.Metrics.ExpectedRevenue)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-transparent py-3 px-4">
+        <h2 class="h6 mb-0">@L["Dashboard.OccupancyChart"]</h2>
+        <p class="small text-body-secondary mb-0">@L["Dashboard.OccupancyChartNote"]</p>
+    </div>
+    <div class="card-body px-4">
+        <div class="st-chart">
+            <canvas data-chart="occupancyChartData" role="img" aria-label="@L["Dashboard.OccupancyChartLabel"]"></canvas>
+        </div>
+        <script type="application/json" id="occupancyChartData">@Json.Serialize(occupancyChart)</script>
+
+        <details class="mt-3">
+            <summary class="small">@L["Dashboard.ShowTable"]</summary>
+            <div class="table-responsive mt-2">
+                <table class="table table-sm st-table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">@L["Dashboard.Month"]</th>
+                            <th scope="col" class="text-end">@L["Dashboard.Occupancy"]</th>
+                            <th scope="col" class="text-end">@L["Dashboard.OccupiedNights"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var month in months)
+                        {
+                            <tr>
+                                <th scope="row" class="fw-normal">@month.Month.ToString("MMMM yyyy")</th>
+                                <td class="text-end st-num">@(month.Metrics.Occupancy?.ToString("P1") ?? "—")</td>
+                                <td class="text-end st-num">@month.Metrics.OccupiedNights / @month.Metrics.AvailableNights</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+    <h2 class="h5 mb-0">@L["Dashboard.Today"]</h2>
+    <p class="small text-body-secondary mb-0 text-capitalize">@summary.Today.ToString("dddd, d MMMM")</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header bg-transparent py-3 px-4 d-flex align-items-center justify-content-between gap-2">
+                <h3 class="h6 mb-0">@L["Dashboard.Movements"] <small class="text-body-secondary fw-normal">· @Model.TodayMovements.Count</small></h3>
+                <a class="small" asp-controller="Calendar" asp-action="Index">@L["Dashboard.OpenCalendar"]</a>
+            </div>
+            <div class="card-body px-4">
+                @if (Model.TodayMovements.Count == 0)
+                {
+                    <p class="text-body-secondary mb-0">@L["Dashboard.NoMovements"]</p>
+                }
+                else
+                {
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var movement in Model.TodayMovements)
+                        {
+                            <partial name="_MovementItem" model="movement" />
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header bg-transparent py-3 px-4">
+                <h3 class="h6 mb-0">@L["Dashboard.Tasks"]</h3>
+            </div>
+            <div class="card-body px-4 py-1">
+                <ul class="st-task-list">
+                    @foreach (var task in tasks)
+                    {
+                        <li>
+                            <a class="st-task-link @(task.Count > 0 ? "is-alert" : null)" href="@task.Url">
+                                <span class="st-task-label">@L[task.LabelKey]</span>
+                                <span class="st-task-count">@task.Count</span>
+                            </a>
+                        </li>
+                    }
+                    <li>
+                        <div class="st-task-link">
+                            <span>@L["Dashboard.OccupiedTonight"]</span>
+                            <span class="st-task-count">@L["Dashboard.OccupiedTonightValue", summary.OccupiedTonight, summary.ActiveHouseCount]</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+                            
+@section Scripts {
+    <script src="~/lib/chart.js/dist/chart.umd.min.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard-charts.js" asp-append-version="true"></script>
+}

@@ -77,9 +77,4 @@ public class CategoryService : ICategoryService
         var result = await _categoryCollection.UpdateOneAsync(x => x.CategoryId == id, Builders<Category>.Update.Set(x => x.IsFeatured, isFeatured));
         return result.MatchedCount > 0;
     }
-
-    public async Task<long> CountAsync()
-    {
-        return await _categoryCollection.CountDocumentsAsync(x => true);
-    }
 }

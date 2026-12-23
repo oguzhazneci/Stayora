@@ -1,0 +1,27 @@
+﻿@using Stayora.Models.Admin
+@model KpiCardModel
+@{
+    var change = Model.Change;
+    string? changeText = change is { } value ? (Model.ChangeKind == ChangeKind.Points ? L["Dashboard.Points", Math.Abs(value).ToString("0.0")].Value : Math.Abs(value).ToString("P0")) : null;
+    var tone = change switch { > 0 => Model.LowerIsBetter ? "is-bad" : "is-good", < 0 => Model.LowerIsBetter ? "is-good" : "is-bad", _ => null };
+    var arrow = change switch { > 0 => "▲", < 0 => "▼", _ => "■" };
+    var direction = change switch { > 0 => L["Dashboard.Increase"], < 0 => L["Dashboard.Decrease"], _ => L["Dashboard.NoChange"] };
+}
+
+<div class="card st-stat h-100">
+    <span class="st-stat-icon @Model.Tone" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">@Html.Raw(Model.Icon)</svg>
+    </span>
+    <div class="st-stat-body">
+        <span class="st-stat-label">@L[Model.LabelKey]</span>
+        <span class="st-stat-value">@Model.Value</span>
+        @if (Model.Hint is not null)
+        {
+            <span class="small text-body-secondary">@Model.Hint</span>
+        }
+        @if (changeText is not null)
+        {
+            <span class="st-kpi-change @tone"><span aria-hidden="true">@arrow</span><span class="visually-hidden">@direction</span> @changeText</span>
+        }
+    </div>
+</div>

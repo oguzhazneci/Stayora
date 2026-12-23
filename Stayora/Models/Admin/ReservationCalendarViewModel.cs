@@ -2,8 +2,6 @@
 
 namespace Stayora.Models.Admin;
 
-public record CalendarMovement(DateOnly Date, bool IsCheckIn, ReservationListItemDto Reservation);
-
 public class ReservationCalendarViewModel
 {
     public const int UpcomingDays = 7;
@@ -13,8 +11,8 @@ public class ReservationCalendarViewModel
         Month = month;
         Today = today;
         Days = days;
-        Movements = ToMovements(monthReservations, days[0], days[^1]).ToLookup(x => x.Date);
-        Upcoming = ToMovements(upcomingReservations, today, today.AddDays(UpcomingDays - 1)).GroupBy(x => x.Date).ToList();
+        Movements = CalendarMovement.From(monthReservations, days[0], days[^1]).ToLookup(x => x.Date);
+        Upcoming = CalendarMovement.From(upcomingReservations, today, today.AddDays(UpcomingDays - 1)).GroupBy(x => x.Date).ToList();
     }
 
     public DateOnly Month { get; }
@@ -30,7 +28,4 @@ public class ReservationCalendarViewModel
         var start = month.AddDays(-offset);
         return Enumerable.Range(0, weeks * 7).Select(start.AddDays).ToList();
     }
-
-    // Departures come before arrivals on the same day: guests leave in the morning, new guests arrive later.
-    private static IEnumerable<CalendarMovement> ToMovements(IEnumerable<ReservationListItemDto> reservations, DateOnly first, DateOnly last) => reservations.SelectMany(r => new[] { new CalendarMovement(DateOnly.FromDateTime(r.CheckOutDate), false, r), new CalendarMovement(DateOnly.FromDateTime(r.CheckInDate), true, r) }).Where(x => x.Date >= first && x.Date <= last).OrderBy(x => x.Date).ThenBy(x => x.IsCheckIn);
 }

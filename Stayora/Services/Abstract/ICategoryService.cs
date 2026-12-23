@@ -12,5 +12,4 @@ public interface ICategoryService
     Task<DeletionResult> DeleteCategoryAsync(string id);
     Task<bool> SetActiveAsync(string id, bool isActive);
     Task<bool> SetFeaturedAsync(string id, bool isFeatured);
-    Task<long> CountAsync();
 }
