@@ -1,0 +1,24 @@
+﻿@using Stayora.Dtos.CustomerDtos
+@model CreateCustomerDto
+@{
+    ViewData["Title"] = L["Customer.CreateTitle"].Value;
+    ViewData["Subtitle"] = L["Customer.CreateSubtitle"].Value;
+    Layout = "_AdminLayout";
+}
+
+<div class="card st-form-card">
+    <form asp-action="CreateCustomer" method="post">
+        <div class="card-body p-4">
+            <partial name="_CustomerFields" model="Model" />
+        </div>
+
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 py-3 px-4">
+            <a asp-action="CustomerList" class="btn btn-light">@L["Common.Cancel"]</a>
+            <button type="submit" class="btn btn-primary">@L["Common.Save"]</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

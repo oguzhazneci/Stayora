@@ -1,0 +1,156 @@
+﻿@using Stayora.Dtos.CustomerDtos
+@using Stayora.Models.Admin
+@model CustomerListViewModel
+@{
+    ViewData["Title"] = L["Nav.Customers"].Value;
+    ViewData["Subtitle"] = $"{L["Customer.ListSubtitle"]} · {L.Plural("Common.RecordCount", Model.Result.Customers.Count)}";
+    Layout = "_AdminLayout";
+
+    var query = Model.Query;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+    var vipMinSpent = CurrencyFormat.Euro(Model.Segments.VipMinSpent);
+    var statuses = new (CustomerStatusFilter Value, string LabelKey)[] { (CustomerStatusFilter.All, "Filter.AllStatuses"), (CustomerStatusFilter.Active, "Common.Active"), (CustomerStatusFilter.Passive, "Common.Passive") };
+    var sorts = new (CustomerSort Value, string LabelKey)[] { (CustomerSort.Name, "Customer.Sort.Name"), (CustomerSort.TotalSpent, "Customer.Sort.TotalSpent"), (CustomerSort.LastStay, "Customer.Sort.LastStay"), (CustomerSort.Registered, "Customer.Sort.Registered") };
+}
+
+@section PageActions {
+    <a class="btn btn-primary" asp-action="CreateCustomer">@L["Customer.New"]</a>
+}
+
+<div class="row g-3 mb-4">
+    @foreach (var segment in CustomerSegmentDisplay.All)
+    {
+        var isSelected = query.Segment == segment;
+        <div class="col-6 col-xl-3">
+            <a class="card st-stat h-100 text-decoration-none @(isSelected ? "is-selected" : null)" href="@Url.Action("CustomerList", new { query.Search, query.Country, query.Status, query.Sort, Segment = isSelected ? (CustomerSegment?)null : segment })" aria-current="@(isSelected ? "true" : null)">
+                <div class="st-stat-body">
+                    <span><span class="st-badge @CustomerSegmentDisplay.CssClass(segment)">@L[CustomerSegmentDisplay.LabelKey(segment)]</span></span>
+                    <span class="st-stat-value">@Model.Result.SegmentCounts.GetValueOrDefault(segment)</span>
+                    <span class="small text-body-secondary">@L[CustomerSegmentDisplay.HintKey(segment), vipMinSpent, Model.Segments.VipMaxDaysSinceStay, Model.Segments.DormantDaysSinceStay]</span>
+                    <span class="visually-hidden">– @(isSelected ? L["Customer.ClearSegment"] : L["Customer.FilterBySegment"])</span>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="card">
+    <div class="card-header bg-transparent py-3 px-4">
+        <form method="get" role="search" aria-label="@L["Customer.FilterAriaLabel"]" class="row g-2 align-items-center">
+            @if (query.Segment is not null)
+            {
+                <input type="hidden" name="Segment" value="@query.Segment" />
+            }
+            <div class="col-lg-4">
+                <label for="filterSearch" class="visually-hidden">@L["Customer.Search"]</label>
+                <input type="search" id="filterSearch" name="Search" value="@query.Search" class="form-control" placeholder="@L["Customer.SearchPlaceholder"]" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="filterCountry" class="visually-hidden">@L["Customer.Country"]</label>
+                <select id="filterCountry" name="Country" class="form-select">
+                    <option value="">@L["Customer.AllCountries"]</option>
+                    @foreach (var country in Countries.Options(L))
+                    {
+                        <option value="@country.Code" selected="@(country.Code == query.Country)">@country.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="filterStatus" class="visually-hidden">@L["Common.Status"]</label>
+                <select id="filterStatus" name="Status" class="form-select">
+                    @foreach (var status in statuses)
+                    {
+                        <option value="@status.Value" selected="@(status.Value == query.Status)">@L[status.LabelKey]</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2">
+                <label for="filterSort" class="visually-hidden">@L["Customer.SortLabel"]</label>
+                <select id="filterSort" name="Sort" class="form-select">
+                    @foreach (var sort in sorts)
+                    {
+                        <option value="@sort.Value" selected="@(sort.Value == query.Sort)">@L["Customer.SortLabel"]: @L[sort.LabelKey]</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-fill">@L["Filter.Apply"]</button>
+                <a asp-action="CustomerList" class="btn btn-light">@L["Filter.Clear"]</a>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Result.Customers.Count == 0)
+    {
+        <div class="st-empty">
+            <p class="mb-0 text-body-secondary">@(query.HasFilters ? L["Customer.NoResults"] : L["Customer.Empty"])</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table st-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-4">@L["Customer.Column"]</th>
+                        <th scope="col">@L["Customer.Contact"]</th>
+                        <th scope="col">@L["Customer.Country"]</th>
+                        <th scope="col">@L["Customer.Registered"]</th>
+                        <th scope="col" class="text-end">@L["Customer.Reservations"]</th>
+                        <th scope="col" class="text-end">@L["Customer.TotalSpent"]</th>
+                        <th scope="col">@L["Customer.LastStay"]</th>
+                        <th scope="col">@L["Customer.Segment"]</th>
+                        <th scope="col">@L["Common.Status"]</th>
+                        <th scope="col" class="pe-4 text-end">@L["Common.Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Result.Customers)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="st-avatar" aria-hidden="true">@item.Initials</span>
+                                    <a class="fw-semibold" asp-action="CustomerDetail" asp-route-id="@item.CustomerId">@item.FullName</a>
+                                </div>
+                            </td>
+                            <td>
+                                <a href="mailto:@item.Email" class="d-block text-break">@item.Email</a>
+                                @if (!string.IsNullOrWhiteSpace(item.PhoneNumber))
+                                {
+                                    <span class="small text-body-secondary text-nowrap">@item.PhoneNumber</span>
+                                }
+                            </td>
+                            <td>@Countries.Name(L, item.Country)</td>
+                            <td class="text-nowrap">@TurkeyTime.FromUtc(item.CreatedDate).ToString("d MMM yyyy")</td>
+                            <td class="text-end st-num">@item.ReservationCount</td>
+                            <td class="text-end fw-semibold st-num">@CurrencyFormat.Euro(item.TotalSpent)</td>
+                            <td class="text-nowrap">
+                                @if (item.LastStayDate is { } lastStay)
+                                {
+                                    @lastStay.ToString("d MMM yyyy")
+                                }
+                                else
+                                {
+                                    <span class="text-body-secondary">@L["Customer.NoStay"]</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="st-badge @CustomerSegmentDisplay.CssClass(item.Segment)">@L[CustomerSegmentDisplay.LabelKey(item.Segment)]</span>
+                            </td>
+                            <td>
+                                <partial name="_ActiveToggle" model="new ActiveToggleModel(item.CustomerId, item.IsActive, ReturnUrl: returnUrl)" />
+                            </td>
+                            <td class="pe-4 text-end text-nowrap">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="UpdateCustomer" asp-route-id="@item.CustomerId">@L["Common.Edit"]</a>
+                                <partial name="_DeleteButton" model='new DeleteButtonModel(Url.Action("DeleteCustomer", new { id = item.CustomerId, returnUrl })!, item.FullName, item.RecordCount, "ms-1", "Customer.RecordHint")' />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<partial name="_DeleteConfirmModal" />

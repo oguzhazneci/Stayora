@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Stayora.Dtos.AmenityDtos;
 using Stayora.Dtos.CategoryDtos;
+using Stayora.Dtos.CustomerDtos;
 using Stayora.Dtos.DistrictDtos;
 using Stayora.Dtos.HouseDtos;
 using Stayora.Dtos.ReviewDtos;
@@ -33,6 +34,10 @@ public class GeneralMapping : Profile
         CreateMap<House, ResultHouseDto>();
         CreateMap<House, GetByIdHouseDto>();
         CreateMap<GetByIdHouseDto, UpdateHouseDto>();
+
+        CreateMap<CreateCustomerDto, AppUser>();
+        CreateMap<UpdateCustomerDto, AppUser>().IncludeBase<CreateCustomerDto, AppUser>();
+        CreateMap<AppUser, UpdateCustomerDto>().ForMember(d => d.CustomerId, o => o.MapFrom(s => s.AppUserId));
 
         CreateMap<CreateReviewDto, Review>();
         CreateMap<Review, ResultReviewDto>();

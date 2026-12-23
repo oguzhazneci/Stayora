@@ -10,6 +10,7 @@ using Stayora.Settings;
 using Stayora.Seeding;
 using Stayora.Services.Abstract;
 using Stayora.Services.Concrete;
+using Stayora.Services;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Mvc;
@@ -19,6 +20,8 @@ using Stayora.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOptions<MongoDbSettings>().Bind(builder.Configuration.GetSection("MongoDbSettings")).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<CustomerSegmentSettings>().Bind(builder.Configuration.GetSection("CustomerSegments")).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddSingleton<CustomerSegmentRules>();
 builder.Services.AddAutoMapper(cfg => cfg.LicenseKey = builder.Configuration["AutoMapper:LicenseKey"], typeof(Program));
 
 builder.Services.AddSingleton<IMongoClient>(sp => new MongoClient(sp.GetRequiredService<IOptions<MongoDbSettings>>().Value.ConnectionString));
@@ -29,6 +32,7 @@ builder.Services.AddScoped<IHouseService, HouseService>();
 builder.Services.AddScoped<IDistrictService, DistrictService>();
 builder.Services.AddScoped<IAmenityService, AmenityService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
 builder.Services.AddSingleton<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DataSeeder>();

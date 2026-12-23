@@ -1,0 +1,138 @@
+﻿@using Stayora.Dtos.CustomerDtos
+@using Stayora.Models.Admin
+@model CustomerDetailDto
+@{
+    var customer = Model.Customer;
+    ViewData["Title"] = customer.FullName;
+    ViewData["Subtitle"] = L["Customer.DetailSubtitle"].Value;
+    Layout = "_AdminLayout";
+}
+
+@section PageActions {
+    <a class="btn btn-light" asp-action="CustomerList">@L["Customer.BackToList"]</a>
+    <a class="btn btn-primary" asp-action="UpdateCustomer" asp-route-id="@customer.CustomerId">@L["Common.Edit"]</a>
+}
+
+<div class="card mb-4">
+    <div class="card-body p-4 d-flex flex-wrap align-items-start gap-4">
+        <span class="st-avatar st-avatar-lg" aria-hidden="true">@customer.Initials</span>
+        <div class="flex-grow-1">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="st-badge @CustomerSegmentDisplay.CssClass(customer.Segment)">@L[CustomerSegmentDisplay.LabelKey(customer.Segment)]</span>
+                <span class="st-badge @(customer.IsActive ? "st-badge-active" : "st-badge-passive")">@(customer.IsActive ? L["Common.Active"] : L["Common.Passive"])</span>
+            </div>
+            <dl class="st-detail-list mb-0">
+                <div>
+                    <dt>@L["Customer.Email"]</dt>
+                    <dd class="text-break"><a href="mailto:@customer.Email">@customer.Email</a></dd>
+                </div>
+                <div>
+                    <dt>@L["Customer.Phone"]</dt>
+                    <dd>
+                        @if (string.IsNullOrWhiteSpace(customer.PhoneNumber))
+                        {
+                            <span class="text-body-secondary">—</span>
+                        }
+                        else
+                        {
+                            <a href="tel:@customer.PhoneNumber.Replace(" ", "")">@customer.PhoneNumber</a>
+                        }
+                    </dd>
+                </div>
+                <div>
+                    <dt>@L["Customer.Country"]</dt>
+                    <dd>@Countries.Name(L, customer.Country)</dd>
+                </div>
+                <div>
+                    <dt>@L["Customer.Registered"]</dt>
+                    <dd>@TurkeyTime.FromUtc(customer.CreatedDate).ToString("d MMM yyyy")</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="card st-stat h-100">
+            <div class="st-stat-body">
+                <span class="st-stat-label">@L["Customer.Reservations"]</span>
+                <span class="st-stat-value">@customer.ReservationCount</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card st-stat h-100">
+            <div class="st-stat-body">
+                <span class="st-stat-label">@L["Customer.TotalSpent"]</span>
+                <span class="st-stat-value">@CurrencyFormat.Euro(customer.TotalSpent)</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card st-stat h-100">
+            <div class="st-stat-body">
+                <span class="st-stat-label">@L["Customer.LastStay"]</span>
+                <span class="st-stat-value">@(customer.LastStayDate?.ToString("d MMM yyyy") ?? L["Customer.NoStay"].Value)</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-transparent py-3 px-4">
+        <h2 class="h6 mb-0">@L["Customer.History"] <small class="text-body-secondary fw-normal">· @L.Plural("Common.RecordCount", Model.Reservations.Count)</small></h2>
+    </div>
+
+    @if (Model.Reservations.Count == 0)
+    {
+        <div class="st-empty">
+            <p class="mb-0 text-body-secondary">@L["Customer.NoReservations"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table st-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-4">@L["Reservation.House"]</th>
+                        <th scope="col">@L["Reservation.Dates"]</th>
+                        <th scope="col" class="text-end">@L["Reservation.Guests"]</th>
+                        <th scope="col" class="text-end">@L["Reservation.PricePerNight"]</th>
+                        <th scope="col" class="text-end">@L["Reservation.Total"]</th>
+                        <th scope="col" class="pe-4">@L["Common.Status"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Reservations)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                @if (item.HouseTitle is null)
+                                {
+                                    <span class="text-body-secondary fst-italic">@L["Common.UnknownHouse"]</span>
+                                }
+                                else
+                                {
+                                    <a class="fw-semibold" asp-controller="House" asp-action="UpdateHouse" asp-route-id="@item.HouseId">@item.HouseTitle</a>
+                                }
+                            </td>
+                            <td class="text-nowrap">
+                                @item.CheckInDate.ToString("d MMM yyyy") – @item.CheckOutDate.ToString("d MMM yyyy")
+                                <span class="d-block small text-body-secondary">@L.Plural("Reservation.Nights", item.Nights)</span>
+                            </td>
+                            <td class="text-end st-num">@item.GuestCount</td>
+                            <td class="text-end st-num">@CurrencyFormat.Euro(item.PricePerNight)</td>
+                            <td class="text-end fw-semibold st-num">@CurrencyFormat.Euro(item.TotalPrice)</td>
+                            <td class="pe-4">
+                                <span class="st-badge @ReservationDisplay.StatusCssClass(item.Status)">@L[ReservationDisplay.StatusLabelKey(item.Status)]</span>
+                                <span class="d-block small text-body-secondary mt-1">@L[ReservationDisplay.PaymentLabelKey(item.PaymentStatus)]</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

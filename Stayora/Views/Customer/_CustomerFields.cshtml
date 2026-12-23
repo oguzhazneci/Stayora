@@ -1,0 +1,47 @@
+﻿@using Stayora.Dtos.CustomerDtos
+@model CreateCustomerDto
+
+<div class="row g-3 mb-3">
+    <div class="col-sm-6">
+        <label asp-for="FirstName" class="form-label fw-semibold">@L["Customer.FirstName"] <span class="text-danger">*</span></label>
+        <input asp-for="FirstName" class="form-control" autocomplete="off" />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="LastName" class="form-label fw-semibold">@L["Customer.LastName"] <span class="text-danger">*</span></label>
+        <input asp-for="LastName" class="form-control" autocomplete="off" />
+        <span asp-validation-for="LastName"></span>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-sm-6">
+        <label asp-for="Email" class="form-label fw-semibold">@L["Customer.Email"] <span class="text-danger">*</span></label>
+        <input asp-for="Email" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div class="col-sm-6">
+        <label asp-for="PhoneNumber" class="form-label fw-semibold">@L["Customer.Phone"]</label>
+        <input asp-for="PhoneNumber" type="tel" class="form-control" autocomplete="off" aria-describedby="phoneHint" />
+        <div id="phoneHint" class="form-text">@L["Customer.PhoneHint"]</div>
+        <span asp-validation-for="PhoneNumber"></span>
+    </div>
+</div>
+
+<div class="mb-4">
+    <label asp-for="Country" class="form-label fw-semibold">@L["Customer.Country"] <span class="text-danger">*</span></label>
+    <select asp-for="Country" class="form-select">
+        <option value="">@L["Customer.SelectCountry"]</option>
+        @foreach (var country in Countries.Options(L))
+        {
+            <option value="@country.Code">@country.Name</option>
+        }
+    </select>
+    <span asp-validation-for="Country"></span>
+</div>
+
+<div class="form-check form-switch">
+    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="isActiveHint" />
+    <label asp-for="IsActive" class="form-check-label">@L["Customer.IsActive"]</label>
+    <div id="isActiveHint" class="form-text">@L["Customer.IsActiveHint"]</div>
+</div>

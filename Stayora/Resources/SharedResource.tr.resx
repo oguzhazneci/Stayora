@@ -297,4 +297,107 @@
 	<data name="House.ReservationHint.Other" xml:space="preserve"><value>{0} rezervasyonu var</value></data>
 	<data name="House.MissingCategory" xml:space="preserve"><value>Bu konaklamanın kategorisi artık mevcut değil. Lütfen yeni bir kategori seçin.</value></data>
 	<data name="House.MissingDistrict" xml:space="preserve"><value>Bu konaklamanın bölgesi artık mevcut değil. Lütfen yeni bir bölge seçin.</value></data>
+	<data name="Nav.Customers" xml:space="preserve"><value>Müşteriler</value></data>
+	<data name="Customer.ListSubtitle" xml:space="preserve"><value>Misafirleri, harcamalarını ve son konaklamalarını izleyin.</value></data>
+	<data name="Customer.Column" xml:space="preserve"><value>Müşteri</value></data>
+	<data name="Customer.Contact" xml:space="preserve"><value>İletişim</value></data>
+	<data name="Customer.Country" xml:space="preserve"><value>Ülke</value></data>
+	<data name="Customer.Registered" xml:space="preserve"><value>Kayıt tarihi</value></data>
+	<data name="Customer.Reservations" xml:space="preserve"><value>Rezervasyon</value></data>
+	<data name="Customer.TotalSpent" xml:space="preserve"><value>Toplam harcama</value></data>
+	<data name="Customer.LastStay" xml:space="preserve"><value>Son konaklama</value></data>
+	<data name="Customer.NoStay" xml:space="preserve"><value>Henüz yok</value></data>
+	<data name="Customer.Empty" xml:space="preserve"><value>Henüz müşteri kaydı yok.</value></data>
+	<data name="Country.TR" xml:space="preserve"><value>Türkiye</value></data>
+	<data name="Country.IT" xml:space="preserve"><value>İtalya</value></data>
+	<data name="Country.DE" xml:space="preserve"><value>Almanya</value></data>
+	<data name="Country.GB" xml:space="preserve"><value>Birleşik Krallık</value></data>
+	<data name="Country.FR" xml:space="preserve"><value>Fransa</value></data>
+	<data name="Country.ES" xml:space="preserve"><value>İspanya</value></data>
+	<data name="Country.NL" xml:space="preserve"><value>Hollanda</value></data>
+	<data name="Country.BE" xml:space="preserve"><value>Belçika</value></data>
+	<data name="Country.CH" xml:space="preserve"><value>İsviçre</value></data>
+	<data name="Country.AT" xml:space="preserve"><value>Avusturya</value></data>
+	<data name="Country.PT" xml:space="preserve"><value>Portekiz</value></data>
+	<data name="Country.GR" xml:space="preserve"><value>Yunanistan</value></data>
+	<data name="Country.IE" xml:space="preserve"><value>İrlanda</value></data>
+	<data name="Country.SE" xml:space="preserve"><value>İsveç</value></data>
+	<data name="Country.NO" xml:space="preserve"><value>Norveç</value></data>
+	<data name="Country.DK" xml:space="preserve"><value>Danimarka</value></data>
+	<data name="Country.PL" xml:space="preserve"><value>Polonya</value></data>
+	<data name="Country.US" xml:space="preserve"><value>Amerika Birleşik Devletleri</value></data>
+	<data name="Country.CA" xml:space="preserve"><value>Kanada</value></data>
+	<data name="Country.JP" xml:space="preserve"><value>Japonya</value></data>
+	<data name="Customer.Segment" xml:space="preserve"><value>Segment</value></data>
+	<data name="Customer.Segment.Vip" xml:space="preserve"><value>VIP</value></data>
+	<data name="Customer.Segment.Regular" xml:space="preserve"><value>Düzenli</value></data>
+	<data name="Customer.Segment.New" xml:space="preserve"><value>Yeni</value></data>
+	<data name="Customer.Segment.Dormant" xml:space="preserve"><value>Uzaklaşan</value></data>
+	<data name="Customer.SegmentHint.Vip" xml:space="preserve"><value>{0} ve üzeri harcama, son {1} günde konaklama</value></data>
+	<data name="Customer.SegmentHint.Regular" xml:space="preserve"><value>Konaklamış diğer müşteriler</value></data>
+	<data name="Customer.SegmentHint.New" xml:space="preserve"><value>Henüz tamamlanmış konaklaması yok</value></data>
+	<data name="Customer.SegmentHint.Dormant" xml:space="preserve"><value>Son konaklaması {2} günden eski</value></data>
+	<data name="Customer.FilterAriaLabel" xml:space="preserve"><value>Müşteri filtreleri</value></data>
+	<data name="Customer.Search" xml:space="preserve"><value>Müşteri ara</value></data>
+	<data name="Customer.SearchPlaceholder" xml:space="preserve"><value>Ad, soyad veya e-posta</value></data>
+	<data name="Customer.AllCountries" xml:space="preserve"><value>Tüm ülkeler</value></data>
+	<data name="Customer.SortLabel" xml:space="preserve"><value>Sıralama</value></data>
+	<data name="Customer.Sort.Name" xml:space="preserve"><value>Ada göre</value></data>
+	<data name="Customer.Sort.TotalSpent" xml:space="preserve"><value>En çok harcayan</value></data>
+	<data name="Customer.Sort.LastStay" xml:space="preserve"><value>En son konaklayan</value></data>
+	<data name="Customer.Sort.Registered" xml:space="preserve"><value>En yeni kayıt</value></data>
+	<data name="Customer.NoResults" xml:space="preserve"><value>Filtrelere uyan müşteri bulunamadı.</value></data>
+	<data name="Customer.FilterBySegment" xml:space="preserve"><value>bu segmenti göster</value></data>
+	<data name="Customer.ClearSegment" xml:space="preserve"><value>segment filtresini kaldır</value></data>
+	<data name="Customer.New" xml:space="preserve"><value>Yeni müşteri</value></data>
+	<data name="Customer.CreateTitle" xml:space="preserve"><value>Yeni müşteri</value></data>
+	<data name="Customer.CreateSubtitle" xml:space="preserve"><value>Admin panelinden müşteri kaydı oluşturun.</value></data>
+	<data name="Customer.EditTitle" xml:space="preserve"><value>Müşteriyi düzenle</value></data>
+	<data name="Customer.EditSubtitle" xml:space="preserve"><value>İletişim bilgilerini ve durumu güncelleyin.</value></data>
+	<data name="Customer.FirstName" xml:space="preserve"><value>Ad</value></data>
+	<data name="Customer.LastName" xml:space="preserve"><value>Soyad</value></data>
+	<data name="Customer.Email" xml:space="preserve"><value>E-posta</value></data>
+	<data name="Customer.Phone" xml:space="preserve"><value>Telefon</value></data>
+	<data name="Customer.PhoneHint" xml:space="preserve"><value>İsteğe bağlı. Ülke koduyla yazın, örneğin +90 532 000 00 00.</value></data>
+	<data name="Customer.SelectCountry" xml:space="preserve"><value>Ülke seçin</value></data>
+	<data name="Customer.IsActive" xml:space="preserve"><value>Aktif müşteri</value></data>
+	<data name="Customer.IsActiveHint" xml:space="preserve"><value>Pasif müşteriler için yeni rezervasyon oluşturulamaz. Mevcut rezervasyonlar etkilenmez.</value></data>
+	<data name="Customer.FirstNameRequired" xml:space="preserve"><value>Adı girin.</value></data>
+	<data name="Customer.FirstNameLength" xml:space="preserve"><value>Ad en fazla {1} karakter olabilir.</value></data>
+	<data name="Customer.LastNameRequired" xml:space="preserve"><value>Soyadı girin.</value></data>
+	<data name="Customer.LastNameLength" xml:space="preserve"><value>Soyad en fazla {1} karakter olabilir.</value></data>
+	<data name="Customer.EmailRequired" xml:space="preserve"><value>E-posta adresini girin.</value></data>
+	<data name="Customer.EmailInvalid" xml:space="preserve"><value>Geçerli bir e-posta adresi girin.</value></data>
+	<data name="Customer.EmailLength" xml:space="preserve"><value>E-posta adresi en fazla {1} karakter olabilir.</value></data>
+	<data name="Customer.EmailTaken" xml:space="preserve"><value>Bu e-posta adresiyle kayıtlı başka bir müşteri var.</value></data>
+	<data name="Customer.PhoneInvalid" xml:space="preserve"><value>Telefon numarası yalnızca rakam, boşluk, parantez, tire ve başta + içerebilir (6–20 karakter).</value></data>
+	<data name="Customer.CountryRequired" xml:space="preserve"><value>Ülke seçin.</value></data>
+	<data name="Customer.CountryInvalid" xml:space="preserve"><value>Kayıtlı ülke listede yok. Lütfen listeden bir ülke seçin.</value></data>
+	<data name="Customer.Created" xml:space="preserve"><value>“{0}” müşterisi eklendi.</value></data>
+	<data name="Customer.Updated" xml:space="preserve"><value>“{0}” müşterisi güncellendi.</value></data>
+	<data name="Customer.NotFound" xml:space="preserve"><value>Müşteri bulunamadı; silinmiş olabilir.</value></data>
+	<data name="Customer.Deleted" xml:space="preserve"><value>Müşteri silindi.</value></data>
+	<data name="Customer.InUse.One" xml:space="preserve"><value>Bu müşterinin {0} rezervasyon veya yorum kaydı var. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="Customer.InUse.Other" xml:space="preserve"><value>Bu müşterinin {0} rezervasyon veya yorum kaydı var. Silmek yerine pasif yapabilirsiniz.</value></data>
+	<data name="Customer.RecordHint.One" xml:space="preserve"><value>{0} rezervasyon/yorum kaydı var</value></data>
+	<data name="Customer.RecordHint.Other" xml:space="preserve"><value>{0} rezervasyon/yorum kaydı var</value></data>
+	<data name="Customer.DetailSubtitle" xml:space="preserve"><value>Müşteri bilgileri ve rezervasyon geçmişi.</value></data>
+	<data name="Customer.BackToList" xml:space="preserve"><value>Müşterilere dön</value></data>
+	<data name="Customer.History" xml:space="preserve"><value>Rezervasyon geçmişi</value></data>
+	<data name="Customer.NoReservations" xml:space="preserve"><value>Bu müşterinin rezervasyonu yok.</value></data>
+	<data name="Common.UnknownHouse" xml:space="preserve"><value>Bilinmeyen konaklama</value></data>
+	<data name="Reservation.House" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Reservation.Dates" xml:space="preserve"><value>Tarihler</value></data>
+	<data name="Reservation.Nights.One" xml:space="preserve"><value>{0} gece</value></data>
+	<data name="Reservation.Nights.Other" xml:space="preserve"><value>{0} gece</value></data>
+	<data name="Reservation.Guests" xml:space="preserve"><value>Kişi</value></data>
+	<data name="Reservation.PricePerNight" xml:space="preserve"><value>Gecelik</value></data>
+	<data name="Reservation.Total" xml:space="preserve"><value>Toplam</value></data>
+	<data name="Reservation.Status.Pending" xml:space="preserve"><value>Beklemede</value></data>
+	<data name="Reservation.Status.Confirmed" xml:space="preserve"><value>Onaylandı</value></data>
+	<data name="Reservation.Status.Completed" xml:space="preserve"><value>Tamamlandı</value></data>
+	<data name="Reservation.Status.Cancelled" xml:space="preserve"><value>İptal</value></data>
+	<data name="Reservation.Payment.Unpaid" xml:space="preserve"><value>Ödenmedi</value></data>
+	<data name="Reservation.Payment.Paid" xml:space="preserve"><value>Ödendi</value></data>
+	<data name="Reservation.Payment.Refunded" xml:space="preserve"><value>İade edildi</value></data>
 </root>
