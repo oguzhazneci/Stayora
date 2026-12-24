@@ -1,0 +1,10 @@
+﻿@model Stayora.Models.Site.FavoriteButtonModel
+
+@* Hidden until favorites.js confirms browser storage works; without it the button could not do anything. *@
+<button type="button" class="sy-fav @(Model.Text is null ? null : "sy-fav-text")" data-favorite="@Model.HouseId" aria-pressed="false" aria-label="@(Model.Text is null ? Model.Label : null)" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.6-4.7-9.4-9.6C1.3 7.4 3.6 4 7.1 4c2 0 3.7 1.1 4.9 2.9C13.2 5.1 14.9 4 16.9 4c3.5 0 5.8 3.4 4.5 6.9-1.8 4.9-9.4 9.6-9.4 9.6z" /></svg>
+    @if (Model.Text is not null)
+    {
+        <span>@Model.Text</span>
+    }
+</button>

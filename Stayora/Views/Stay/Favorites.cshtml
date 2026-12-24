@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = L["Favorites.Title"].Value;
+    ViewData["Robots"] = "noindex";
+}
+
+<div class="sy-container sy-section">
+    <h1 class="sy-heading">@L["Favorites.Title"]</h1>
+    <p class="sy-section-lead">@L["Favorites.Lead"]</p>
+
+    <div class="mt-4" data-favorite-list data-source="@Url.Action("FavoriteCards", "Stay")" aria-live="polite"></div>
+
+    <div data-favorite-empty hidden>
+        <p class="sy-empty">@L["Favorites.Empty"]</p>
+        <a class="sy-button sy-button-primary" asp-controller="Stay" asp-action="Index">@L["Favorites.Browse"]</a>
+    </div>
+    <p class="sy-notice" role="alert" data-favorite-error hidden>@L["Favorites.LoadError"]</p>
+    <noscript><p class="sy-notice">@L["Favorites.NoScript"]</p></noscript>
+</div>

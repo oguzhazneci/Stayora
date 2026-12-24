@@ -10,6 +10,6 @@ public interface IReservationService
     Task<ReservationListItemDto?> GetReservationAsync(string id);
     Task<long> CountAwaitingCompletionAsync();
     Task<List<ReservationListItemDto>> GetMovementsAsync(DateOnly first, DateOnly last);
-    Task<IReadOnlyList<RuleViolation>> CreateReservationAsync(CreateReservationDto dto);
+    Task<CreateReservationResult> CreateReservationAsync(CreateReservationDto dto);
     Task<StatusChangeOutcome> ChangeStatusAsync(string id, ReservationStatus target);
 }

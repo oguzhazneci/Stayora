@@ -22,4 +22,7 @@ public class CreateReservationDto
     [Required(ErrorMessage = "Validation.ValueRequired")]
     [Range(1, 16, ErrorMessage = "Reservation.GuestRange")]
     public int? GuestCount { get; set; }
+
+    [StringLength(1000)]
+    public string? Note { get; set; }
 }

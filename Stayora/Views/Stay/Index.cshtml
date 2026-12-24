@@ -1,0 +1,225 @@
+﻿@using System.Globalization
+@using Stayora.Dtos.SiteDtos
+@using Stayora.Infrastructure
+@using Stayora.Models.Admin
+@model StayListResult
+@{
+    ViewData["Title"] = L["Stay.ListTitle"].Value;
+    ViewData["Description"] = L["Seo.StaysDescription"].Value;
+    ViewData["Nights"] = Model.Nights;
+    ViewData["DetailQuery"] = new StayDetailQuery { CheckIn = Model.Query.CheckIn, CheckOut = Model.Query.CheckOut, Guests = Model.Query.Guests }.ToQueryString().Value;
+
+    var q = Model.Query;
+    var listUrl = Url.Action("Index", "Stay");
+    string Link(StayListQuery query) => $"{listUrl}{query.ToQueryString()}";
+    string Date(DateOnly? date) => date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty;
+
+    var chips = new List<(string Label, StayListQuery Without)>();
+    if (q.CheckIn is { } checkIn && q.CheckOut is { } checkOut) chips.Add(($"{checkIn:d MMM} – {checkOut:d MMM}", q with { CheckIn = null, CheckOut = null }));
+    if (q.Guests is { } guests) chips.Add((L.Plural("Stay.Guests", guests), q with { Guests = null }));
+    if (Model.Districts.FirstOrDefault(x => x.Id == q.DistrictId) is { } district) chips.Add((L["Stay.FilterDistrict", district.Name].Value, q with { DistrictId = null }));
+    if (Model.Categories.FirstOrDefault(x => x.Id == q.CategoryId) is { } category) chips.Add((L["Stay.FilterCategory", category.Name].Value, q with { CategoryId = null }));
+    if (q.MinPrice is { } minPrice && q.MaxPrice is { } maxPrice) chips.Add((L["Stay.FilterPrice", CurrencyFormat.Euro(minPrice), CurrencyFormat.Euro(maxPrice)].Value, q with { MinPrice = null, MaxPrice = null }));
+    else if (q.MinPrice is { } onlyMin) chips.Add((L["Stay.FilterPriceMin", CurrencyFormat.Euro(onlyMin)].Value, q with { MinPrice = null }));
+    else if (q.MaxPrice is { } onlyMax) chips.Add((L["Stay.FilterPriceMax", CurrencyFormat.Euro(onlyMax)].Value, q with { MaxPrice = null }));
+    foreach (var amenity in Model.Amenities.Where(a => q.AmenityIds.Contains(a.Id))) chips.Add((amenity.Name.ToString(), q with { AmenityIds = q.AmenityIds.Where(id => id != amenity.Id).ToList() }));
+    if (q.MinRating is { } minRating) chips.Add((L["Stay.RatingAtLeast", minRating.ToString("0.#")].Value, q with { MinRating = null }));
+
+    var sorts = new (StaySort Value, string Key)[] { (StaySort.Recommended, "Stay.Sort.Recommended"), (StaySort.PriceLow, "Stay.Sort.PriceLow"), (StaySort.PriceHigh, "Stay.Sort.PriceHigh"), (StaySort.Rating, "Stay.Sort.Rating"), (StaySort.Newest, "Stay.Sort.Newest") };
+    var mapData = Model.MapPoints.Select(p => new { id = p.Stay.HouseId, title = p.Stay.Title.ToString(), district = p.Stay.DistrictName?.ToString(), price = CurrencyFormat.Euro(p.Stay.PricePerNight), image = p.Stay.ImageUrl is { } url ? ImageUrls.Sized(url, 320) : null, lat = p.Latitude, lng = p.Longitude });
+}
+
+<div class="sy-band">
+    <div class="sy-container sy-page-head">
+        <div class="sy-list-head">
+            <div>
+                <h1 class="sy-heading">@L["Stay.ListTitle"]</h1>
+                <p class="sy-section-lead" role="status">@L.Plural("Stay.Count", Model.TotalCount)</p>
+            </div>
+            <div class="sy-list-tools">
+                <a class="sy-button sy-button-quiet" href="@Link(q with { Map = !q.Map })">@L[q.Map ? "Stay.HideMap" : "Stay.ShowMap"]</a>
+                <button class="sy-button sy-button-quiet d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false" aria-controls="filterPanel">@L["Stay.Filters"]</button>
+                <label class="sy-sort">
+                    <span>@L["Stay.SortLabel"]</span>
+                    <select name="Sort" form="stayFilters" class="form-select" data-autosubmit>
+                        @foreach (var sort in sorts)
+                        {
+                            <option value="@sort.Value" selected="@(sort.Value == q.Sort)">@L[sort.Key]</option>
+                        }
+                    </select>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="sy-container sy-section sy-after-band">
+    @if (Model.DateErrorKey is not null)
+    {
+        <p class="sy-notice" role="alert">@L[Model.DateErrorKey, Stayora.Dtos.ReservationDtos.CreateReservationDto.MaxNights]</p>
+    }
+
+    @if (chips.Count > 0)
+    {
+        <ul class="sy-active-filters">
+            @foreach (var chip in chips)
+            {
+                <li><a class="sy-chip sy-chip-removable" href="@Link(chip.Without with { Page = 1 })" aria-label="@L["Stay.RemoveFilter", chip.Label]">@chip.Label <span aria-hidden="true">×</span></a></li>
+            }
+            <li><a href="@listUrl">@L["Stay.ClearFilters"]</a></li>
+        </ul>
+    }
+
+    <div class="sy-list-layout">
+        <aside class="collapse d-lg-block" id="filterPanel">
+            <form id="stayFilters" method="get" action="@listUrl" class="sy-filters" aria-label="@L["Stay.Filters"]">
+                @if (q.Map)
+                {
+                    <input type="hidden" name="Map" value="true" />
+                }
+                <fieldset>
+                    <legend>@L["Reservation.Dates"]</legend>
+                    <div class="sy-field-row">
+                        <label class="sy-field"><span>@L["Search.CheckIn"]</span><input type="date" name="CheckIn" value="@Date(q.CheckIn)" class="form-control" data-checkin /></label>
+                        <label class="sy-field"><span>@L["Search.CheckOut"]</span><input type="date" name="CheckOut" value="@Date(q.CheckOut)" class="form-control" data-checkout /></label>
+                    </div>
+                </fieldset>
+
+                <label class="sy-field">
+                    <span>@L["Search.Guests"]</span>
+                    <select name="Guests" class="form-select">
+                        <option value="">@L["Search.AnyGuests"]</option>
+                        @for (var count = 1; count <= StayListQuery.MaxGuests; count++)
+                        {
+                            <option value="@count" selected="@(count == q.Guests)">@L.Plural("Stay.Guests", count)</option>
+                        }
+                    </select>
+                </label>
+
+                <label class="sy-field">
+                    <span>@L["Search.District"]</span>
+                    <select name="DistrictId" class="form-select">
+                        <option value="">@L["Search.AnyDistrict"]</option>
+                        @foreach (var option in Model.Districts)
+                        {
+                            <option value="@option.Id" selected="@(option.Id == q.DistrictId)">@option.Name</option>
+                        }
+                    </select>
+                </label>
+
+                <label class="sy-field">
+                    <span>@L["Stay.Category"]</span>
+                    <select name="CategoryId" class="form-select">
+                        <option value="">@L["Stay.AnyCategory"]</option>
+                        @foreach (var option in Model.Categories)
+                        {
+                            <option value="@option.Id" selected="@(option.Id == q.CategoryId)">@option.Name</option>
+                        }
+                    </select>
+                </label>
+
+                <fieldset>
+                    <legend>@L["Stay.Price"]</legend>
+                    <div class="sy-field-row">
+                        <label class="sy-field"><span>@L["Stay.MinPrice"]</span><input type="number" name="MinPrice" value="@q.MinPrice" inputmode="numeric" class="form-control" /></label>
+                        <label class="sy-field"><span>@L["Stay.MaxPrice"]</span><input type="number" name="MaxPrice" value="@q.MaxPrice" inputmode="numeric" class="form-control" /></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>@L["Stay.Amenities"]</legend>
+                    <div class="sy-checks">
+                        @foreach (var option in Model.Amenities)
+                        {
+                            <label class="sy-check">
+                                <input type="checkbox" name="AmenityIds" value="@option.Id" checked="@q.AmenityIds.Contains(option.Id)" class="form-check-input" />
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(AmenityIcons.GetSvg(option.Icon))</svg>
+                                <span>@option.Name</span>
+                            </label>
+                        }
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>@L["Stay.Rating"]</legend>
+                    <div class="sy-checks">
+                        <label class="sy-check"><input type="radio" name="MinRating" value="" checked="@(q.MinRating is null)" class="form-check-input" /><span>@L["Stay.AnyRating"]</span></label>
+                        @foreach (var threshold in new[] { 4.0, 4.5 })
+                        {
+                            <label class="sy-check"><input type="radio" name="MinRating" value="@threshold.ToString(CultureInfo.InvariantCulture)" checked="@(q.MinRating == threshold)" class="form-check-input" /><span>@L["Stay.RatingAtLeast", threshold.ToString("0.#")]</span></label>
+                        }
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="sy-button sy-button-primary w-100">@L["Stay.Apply"]</button>
+            </form>
+        </aside>
+
+        <div>
+            @if (q.Map && (Model.MapPoints.Count > 0 || Model.MissingLocationCount > 0))
+            {
+                <section class="sy-map-panel" aria-labelledby="mapTitle">
+                    <h2 id="mapTitle" class="visually-hidden">@L["Stay.MapTitle"]</h2>
+                    @if (Model.MapPoints.Count > 0)
+                    {
+                        <div id="stayMap" class="sy-map" role="region" aria-label="@L["Stay.MapLabel"]" data-per-night="@L["Stay.MapPerNight"]" data-attribution="@L["Stay.MapAttribution"]"></div>
+                        <script type="application/json" id="stayMapData">@Json.Serialize(mapData)</script>
+                    }
+                    @if (Model.MissingLocationCount > 0)
+                    {
+                        <p class="sy-map-note">@L.Plural("Stay.MapMissing", Model.MissingLocationCount)</p>
+                    }
+                </section>
+            }
+            
+            @if (Model.Stays.Count == 0)
+            {
+                <p class="sy-empty">@L["Stay.Empty"]</p>
+                <a class="sy-button sy-button-quiet" href="@listUrl">@L["Stay.ClearFilters"]</a>
+            }
+            else
+            {
+                <div class="sy-card-grid">
+                    @foreach (var stay in Model.Stays)
+                    {
+                        <partial name="_StayCard" model="stay" />
+                    }
+                </div>
+
+                @if (Model.PageCount > 1)
+                {
+                    <nav class="sy-pagination" aria-label="@L["Stay.Pagination"]">
+                        @if (q.Page > 1)
+                        {
+                            <a href="@Link(q with { Page = q.Page - 1 })" rel="prev">@L["Stay.Previous"]</a>
+                        }
+                        @for (var number = 1; number <= Model.PageCount; number++)
+                        {
+                            <a href="@Link(q with { Page = number })" aria-label="@L["Stay.PageLabel", number]" aria-current="@(number == q.Page ? "page" : null)">@number</a>
+                        }
+                        @if (q.Page < Model.PageCount)
+                        {
+                            <a href="@Link(q with { Page = q.Page + 1 })" rel="next">@L["Stay.Next"]</a>
+                        }
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @if (q.Map)
+    {
+        <link rel="stylesheet" href="~/lib/leaflet/dist/leaflet.css" />
+    }
+}
+
+@section Scripts {
+    @if (q.Map)
+    {
+        <script src="~/lib/leaflet/dist/leaflet.js"></script>
+        <script src="~/js/stays-map.js" asp-append-version="true"></script>
+    }
+    <script src="~/js/stays.js" asp-append-version="true"></script>
+}

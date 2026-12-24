@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Diagnostics
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Options
+@inject IOptions<RequestLocalizationOptions> LocalizationOptions
+@{
+    var current = Context.Features.Get<IRequestCultureFeature>()?.RequestCulture.UICulture.Name ?? "tr";
+    // On an error page the request was re-executed; switching language should return to the address the visitor asked for.
+    var original = Context.Features.Get<IStatusCodeReExecuteFeature>();
+    var returnUrl = original is null ? $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}" : $"{original.OriginalPathBase}{original.OriginalPath}{original.OriginalQueryString}";
+}
+
+<form asp-controller="Language" asp-action="Set" method="post" class="sy-lang" aria-label="@L["Language.Select"]">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    @foreach (var culture in LocalizationOptions.Value.SupportedUICultures!)
+    {
+        var isCurrent = culture.Name == current;
+        <button type="submit" name="culture" value="@culture.Name" class="sy-lang-option" aria-current="@(isCurrent ? "true" : null)">
+            <span aria-hidden="true">@culture.Name.ToUpperInvariant()</span>
+            <span class="visually-hidden" lang="@culture.Name">@culture.TextInfo.ToTitleCase(culture.NativeName)</span>
+        </button>
+    }
+</form>

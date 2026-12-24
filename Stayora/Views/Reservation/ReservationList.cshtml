@@ -114,6 +114,10 @@
                                 {
                                     <a asp-controller="Customer" asp-action="CustomerDetail" asp-route-id="@item.CustomerId">@item.CustomerName</a>
                                 }
+                                @if (!string.IsNullOrWhiteSpace(item.Note))
+                                {
+                                    <span class="d-block small text-body-secondary text-break">@item.Note</span>
+                                }
                             </td>
                             <td class="text-nowrap">
                                 @item.CheckInDate.ToString("d MMM yyyy") – @item.CheckOutDate.ToString("d MMM yyyy")

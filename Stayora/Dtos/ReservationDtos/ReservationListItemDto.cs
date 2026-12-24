@@ -32,6 +32,7 @@ public class ReservationListItemDto
     public PaymentStatus PaymentStatus { get; set; }
 
     public bool HasReview { get; set; }
+    public string? Note { get; set; }
 
     [BsonIgnore]
     public string? CustomerName => CustomerFirstName is null ? null : $"{CustomerFirstName} {CustomerLastName}".Trim();

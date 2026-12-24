@@ -8,6 +8,22 @@
       "files": [
         "dist/chart.umd.min.js"
       ]
+    },
+    {
+      "library": "@fontsource-variable/bodoni-moda@5.3.1",
+      "destination": "wwwroot/lib/fonts/bodoni-moda/",
+      "files": [ "LICENSE", "files/bodoni-moda-latin-wght-normal.woff2", "files/bodoni-moda-latin-ext-wght-normal.woff2" ]
+    },
+    {
+      "library": "@fontsource/titillium-web@5.3.1",
+      "destination": "wwwroot/lib/fonts/titillium-web/",
+      "files": [ "LICENSE", "files/titillium-web-latin-400-normal.woff2", "files/titillium-web-latin-ext-400-normal.woff2", "files/titillium-web-latin-600-normal.woff2", "files/titillium-web-latin-ext-600-normal.woff2", "files/titillium-web-latin-700-normal.woff2", "files/titillium-web-latin-ext-700-normal.woff2" ]
+    },
+    {
+      "provider": "jsdelivr",
+      "library": "leaflet@1.9.4",
+      "destination": "wwwroot/lib/leaflet/",
+      "files": [ "dist/leaflet.js", "dist/leaflet.css", "LICENSE" ]
     }
   ]
 }

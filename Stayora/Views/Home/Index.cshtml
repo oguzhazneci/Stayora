@@ -1,8 +1,140 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Stayora.Dtos.SiteDtos
+@using Stayora.Infrastructure
+@using Stayora.Models.Admin
+@model HomePageDto
+@{
+    ViewData["OgImage"] = Model.Districts.FirstOrDefault(d => d.ImageUrl is not null)?.ImageUrl is { } heroImage ? ImageUrls.Sized(heroImage, 1200) : null;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="sy-hero" aria-labelledby="heroTitle">
+    <div class="sy-container sy-hero-grid">
+        <div class="sy-hero-text">
+            <h1 class="sy-display" id="heroTitle">@L["Home.HeroTitle"]</h1>
+            <p class="sy-lead">@L["Home.HeroLead"]</p>
+            <a class="sy-text-link" asp-controller="Stay" asp-action="Index">@L["Home.HeroAction"]</a>
+        </div>
+
+        @if (Model.Districts.Count > 0)
+        {
+            <ul class="sy-arches" aria-label="@L["Home.DistrictsLabel"]">
+                @foreach (var district in Model.Districts)
+                {
+                    <li>
+                        <a class="sy-arch" asp-controller="Stay" asp-action="Index" asp-route-DistrictId="@district.DistrictId">
+                            <span class="sy-arch-photo">
+                                @if (!string.IsNullOrEmpty(district.ImageUrl))
+                                {
+                                    <img src="@ImageUrls.Sized(district.ImageUrl, 480)" srcset="@ImageUrls.SrcSet(district.ImageUrl, 320, 480, 800)" sizes="(min-width: 992px) 12rem, 40vw" alt="" decoding="async" />
+                                }
+                            </span>
+                            <span class="sy-arch-name">@district.Name</span>
+                            <span class="sy-arch-meta">@L.Plural("Stay.Count", district.StayCount)</span>
+                            @if (district.MinPrice is { } minPrice)
+                            {
+                                <span class="sy-arch-meta">@L["Stay.FromPrice", CurrencyFormat.Euro(minPrice)]</span>
+                            }
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+
+        <form class="sy-search" method="get" asp-controller="Stay" asp-action="Index" aria-label="@L["Search.Label"]">
+            <label class="sy-field sy-search-wide">
+                <span>@L["Search.District"]</span>
+                <select name="DistrictId" class="form-select">
+                    <option value="">@L["Search.AnyDistrict"]</option>
+                    @foreach (var option in Model.SearchDistricts)
+                    {
+                        <option value="@option.Id">@option.Name</option>
+                    }
+                </select>
+            </label>
+            <label class="sy-field"><span>@L["Search.CheckIn"]</span><input type="date" name="CheckIn" class="form-control" data-checkin /></label>
+            <label class="sy-field"><span>@L["Search.CheckOut"]</span><input type="date" name="CheckOut" class="form-control" data-checkout /></label>
+            <label class="sy-field">
+                <span>@L["Search.Guests"]</span>
+                <select name="Guests" class="form-select">
+                    <option value="">@L["Search.AnyGuests"]</option>
+                    @for (var count = 1; count <= StayListQuery.MaxGuests; count++)
+                    {
+                        <option value="@count">@L.Plural("Stay.Guests", count)</option>
+                    }
+                </select>
+            </label>
+            <button type="submit" class="sy-button sy-button-primary">@L["Search.Submit"]</button>
+        </form>
+    </div>
+</section>
+
+@if (Model.Categories.Count > 0)
+{
+    <section class="sy-band" aria-labelledby="categoriesTitle">
+        <div class="sy-container sy-section">
+            <h2 class="sy-heading" id="categoriesTitle">@L["Home.CategoriesTitle"]</h2>
+            <ul class="sy-categories">
+                @foreach (var category in Model.Categories)
+                {
+                    <li>
+                        <a class="sy-category" asp-controller="Stay" asp-action="Index" asp-route-CategoryId="@category.CategoryId">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(CategoryIcons.GetSvg(category.Icon))</svg>
+                            <span class="sy-category-name">@category.Name</span>
+                            <span class="sy-category-count">@L.Plural("Stay.Count", category.StayCount)</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+
+@if (Model.Featured.Count > 0)
+{
+    <section class="sy-container sy-section" aria-labelledby="featuredTitle">
+        <div class="sy-section-head">
+            <div>
+                <h2 class="sy-heading" id="featuredTitle">@L["Home.FeaturedTitle"]</h2>
+                <p class="sy-section-lead">@L["Home.FeaturedLead"]</p>
+            </div>
+            <a class="sy-button sy-button-quiet" asp-controller="Stay" asp-action="Index">@L["Home.SeeAll"]</a>
+        </div>
+        <div class="sy-card-grid">
+            @foreach (var stay in Model.Featured)
+            {
+                <partial name="_StayCard" model="stay" />
+            }
+        </div>
+    </section>
+}
+
+@if (Model.Reviews.Count > 0)
+{
+    <section class="sy-band sy-band-naviglio" aria-labelledby="reviewsTitle">
+        <div class="sy-container sy-section">
+            <h2 class="sy-heading" id="reviewsTitle">@L["Home.ReviewsTitle"]</h2>
+            <div class="sy-quotes">
+                @foreach (var review in Model.Reviews)
+                {
+                    <figure class="sy-quote">
+                        <p class="sy-stars" aria-hidden="true">@(new string('★', review.Rating))</p>
+                        <p class="visually-hidden">@L[review.Rating == 1 ? "Stay.RatingLabel.One" : "Stay.RatingLabel.Other", review.Rating, 1]</p>
+                        <blockquote class="sy-quote-text">@review.Comment</blockquote>
+                        <figcaption class="sy-quote-by">
+                            <strong>@(review.DisplayName ?? L["Common.UnknownCustomer"].Value)</strong>@if (!string.IsNullOrEmpty(review.CustomerCountry)) {
+                            <span>, @Countries.Name(L, review.CustomerCountry)</span>
+                        }
+                        @if (review.HouseTitle is not null)
+                        {
+                            <span class="d-block">@review.HouseTitle</span>
+                        }
+                    </figcaption>
+                </figure>
+            }
+        </div>
+    </div>
+</section>
+}
+
+@section Scripts {
+    <script src="~/js/stays.js" asp-append-version="true"></script>
+}

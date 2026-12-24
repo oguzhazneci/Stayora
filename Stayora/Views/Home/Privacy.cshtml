@@ -1,6 +1,18 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = L["Privacy.Title"].Value;
+    string[] sections = ["Form", "Cookies", "Favorites", "Services", "Rights"];
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="sy-container sy-section sy-narrow">
+    <h1 class="sy-heading">@L["Privacy.Title"]</h1>
+    <p class="sy-map-note">@L["Privacy.Updated"]</p>
+    <p class="sy-section-lead">@L["Privacy.Intro"]</p>
+
+    @foreach (var section in sections)
+    {
+        <section class="sy-detail-section" aria-labelledby="privacy@(section)">
+            <h2 id="privacy@(section)" class="sy-subheading">@L[$"Privacy.{section}Title"]</h2>
+            <p class="sy-description">@L[$"Privacy.{section}Text"]</p>
+        </section>
+    }
+</div>

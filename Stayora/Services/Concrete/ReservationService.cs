@@ -62,7 +62,7 @@ public class ReservationService : IReservationService
         return await _reservationCollection.CountDocumentsAsync(AwaitingCompletionFilter());
     }
 
-    public async Task<IReadOnlyList<RuleViolation>> CreateReservationAsync(CreateReservationDto dto)
+    public async Task<CreateReservationResult> CreateReservationAsync(CreateReservationDto dto)
     {
         var violations = new List<RuleViolation>();
 
@@ -89,12 +89,13 @@ public class ReservationService : IReservationService
 
         if (house is not null && nights >= 1 && await FindOverlapAsync(house.HouseId!, ToUtc(checkIn), ToUtc(checkOut)) is { } overlap) violations.Add(RuleViolation.Of(nameof(dto.CheckInDate), "Reservation.Overlap", overlap.CheckInDate, overlap.CheckOutDate));
 
-        if (violations.Count > 0) return violations;
+        if (violations.Count > 0) return new CreateReservationResult(null, violations);
 
         // The nightly price is copied onto the reservation so later price changes do not alter it.
         var price = house!.PricePerNight;
-        await _reservationCollection.InsertOneAsync(new Reservation { HouseId = house.HouseId!, AppUserId = customer!.AppUserId!, CheckInDate = ToUtc(checkIn), CheckOutDate = ToUtc(checkOut), GuestCount = dto.GuestCount!.Value, PricePerNight = price, TotalPrice = price * nights, Status = ReservationStatus.Pending, PaymentStatus = ReservationRules.PaymentFor(ReservationStatus.Pending, PaymentStatus.Unpaid), CreatedDate = DateTime.UtcNow });
-        return [];
+        var reservation = new Reservation { HouseId = house.HouseId!, AppUserId = customer!.AppUserId!, CheckInDate = ToUtc(checkIn), CheckOutDate = ToUtc(checkOut), GuestCount = dto.GuestCount!.Value, PricePerNight = price, TotalPrice = price * nights, Status = ReservationStatus.Pending, PaymentStatus = ReservationRules.PaymentFor(ReservationStatus.Pending, PaymentStatus.Unpaid), CreatedDate = DateTime.UtcNow, Note = string.IsNullOrWhiteSpace(dto.Note) ? null : dto.Note.Trim() };
+        await _reservationCollection.InsertOneAsync(reservation);
+        return new CreateReservationResult(reservation.ReservationId, []);
     }
 
     public async Task<StatusChangeOutcome> ChangeStatusAsync(string id, ReservationStatus target)
@@ -118,7 +119,7 @@ public class ReservationService : IReservationService
         var houseLookup = $"{{ $lookup: {{ from: '{_houseCollection.CollectionNamespace.CollectionName}', localField: 'HouseId', foreignField: '_id', as: 'House' }} }}";
         var customerLookup = $"{{ $lookup: {{ from: '{_customerCollection.CollectionNamespace.CollectionName}', localField: 'AppUserId', foreignField: '_id', as: 'Customer' }} }}";
         var reviewLookup = $"{{ $lookup: {{ from: '{_reviewCollectionName}', localField: '_id', foreignField: 'ReservationId', as: 'Reviews' }} }}";
-        const string project = "{ $project: { HouseId: 1, CustomerId: '$AppUserId', CheckInDate: 1, CheckOutDate: 1, GuestCount: 1, PricePerNight: 1, TotalPrice: 1, Status: 1, PaymentStatus: 1, HouseTitle: { $first: '$House.Title' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' }, HasReview: { $gt: [{ $size: '$Reviews' }, 0] } } }";
+        const string project = "{ $project: { HouseId: 1, CustomerId: '$AppUserId', CheckInDate: 1, CheckOutDate: 1, GuestCount: 1, PricePerNight: 1, TotalPrice: 1, Status: 1, PaymentStatus: 1, Note: 1, HouseTitle: { $first: '$House.Title' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' }, HasReview: { $gt: [{ $size: '$Reviews' }, 0] } } }";
 
         return await _reservationCollection.Aggregate().Match(filter).SortByDescending(x => x.CheckInDate).AppendStage<BsonDocument>(houseLookup).AppendStage<BsonDocument>(customerLookup).AppendStage<BsonDocument>(reviewLookup).AppendStage<ReservationListItemDto>(project).ToListAsync();
     }

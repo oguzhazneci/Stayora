@@ -1,0 +1,137 @@
+﻿@using System.Globalization
+@using Stayora.Dtos.SiteDtos
+@using Stayora.Infrastructure
+@model Stayora.Models.Site.BookingPageViewModel
+@{
+    var summary = Model.Summary;
+    var quote = summary.Quote!;
+    ViewData["Title"] = L["Booking.Title"].Value;
+    ViewData["Robots"] = "noindex";
+
+    var detailUrl = $"{Url.Action("Detail", "Stay", new { id = summary.HouseId })}{new StayDetailQuery { CheckIn = quote.CheckIn, CheckOut = quote.CheckOut, Guests = Model.Form.Guests }.ToQueryString()}#booking";
+    var formErrors = ViewData.ModelState.TryGetValue(string.Empty, out var entry) ? entry.Errors : null;
+}
+
+<div class="sy-container sy-section">
+    <h1 class="sy-heading">@L["Booking.Title"]</h1>
+    <p class="sy-section-lead">@L["Booking.Lead"]</p>
+
+    <div class="sy-detail mt-4">
+        <form method="post" asp-action="Book" asp-route-id="@summary.HouseId" class="sy-booking-request" novalidate>
+            <input type="hidden" name="Form.CheckIn" value="@quote.CheckIn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+            <input type="hidden" name="Form.CheckOut" value="@quote.CheckOut.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+
+            <div class="sy-trap" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" name="Form.Website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            @if (formErrors is { Count: > 0 })
+            {
+                <div class="sy-notice" role="alert">
+                    <ul class="mb-0 ps-3">
+                        @foreach (var error in formErrors)
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <fieldset>
+                <legend class="sy-subheading">@L["Booking.Contact"]</legend>
+                <div class="sy-field-row">
+                    <div class="sy-field">
+                        <label asp-for="Form.FirstName">@L["Booking.FirstName"]</label>
+                        <input asp-for="Form.FirstName" class="form-control" autocomplete="given-name" />
+                        <span asp-validation-for="Form.FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="sy-field">
+                        <label asp-for="Form.LastName">@L["Booking.LastName"]</label>
+                        <input asp-for="Form.LastName" class="form-control" autocomplete="family-name" />
+                        <span asp-validation-for="Form.LastName" class="text-danger small"></span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="sy-field">
+                <label asp-for="Form.Email">@L["Booking.Email"]</label>
+                <input asp-for="Form.Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Form.Email" class="text-danger small"></span>
+            </div>
+
+            <div class="sy-field-row">
+                <div class="sy-field">
+                    <label asp-for="Form.PhoneNumber">@L["Booking.Phone"]</label>
+                    <input asp-for="Form.PhoneNumber" type="tel" class="form-control" autocomplete="tel" />
+                    <span asp-validation-for="Form.PhoneNumber" class="text-danger small"></span>
+                </div>
+                <div class="sy-field">
+                    <label asp-for="Form.Country">@L["Booking.Country"]</label>
+                    <select asp-for="Form.Country" class="form-select">
+                        <option value="">@L["Customer.SelectCountry"]</option>
+                        @foreach (var country in Countries.Options(L))
+                        {
+                            <option value="@country.Code">@country.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Form.Country" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="sy-field">
+                <label asp-for="Form.Guests">@L["Search.Guests"]</label>
+                <select asp-for="Form.Guests" class="form-select">
+                    @for (var count = 1; count <= summary.GuestCapacity; count++)
+                    {
+                        <option value="@count">@L.Plural("Stay.Guests", count)</option>
+                    }
+                </select>
+                <span asp-validation-for="Form.Guests" class="text-danger small"></span>
+            </div>
+
+            <div class="sy-field">
+                <label asp-for="Form.Note">@L["Booking.Note"]</label>
+                <textarea asp-for="Form.Note" rows="4" class="form-control"></textarea>
+                <span asp-validation-for="Form.Note" class="text-danger small"></span>
+            </div>
+
+            <p class="sy-map-note m-0">@L["Booking.Privacy"] <a asp-controller="Home" asp-action="Privacy">@L["Site.Privacy"]</a></p>
+            <button type="submit" class="sy-button sy-button-primary">@L["Booking.Submit"]</button>
+        </form>
+
+        <aside class="sy-booking" aria-label="@L["Booking.Summary"]">
+            @if (summary.ImageUrl is { } image)
+            {
+                <img src="@ImageUrls.Sized(image, 600)" alt="" class="sy-booking-image" />
+            }
+            <p class="sy-booking-title">
+                <strong>@summary.Title</strong>
+                @if (summary.DistrictName is not null)
+                {
+                    <span>@summary.DistrictName</span>
+                }
+            </p>
+            <dl class="sy-pricing">
+                <div>
+                    <dt>@L["Reservation.Dates"]</dt>
+                    <dd>@quote.CheckIn.ToString("d MMM") – @quote.CheckOut.ToString("d MMM yyyy")</dd>
+                </div>
+                <div>
+                    <dt>@L["Detail.QuoteLine", CurrencyFormat.Euro(summary.PricePerNight), L.Plural("Reservation.Nights", quote.Nights)]</dt>
+                    <dd>@CurrencyFormat.Euro(quote.Total)</dd>
+                </div>
+                <div class="sy-pricing-total">
+                    <dt>@L["Detail.Total"]</dt>
+                    <dd>@CurrencyFormat.Euro(quote.Total)</dd>
+                </div>
+            </dl>
+            <a class="sy-text-link" href="@detailUrl">@L["Booking.Change"]</a>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

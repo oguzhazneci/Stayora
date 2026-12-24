@@ -29,7 +29,7 @@ public class ReservationController(IReservationService reservationService, IHous
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreateReservation(CreateReservationDto createReservationDto)
     {
-        if (ModelState.IsValid) AddViolations(await reservationService.CreateReservationAsync(createReservationDto));
+        if (ModelState.IsValid) AddViolations((await reservationService.CreateReservationAsync(createReservationDto)).Violations);
 
         if (!ModelState.IsValid)
         {

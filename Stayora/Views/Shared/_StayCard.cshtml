@@ -1,0 +1,43 @@
+﻿@using Stayora.Dtos.SiteDtos
+@using Stayora.Infrastructure
+@using Stayora.Models.Site
+@model StayCardDto
+@{
+    var title = Model.Title.ToString();
+    var nights = ViewData["Nights"] as int?;
+    var detailQuery = ViewData["DetailQuery"] as string;
+}
+
+<article class="sy-card">
+    <div class="sy-card-media">
+        @if (string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <span class="sy-card-placeholder" aria-hidden="true">@(title.Length > 0 ? title[..1] : "?")</span>
+        }
+        else
+        {
+            <img src="@ImageUrls.Sized(Model.ImageUrl, 800)" srcset="@ImageUrls.SrcSet(Model.ImageUrl, 480, 800, 1200)" sizes="(min-width: 992px) 24rem, (min-width: 576px) 50vw, 100vw" alt="" loading="lazy" decoding="async" />
+        }
+        <partial name="_FavoriteButton" model='new FavoriteButtonModel(Model.HouseId, L["Favorites.Toggle", title].Value)' />
+    </div>
+    <div class="sy-card-body">
+        <h3 class="sy-card-title"><a class="sy-card-link" href="@Url.Action("Detail", "Stay", new { id = Model.HouseId })@detailQuery">@title</a></h3>
+        <p class="sy-card-meta">@(Model.DistrictName?.ToString() ?? L["Common.UnknownDistrict"].Value), @(Model.CategoryName?.ToString() ?? L["Common.UnknownCategory"].Value)</p>
+        <p class="sy-card-meta">@L.Plural("Stay.Guests", Model.GuestCapacity), @L.Plural("Stay.Bedrooms", Model.BedroomCount)</p>
+        <div class="sy-card-foot">
+            @if (Model.RatingAverage is { } rating)
+            {
+                <span class="sy-rating"><span aria-hidden="true">★ @rating.ToString("0.0") (@Model.ReviewCount)</span><span class="visually-hidden">@L[Model.ReviewCount == 1 ? "Stay.RatingLabel.One" : "Stay.RatingLabel.Other", rating.ToString("0.0"), Model.ReviewCount]</span></span>
+            }
+            else
+            {
+                <span class="sy-card-meta">@L["Stay.NoReviews"]</span>
+            }
+            <span class="sy-price"><strong>@CurrencyFormat.Euro(Model.PricePerNight)</strong> @L["Stay.PerNight"]</span>
+        </div>
+        @if (nights is { } n)
+        {
+            <p class="sy-card-total">@L["Stay.TotalFor", L.Plural("Reservation.Nights", n), CurrencyFormat.Euro(Model.PricePerNight * n)]</p>
+        }
+    </div>
+</article>

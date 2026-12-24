@@ -1,0 +1,22 @@
+﻿@model Stayora.Dtos.SiteDtos.BookingConfirmation?
+@{
+    ViewData["Title"] = L["Booking.RequestedTitle"].Value;
+    ViewData["Robots"] = "noindex";
+}
+
+<div class="sy-container sy-section sy-narrow">
+    <h1 class="sy-heading">@L["Booking.RequestedTitle"]</h1>
+    <p class="sy-section-lead">@L["Booking.RequestedLead"]</p>
+
+    @if (Model is not null)
+    {
+        <dl class="sy-pricing sy-confirmation">
+            <div><dt>@L["Booking.Stay"]</dt><dd>@Model.HouseTitle</dd></div>
+            <div><dt>@L["Reservation.Dates"]</dt><dd>@Model.CheckIn.ToString("d MMM") – @Model.CheckOut.ToString("d MMM yyyy")</dd></div>
+            <div><dt>@L["Search.Guests"]</dt><dd>@L.Plural("Stay.Guests", Model.Guests)</dd></div>
+            <div class="sy-pricing-total"><dt>@L["Detail.Total"]</dt><dd>@CurrencyFormat.Euro(Model.Total)</dd></div>
+        </dl>
+    }
+
+    <a class="sy-button sy-button-primary" asp-controller="Stay" asp-action="Index">@L["Booking.BackToStays"]</a>
+</div>

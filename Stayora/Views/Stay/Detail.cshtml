@@ -1,0 +1,377 @@
+﻿@using Stayora.Dtos.SiteDtos
+@using Stayora.Infrastructure
+@using Stayora.Models.Admin
+@using Stayora.Models.Site
+@using System.Globalization
+@model StayDetailDto
+@{
+    var title = Model.Title.ToString();
+    var images = Model.Images;
+    var description = TextExcerpt.Create(Model.Description.ToString());
+    ViewData["Title"] = title;
+    ViewData["Description"] = description;
+    ViewData["OgImage"] = images.Count > 0 ? ImageUrls.Sized(images[0], 1200) : null;
+    var galleryClass = images.Count switch { 1 => "sy-gallery sy-gallery-single", 2 => "sy-gallery sy-gallery-pair", _ => "sy-gallery" };
+    var districtUrl = Url.Action("Index", "Stay", new { DistrictId = Model.DistrictId });
+    var districtText = Model.DistrictDescription?.ToString();
+    string PhotoAlt(int index) => index == 0 ? title : L["Detail.PhotoAlt", title, index + 1, images.Count].Value;
+    var reviews = Model.Reviews;
+    string Stars(int rating) => new string('★', rating) + new string('☆', 5 - rating);
+    var q = Model.Query;
+    var quote = Model.Quote;
+    var availability = Model.Availability;
+    var detailUrl = Url.Action("Detail", "Stay", new { id = Model.HouseId });
+    var bookUrl = quote is null ? null : $"{Url.Action("Book", "Stay", new { id = Model.HouseId })}{new StayDetailQuery { CheckIn = quote.CheckIn, CheckOut = quote.CheckOut, Guests = q.Guests }.ToQueryString()}";
+    var format = CultureInfo.CurrentCulture.DateTimeFormat;
+    var dayNames = Enumerable.Range(0, 7).Select(i => (Short: format.AbbreviatedDayNames[(i + 1) % 7], Full: format.DayNames[(i + 1) % 7])).ToList();
+    string Date(DateOnly? date) => date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty;
+    string MonthLink(DateOnly month) => $"{detailUrl}{(q with { Month = month.ToString("yyyy-MM", CultureInfo.InvariantCulture) }).ToQueryString()}#availabilityTitle";
+
+    var jsonLd = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "VacationRental",
+        ["name"] = title,
+        ["description"] = description,
+        ["url"] = $"{Context.Request.Scheme}://{Context.Request.Host}{detailUrl}",
+        ["image"] = images.Select(url => ImageUrls.Sized(url, 1200)).ToList(),
+        ["address"] = new Dictionary<string, object> { ["@type"] = "PostalAddress", ["streetAddress"] = Model.Address, ["addressLocality"] = "Milano", ["addressCountry"] = "IT" },
+        ["containsPlace"] = new Dictionary<string, object> { ["@type"] = "Accommodation", ["occupancy"] = new Dictionary<string, object> { ["@type"] = "QuantitativeValue", ["value"] = Model.GuestCapacity }, ["numberOfBedrooms"] = Model.BedroomCount, ["numberOfBathroomsTotal"] = Model.BathroomCount, ["floorSize"] = new Dictionary<string, object> { ["@type"] = "QuantitativeValue", ["value"] = Model.SquareMeters, ["unitCode"] = "MTK" } },
+        ["amenityFeature"] = Model.Amenities.Select(a => new Dictionary<string, object> { ["@type"] = "LocationFeatureSpecification", ["name"] = a.Name.ToString(), ["value"] = true }).ToList()
+    };
+    if (Model.HasLocation) jsonLd["geo"] = new Dictionary<string, object> { ["@type"] = "GeoCoordinates", ["latitude"] = Model.Latitude!.Value, ["longitude"] = Model.Longitude!.Value };
+    if (reviews.Average is { } ratingValue) jsonLd["aggregateRating"] = new Dictionary<string, object> { ["@type"] = "AggregateRating", ["ratingValue"] = Math.Round(ratingValue, 1), ["reviewCount"] = reviews.Count, ["bestRating"] = 5 };
+
+    ViewData["Nights"] = quote?.Nights;
+    ViewData["DetailQuery"] = new StayDetailQuery { CheckIn = quote?.CheckIn, CheckOut = quote?.CheckOut, Guests = q.Guests }.ToQueryString().Value;
+
+    void RenderMonth(DateOnly month)
+    {
+        var offset = ((int)month.DayOfWeek + 6) % 7;
+        var days = DateTime.DaysInMonth(month.Year, month.Month);
+        var weeks = (int)Math.Ceiling((offset + days) / 7.0);
+        <table class="sy-month">
+            <caption>@month.ToString("MMMM yyyy")</caption>
+            <thead>
+                <tr>
+                    @foreach (var day in dayNames)
+                    {
+                        <th scope="col" abbr="@day.Full">@day.Short</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (var week = 0; week < weeks; week++)
+                {
+                    <tr>
+                        @for (var column = 0; column < 7; column++)
+                        {
+                            var number = week * 7 + column - offset + 1;
+                            if (number < 1 || number > days)
+                            {
+                                <td></td>
+                            }
+                            else
+                            {
+                                var date = new DateOnly(month.Year, month.Month, number);
+                                var past = date < availability.Today;
+                                var booked = !past && availability.IsBooked(date);
+                                var selected = quote is not null && date >= quote.CheckIn && date < quote.CheckOut;
+                                var css = past ? "is-past" : booked ? "is-booked" : selected ? "is-selected" : null;
+                                <td class="@css" aria-current="@(date == availability.Today ? "date" : null)">
+                                    @number
+                                    @if (booked)
+                                    {
+                                        <span class="visually-hidden">, @L["Detail.Booked"]</span>
+                                    }
+                                </td>
+                            }
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+<div class="sy-band">
+    <div class="sy-container sy-page-head">
+        <nav aria-label="@L["Detail.Breadcrumb"]">
+            <ol class="sy-breadcrumb">
+                <li><a asp-controller="Stay" asp-action="Index">@L["Site.Stays"]</a></li>
+                @if (Model.DistrictName is not null)
+                {
+                    <li><a href="@districtUrl">@Model.DistrictName</a></li>
+                }
+                <li aria-current="page">@title</li>
+            </ol>
+        </nav>
+
+        <header class="sy-detail-head">
+            <h1 class="sy-heading">@title</h1>
+            <p class="sy-detail-meta">
+                @if (Model.CategoryName is not null)
+                {
+                    <span>@Model.CategoryName</span>
+                }
+                @if (Model.DistrictName is not null)
+                {
+                    <span>@Model.DistrictName</span>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Address))
+                {
+                    <span>@Model.Address</span>
+                }
+            </p>
+            <div class="sy-detail-actions">
+                @if (reviews.Average is { } average)
+                {
+                    <a class="sy-detail-rating" href="#reviewsTitle">
+                        <span aria-hidden="true">★</span>
+                        @L[reviews.Count == 1 ? "Stay.RatingLabel.One" : "Stay.RatingLabel.Other", average.ToString("0.0"), reviews.Count]
+                    </a>
+                }
+                <partial name="_FavoriteButton" model='new FavoriteButtonModel(Model.HouseId, title, L["Favorites.Save"].Value)' />
+            </div>
+        </header>
+    </div>
+</div>
+
+<div class="sy-container sy-section sy-after-band">
+    @if (images.Count > 0)
+    {
+        <div class="@galleryClass">
+            @for (var i = 0; i < images.Count; i++)
+            {
+                <img src="@ImageUrls.Sized(images[i], i == 0 ? 1200 : 600)" alt="@PhotoAlt(i)" loading="@(i == 0 ? "eager" : "lazy")" />
+            }
+            @if (images.Count > 1)
+            {
+                <button type="button" class="sy-button sy-button-quiet sy-gallery-all" data-bs-toggle="modal" data-bs-target="#photoModal">@L["Detail.ShowAllPhotos", images.Count]</button>
+            }
+        </div>
+    }
+
+    <div class="sy-detail">
+        <div>
+            <ul class="sy-facts">
+                <li>@L.Plural("Stay.Guests", Model.GuestCapacity)</li>
+                <li>@L.Plural("Detail.Bedrooms", Model.BedroomCount)</li>
+                <li>@L.Plural("Detail.Beds", Model.BedCount)</li>
+                <li>@L.Plural("Detail.Bathrooms", Model.BathroomCount)</li>
+                <li>@L["Detail.Area", Model.SquareMeters]</li>
+            </ul>
+
+            <section class="sy-detail-section" aria-labelledby="aboutTitle">
+                <h2 id="aboutTitle" class="sy-subheading">@L["Detail.About"]</h2>
+                <p class="sy-description">@Model.Description</p>
+            </section>
+
+            @if (Model.Amenities.Count > 0)
+            {
+                <section class="sy-detail-section" aria-labelledby="amenitiesTitle">
+                    <h2 id="amenitiesTitle" class="sy-subheading">@L["Stay.Amenities"]</h2>
+                    <ul class="sy-amenities">
+                        @foreach (var amenity in Model.Amenities)
+                        {
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@Html.Raw(AmenityIcons.GetSvg(amenity.Icon))</svg>
+                                <span>@amenity.Name</span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+
+            <section class="sy-detail-section" aria-labelledby="locationTitle">
+                <h2 id="locationTitle" class="sy-subheading">@L["Detail.Location"]</h2>
+                @if (!string.IsNullOrWhiteSpace(Model.Address))
+                {
+                    <p>@Model.Address@(Model.DistrictName is not null ? $", {Model.DistrictName}" : null), Milano</p>
+                }
+                @if (Model.HasLocation)
+                {
+                    <div id="stayMap" class="sy-map sy-map-small" role="region" aria-label="@L["Detail.MapLabel", title]" data-popup="off" data-attribution="@L["Stay.MapAttribution"]"></div>
+                    <script type="application/json" id="stayMapData">@Json.Serialize(new[] { new { id = Model.HouseId, title, price = CurrencyFormat.Euro(Model.PricePerNight), lat = Model.Latitude!.Value, lng = Model.Longitude!.Value } })</script>
+                    <p class="sy-map-note">@L["Detail.LocationNote"]</p>
+                }
+            </section>
+
+            @if (!string.IsNullOrWhiteSpace(districtText))
+            {
+                <section class="sy-detail-section" aria-labelledby="districtTitle">
+                    <h2 id="districtTitle" class="sy-subheading">@L["Detail.District"]</h2>
+                    <p class="sy-description"><strong>@Model.DistrictName.</strong> @districtText</p>
+                </section>
+            }
+            <section class="sy-detail-section" aria-labelledby="availabilityTitle">
+                <h2 id="availabilityTitle" class="sy-subheading">@L["Detail.Availability"]</h2>
+                <p class="sy-map-note mb-3">@L["Detail.AvailabilityNote"]</p>
+                <div class="sy-months">
+                    @{
+                        RenderMonth(availability.Month);
+                        RenderMonth(availability.Month.AddMonths(1));
+                    }
+                </div>
+                <div class="sy-month-foot">
+                    <ul class="sy-legend">
+                        <li><span class="sy-swatch"></span>@L["Detail.Available"]</li>
+                        <li><span class="sy-swatch is-booked"></span>@L["Detail.BookedLegend"]</li>
+                        @if (quote is not null)
+                        {
+                            <li><span class="sy-swatch is-selected"></span>@L["Detail.SelectedNights"]</li>
+                        }
+                    </ul>
+                    <nav class="sy-month-nav" aria-label="@L["Detail.Availability"]">
+                        @if (availability.CanGoBack)
+                        {
+                            <a href="@MonthLink(availability.Month.AddMonths(-1))">@L["Detail.PreviousMonth"]</a>
+                        }
+                        @if (availability.CanGoForward)
+                        {
+                            <a href="@MonthLink(availability.Month.AddMonths(1))">@L["Detail.NextMonth"]</a>
+                        }
+                    </nav>
+                </div>
+            </section>
+            <section class="sy-detail-section" aria-labelledby="reviewsTitle">
+                <h2 id="reviewsTitle" class="sy-subheading">@L["Detail.Reviews"]</h2>
+                @if (reviews.Average is not { } reviewAverage)
+                {
+                    <p>@L["Detail.NoReviews"]</p>
+                }
+                else
+                {
+                    <div class="sy-rating-summary">
+                        <div class="sy-rating-big">
+                            <strong>@reviewAverage.ToString("0.0")</strong>
+                            <span class="visually-hidden">@L["Detail.OutOfFive", reviewAverage.ToString("0.0")]</span>
+                            <span>@L.Plural("Detail.ReviewCount", reviews.Count)</span>
+                        </div>
+                        <ul class="sy-rating-bars">
+                            @for (var star = 5; star >= 1; star--)
+                            {
+                                var count = reviews.Distribution[star - 1];
+                                var percent = 100.0 * count / reviews.Count;
+                                <li>
+                                    <span>@L.Plural("Detail.Stars", star)</span>
+                                    <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="sy-bar-track" width="100" height="6" /><rect class="sy-bar-fill" width="@percent.ToString("0.#", CultureInfo.InvariantCulture)" height="6" /></svg>
+                                    <span><span aria-hidden="true">@count</span><span class="visually-hidden">@L.Plural("Detail.ReviewCount", count)</span></span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+                    <ul class="sy-review-list">
+                        @foreach (var review in reviews.Latest)
+                        {
+                            <li>
+                                <p class="sy-review-head"><strong>@(review.DisplayName ?? L["Detail.FormerGuest"].Value)</strong> <span>@review.CreatedDate.ToString("MMMM yyyy")</span></p>
+                                <p class="sy-review-stars"><span aria-hidden="true">@Stars(review.Rating)</span><span class="visually-hidden">@L["Detail.OutOfFive", review.Rating]</span></p>
+                                <p class="sy-description">@review.Comment</p>
+                            </li>
+                        }
+                    </ul>
+                    @if (reviews.Count > reviews.Latest.Count)
+                    {
+                        <p class="sy-map-note">@L["Detail.ShowingLatest", reviews.Latest.Count]</p>
+                    }
+                }
+            </section>
+        </div>
+
+        <aside class="sy-booking" id="booking" aria-label="@L["Detail.Booking"]">
+            <p class="sy-booking-price"><strong>@CurrencyFormat.Euro(Model.PricePerNight)</strong> @L["Stay.MapPerNight"]</p>
+            <form method="get" action="@detailUrl#booking" class="sy-booking-form">
+                <div class="sy-field-row">
+                    <label class="sy-field"><span>@L["Search.CheckIn"]</span><input type="date" name="CheckIn" value="@Date(q.CheckIn)" class="form-control" data-checkin /></label>
+                    <label class="sy-field"><span>@L["Search.CheckOut"]</span><input type="date" name="CheckOut" value="@Date(q.CheckOut)" class="form-control" data-checkout /></label>
+                </div>
+                <label class="sy-field">
+                    <span>@L["Search.Guests"]</span>
+                    <select name="Guests" class="form-select">
+                        @for (var count = 1; count <= Model.GuestCapacity; count++)
+                        {
+                            <option value="@count" selected="@(count == (q.Guests ?? 1))">@L.Plural("Stay.Guests", count)</option>
+                        }
+                    </select>
+                </label>
+
+                @if (Model.QuoteErrorKey is not null)
+                {
+                    <p class="sy-notice" role="alert">@L[Model.QuoteErrorKey, Stayora.Dtos.ReservationDtos.CreateReservationDto.MaxNights]</p>
+                }
+                @if (quote is not null)
+                {
+                    <dl class="sy-pricing">
+                        <div>
+                            <dt>@L["Detail.QuoteLine", CurrencyFormat.Euro(Model.PricePerNight), L.Plural("Reservation.Nights", quote.Nights)]</dt>
+                            <dd>@CurrencyFormat.Euro(quote.Total)</dd>
+                        </div>
+                        <div class="sy-pricing-total">
+                            <dt>@L["Detail.Total"]</dt>
+                            <dd>@CurrencyFormat.Euro(quote.Total)</dd>
+                        </div>
+                    </dl>
+                    <a class="sy-button sy-button-primary w-100" href="@bookUrl">@L["Booking.Request"]</a>
+                }
+
+                <button type="submit" class="sy-button @(quote is null ? "sy-button-primary" : "sy-button-quiet") w-100">@L[quote is null ? "Detail.CheckPrice" : "Detail.Recalculate"]</button>
+            </form>
+            <a class="sy-text-link" href="@districtUrl">@L["Detail.MoreInDistrict"]</a>
+        </aside>
+    </div>
+    
+    @if (Model.Similar.Count > 0)
+    {
+        <section class="sy-similar" aria-labelledby="similarTitle">
+            <h2 id="similarTitle" class="sy-subheading">@L["Detail.Similar"]</h2>
+            <div class="sy-card-grid">
+                @foreach (var stay in Model.Similar)
+                {
+                    <partial name="_StayCard" model="stay" />
+                }
+            </div>
+        </section>
+    }
+</div>
+
+@if (images.Count > 1)
+{
+    <div class="modal fade" id="photoModal" tabindex="-1" aria-labelledby="photoModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="photoModalTitle">@L["Detail.Photos"]</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["Detail.Close"]"></button>
+                </div>
+                <div class="modal-body sy-photo-list">
+                    @for (var i = 0; i < images.Count; i++)
+                    {
+                        <img src="@ImageUrls.Sized(images[i], 1200)" alt="@PhotoAlt(i)" loading="lazy" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Head {
+    <script type="application/ld+json">@Json.Serialize(jsonLd)</script>
+}
+
+@section Styles {
+    @if (Model.HasLocation)
+    {
+        <link rel="stylesheet" href="~/lib/leaflet/dist/leaflet.css" />
+    }
+}
+
+@section Scripts {
+    @if (Model.HasLocation)
+    {
+        <script src="~/lib/leaflet/dist/leaflet.js"></script>
+        <script src="~/js/stays-map.js" asp-append-version="true"></script>
+    }
+    <script src="~/js/stays.js" asp-append-version="true"></script>
+}

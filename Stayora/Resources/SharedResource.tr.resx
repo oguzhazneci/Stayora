@@ -537,4 +537,186 @@
 	<data name="Dashboard.OccupancyChartNote" xml:space="preserve"><value>Aktif konaklamalar · kesikli çizgi: gelecek aylar, şu ana kadar onaylanmış rezervasyonlar</value></data>
 	<data name="Dashboard.OccupancyChartLabel" xml:space="preserve"><value>Son 8 ay ile gelecek 3 ayın doluluk oranını gösteren çizgi grafik. Değerler aşağıdaki tabloda.</value></data>
 	<data name="Dashboard.OccupiedNights" xml:space="preserve"><value>Dolu / kullanılabilir gece</value></data>
+	<data name="Site.Tagline" xml:space="preserve"><value>Milano'da seçkin konaklamalar</value></data>
+	<data name="Site.Description" xml:space="preserve"><value>Brera'dan Navigli'ye, Milano'nun semtlerinde misafir yorumlarıyla seçilmiş evler ve daireler.</value></data>
+	<data name="Site.SkipToContent" xml:space="preserve"><value>İçeriğe geç</value></data>
+	<data name="Site.FooterNav" xml:space="preserve"><value>Site bağlantıları</value></data>
+	<data name="Site.Explore" xml:space="preserve"><value>Keşfet</value></data>
+	<data name="Site.Home" xml:space="preserve"><value>Ana sayfa</value></data>
+	<data name="Site.AdminLogin" xml:space="preserve"><value>Yönetici girişi</value></data>
+	<data name="Site.Copyright" xml:space="preserve"><value>© {0} Stayora. Bir eğitim projesidir, gerçek konaklama hizmeti verilmez.</value></data>
+	<data name="Site.PhotoCredit" xml:space="preserve"><value>Fotoğraflar: Unsplash</value></data>
+	<data name="Site.MainNav" xml:space="preserve"><value>Ana menü</value></data>
+	<data name="Site.Stays" xml:space="preserve"><value>Konaklamalar</value></data>
+	<data name="Home.HeroTitle" xml:space="preserve"><value>Milano'yu turist gibi değil, Milanolu gibi yaşayın.</value></data>
+	<data name="Home.HeroLead" xml:space="preserve"><value>Brera'nın galerileri, Navigli'nin kanalları, Duomo'nun çatıları. Kalmak istediğiniz semti seçin, evinizi orada bulun.</value></data>
+	<data name="Home.HeroAction" xml:space="preserve"><value>Bütün konaklamaları gör</value></data>
+	<data name="Home.DistrictsLabel" xml:space="preserve"><value>Öne çıkan semtler</value></data>
+	<data name="Home.CategoriesTitle" xml:space="preserve"><value>Nasıl bir yerde kalmak istersiniz?</value></data>
+	<data name="Home.FeaturedTitle" xml:space="preserve"><value>Öne çıkan konaklamalar</value></data>
+	<data name="Home.FeaturedLead" xml:space="preserve"><value>Misafir yorumlarına göre sıralanmış, özenle seçilmiş evler.</value></data>
+	<data name="Home.ReviewsTitle" xml:space="preserve"><value>Misafirlerimiz ne diyor?</value></data>
+	<data name="Home.SeeAll" xml:space="preserve"><value>Bütün konaklamalar</value></data>
+	<data name="Stay.Count.One" xml:space="preserve"><value>{0} konaklama</value></data>
+	<data name="Stay.Count.Other" xml:space="preserve"><value>{0} konaklama</value></data>
+	<data name="Stay.FromPrice" xml:space="preserve"><value>en düşük {0} / gece</value></data>
+	<data name="Stay.Guests.One" xml:space="preserve"><value>{0} misafir</value></data>
+	<data name="Stay.Guests.Other" xml:space="preserve"><value>{0} misafir</value></data>
+	<data name="Stay.Bedrooms.One" xml:space="preserve"><value>{0} yatak odası</value></data>
+	<data name="Stay.Bedrooms.Other" xml:space="preserve"><value>{0} yatak odası</value></data>
+	<data name="Stay.PerNight" xml:space="preserve"><value>/ gece</value></data>
+	<data name="Stay.NoReviews" xml:space="preserve"><value>Henüz yorum yok</value></data>
+	<data name="Stay.RatingLabel.One" xml:space="preserve"><value>5 üzerinden {0}, {1} yorum</value></data>
+	<data name="Stay.RatingLabel.Other" xml:space="preserve"><value>5 üzerinden {0}, {1} yorum</value></data>
+	<data name="Stay.Featured" xml:space="preserve"><value>Öne çıkan</value></data>
+	<data name="Stay.ListTitle" xml:space="preserve"><value>Milano'daki konaklamalar</value></data>
+	<data name="Stay.FilterDistrict" xml:space="preserve"><value>Semt: {0}</value></data>
+	<data name="Stay.FilterCategory" xml:space="preserve"><value>Tür: {0}</value></data>
+	<data name="Stay.ClearFilters" xml:space="preserve"><value>Filtreleri kaldır</value></data>
+	<data name="Stay.Empty" xml:space="preserve"><value>Bu seçime uygun konaklama yok. Filtreleri kaldırıp bütün konaklamalara bakabilirsiniz.</value></data>
+	<data name="Search.Label" xml:space="preserve"><value>Konaklama ara</value></data>
+	<data name="Search.District" xml:space="preserve"><value>Semt</value></data>
+	<data name="Search.AnyDistrict" xml:space="preserve"><value>Bütün semtler</value></data>
+	<data name="Search.CheckIn" xml:space="preserve"><value>Giriş</value></data>
+	<data name="Search.CheckOut" xml:space="preserve"><value>Çıkış</value></data>
+	<data name="Search.Guests" xml:space="preserve"><value>Misafir</value></data>
+	<data name="Search.AnyGuests" xml:space="preserve"><value>Fark etmez</value></data>
+	<data name="Search.Submit" xml:space="preserve"><value>Ara</value></data>
+	<data name="Stay.Filters" xml:space="preserve"><value>Filtreler</value></data>
+	<data name="Stay.Category" xml:space="preserve"><value>Konaklama türü</value></data>
+	<data name="Stay.AnyCategory" xml:space="preserve"><value>Bütün türler</value></data>
+	<data name="Stay.Price" xml:space="preserve"><value>Gecelik fiyat (€)</value></data>
+	<data name="Stay.MinPrice" xml:space="preserve"><value>En az</value></data>
+	<data name="Stay.MaxPrice" xml:space="preserve"><value>En çok</value></data>
+	<data name="Stay.Amenities" xml:space="preserve"><value>Olanaklar</value></data>
+	<data name="Stay.Rating" xml:space="preserve"><value>Misafir puanı</value></data>
+	<data name="Stay.AnyRating" xml:space="preserve"><value>Fark etmez</value></data>
+	<data name="Stay.RatingAtLeast" xml:space="preserve"><value>{0} ve üzeri</value></data>
+	<data name="Stay.Apply" xml:space="preserve"><value>Sonuçları göster</value></data>
+	<data name="Stay.SortLabel" xml:space="preserve"><value>Sırala</value></data>
+	<data name="Stay.Sort.Recommended" xml:space="preserve"><value>Önerilen</value></data>
+	<data name="Stay.Sort.PriceLow" xml:space="preserve"><value>Fiyat: düşükten yükseğe</value></data>
+	<data name="Stay.Sort.PriceHigh" xml:space="preserve"><value>Fiyat: yüksekten düşüğe</value></data>
+	<data name="Stay.Sort.Rating" xml:space="preserve"><value>Misafir puanı</value></data>
+	<data name="Stay.Sort.Newest" xml:space="preserve"><value>En yeni</value></data>
+	<data name="Stay.TotalFor" xml:space="preserve"><value>{0}, toplam {1}</value></data>
+	<data name="Stay.FilterPrice" xml:space="preserve"><value>{0} – {1} / gece</value></data>
+	<data name="Stay.FilterPriceMin" xml:space="preserve"><value>en az {0} / gece</value></data>
+	<data name="Stay.FilterPriceMax" xml:space="preserve"><value>en çok {0} / gece</value></data>
+	<data name="Stay.RemoveFilter" xml:space="preserve"><value>Filtreyi kaldır: {0}</value></data>
+	<data name="Stay.DatesIncomplete" xml:space="preserve"><value>Müsaitlik için giriş ve çıkış tarihini birlikte seçin. Tarih filtresi uygulanmadı.</value></data>
+	<data name="Stay.DatesPast" xml:space="preserve"><value>Giriş tarihi bugünden önce olamaz. Tarih filtresi uygulanmadı.</value></data>
+	<data name="Stay.DatesOrder" xml:space="preserve"><value>Çıkış tarihi girişten sonra olmalı. Tarih filtresi uygulanmadı.</value></data>
+	<data name="Stay.DatesTooLong" xml:space="preserve"><value>En fazla {0} gecelik arama yapılabilir. Tarih filtresi uygulanmadı.</value></data>
+	<data name="Stay.Pagination" xml:space="preserve"><value>Sayfalar</value></data>
+	<data name="Stay.Previous" xml:space="preserve"><value>Önceki</value></data>
+	<data name="Stay.Next" xml:space="preserve"><value>Sonraki</value></data>
+	<data name="Stay.PageLabel" xml:space="preserve"><value>Sayfa {0}</value></data>
+	<data name="Stay.ShowMap" xml:space="preserve"><value>Haritayı göster</value></data>
+	<data name="Stay.HideMap" xml:space="preserve"><value>Haritayı gizle</value></data>
+	<data name="Stay.MapTitle" xml:space="preserve"><value>Harita</value></data>
+	<data name="Stay.MapLabel" xml:space="preserve"><value>Konaklamaların haritası. Aynı konaklamalar aşağıdaki listede de yer alıyor.</value></data>
+	<data name="Stay.MapPerNight" xml:space="preserve"><value>/ gece</value></data>
+	<data name="Stay.MapAttribution" xml:space="preserve"><value>© {0} katkıcıları</value></data>
+	<data name="Stay.MapMissing.One" xml:space="preserve"><value>{0} konaklamanın konumu girilmemiş, haritada gösterilmiyor.</value></data>
+	<data name="Stay.MapMissing.Other" xml:space="preserve"><value>{0} konaklamanın konumu girilmemiş, haritada gösterilmiyor.</value></data>
+	<data name="Detail.Breadcrumb" xml:space="preserve"><value>Gezinti yolu</value></data>
+	<data name="Detail.ShowAllPhotos" xml:space="preserve"><value>Bütün fotoğraflar ({0})</value></data>
+	<data name="Detail.Photos" xml:space="preserve"><value>Fotoğraflar</value></data>
+	<data name="Detail.PhotoAlt" xml:space="preserve"><value>{0}, fotoğraf {1}/{2}</value></data>
+	<data name="Detail.Close" xml:space="preserve"><value>Kapat</value></data>
+	<data name="Detail.Bedrooms.One" xml:space="preserve"><value>{0} yatak odası</value></data>
+	<data name="Detail.Bedrooms.Other" xml:space="preserve"><value>{0} yatak odası</value></data>
+	<data name="Detail.Beds.One" xml:space="preserve"><value>{0} yatak</value></data>
+	<data name="Detail.Beds.Other" xml:space="preserve"><value>{0} yatak</value></data>
+	<data name="Detail.Bathrooms.One" xml:space="preserve"><value>{0} banyo</value></data>
+	<data name="Detail.Bathrooms.Other" xml:space="preserve"><value>{0} banyo</value></data>
+	<data name="Detail.Area" xml:space="preserve"><value>{0} m²</value></data>
+	<data name="Detail.About" xml:space="preserve"><value>Konaklama hakkında</value></data>
+	<data name="Detail.Location" xml:space="preserve"><value>Konum</value></data>
+	<data name="Detail.LocationNote" xml:space="preserve"><value>Harita yaklaşık konumu gösterir.</value></data>
+	<data name="Detail.MapLabel" xml:space="preserve"><value>Konum haritası: {0}</value></data>
+	<data name="Detail.District" xml:space="preserve"><value>Semti tanıyın</value></data>
+	<data name="Detail.Booking" xml:space="preserve"><value>Rezervasyon</value></data>
+	<data name="Detail.MoreInDistrict" xml:space="preserve"><value>Bu semtteki diğer konaklamalar</value></data>
+	<data name="Detail.Reviews" xml:space="preserve"><value>Misafir yorumları</value></data>
+	<data name="Detail.NoReviews" xml:space="preserve"><value>Bu konaklama için henüz yorum yok.</value></data>
+	<data name="Detail.OutOfFive" xml:space="preserve"><value>5 üzerinden {0}</value></data>
+	<data name="Detail.Stars.One" xml:space="preserve"><value>{0} yıldız</value></data>
+	<data name="Detail.Stars.Other" xml:space="preserve"><value>{0} yıldız</value></data>
+	<data name="Detail.ReviewCount.One" xml:space="preserve"><value>{0} yorum</value></data>
+	<data name="Detail.ReviewCount.Other" xml:space="preserve"><value>{0} yorum</value></data>
+	<data name="Detail.ShowingLatest" xml:space="preserve"><value>En son {0} yorum gösteriliyor.</value></data>
+	<data name="Detail.FormerGuest" xml:space="preserve"><value>Misafir</value></data>
+	<data name="Detail.Similar" xml:space="preserve"><value>Benzer konaklamalar</value></data>
+	<data name="Stay.DatesTooFar" xml:space="preserve"><value>Giriş tarihi en fazla bir yıl sonrası olabilir. Tarih filtresi uygulanmadı.</value></data>
+	<data name="Detail.DatesIncomplete" xml:space="preserve"><value>Fiyatı görmek için giriş ve çıkış tarihini birlikte seçin.</value></data>
+	<data name="Detail.DatesPast" xml:space="preserve"><value>Giriş tarihi bugünden önce olamaz.</value></data>
+	<data name="Detail.DatesOrder" xml:space="preserve"><value>Çıkış tarihi girişten sonra olmalı.</value></data>
+	<data name="Detail.DatesTooLong" xml:space="preserve"><value>En fazla {0} gecelik konaklama seçilebilir.</value></data>
+	<data name="Detail.DatesTooFar" xml:space="preserve"><value>Giriş tarihi en fazla bir yıl sonrası olabilir.</value></data>
+	<data name="Detail.DatesBooked" xml:space="preserve"><value>Seçtiğiniz gecelerin bir kısmı dolu. Takvimden müsait geceleri seçin.</value></data>
+	<data name="Detail.QuoteLine" xml:space="preserve"><value>{0} × {1}</value></data>
+	<data name="Detail.Total" xml:space="preserve"><value>Toplam</value></data>
+	<data name="Detail.CheckPrice" xml:space="preserve"><value>Fiyatı hesapla</value></data>
+	<data name="Detail.Recalculate" xml:space="preserve"><value>Yeniden hesapla</value></data>
+	<data name="Detail.Availability" xml:space="preserve"><value>Müsaitlik</value></data>
+	<data name="Detail.AvailabilityNote" xml:space="preserve"><value>Üstü çizili günlerde o gece dolu. Bir misafirin çıkış günü, başka bir misafirin giriş günü olabilir.</value></data>
+	<data name="Detail.Booked" xml:space="preserve"><value>dolu</value></data>
+	<data name="Detail.Available" xml:space="preserve"><value>Müsait</value></data>
+	<data name="Detail.BookedLegend" xml:space="preserve"><value>Dolu</value></data>
+	<data name="Detail.SelectedNights" xml:space="preserve"><value>Seçtiğiniz geceler</value></data>
+	<data name="Detail.PreviousMonth" xml:space="preserve"><value>Önceki ay</value></data>
+	<data name="Detail.NextMonth" xml:space="preserve"><value>Sonraki ay</value></data>
+	<data name="Booking.Title" xml:space="preserve"><value>Rezervasyon talebi</value></data>
+	<data name="Booking.Lead" xml:space="preserve"><value>Talebiniz ev sahibine iletilir ve onaylandığında kesinleşir. Şimdi ödeme alınmaz.</value></data>
+	<data name="Booking.Request" xml:space="preserve"><value>Rezervasyon talebi gönder</value></data>
+	<data name="Booking.Change" xml:space="preserve"><value>Tarihleri değiştir</value></data>
+	<data name="Booking.Summary" xml:space="preserve"><value>Talep özeti</value></data>
+	<data name="Booking.Contact" xml:space="preserve"><value>İletişim bilgileriniz</value></data>
+	<data name="Booking.FirstName" xml:space="preserve"><value>Ad</value></data>
+	<data name="Booking.LastName" xml:space="preserve"><value>Soyad</value></data>
+	<data name="Booking.Email" xml:space="preserve"><value>E-posta</value></data>
+	<data name="Booking.Phone" xml:space="preserve"><value>Telefon (isteğe bağlı)</value></data>
+	<data name="Booking.Country" xml:space="preserve"><value>Ülke</value></data>
+	<data name="Booking.Note" xml:space="preserve"><value>Ev sahibine notunuz (isteğe bağlı)</value></data>
+	<data name="Booking.NoteLength" xml:space="preserve"><value>Not en fazla {1} karakter olabilir.</value></data>
+	<data name="Booking.Privacy" xml:space="preserve"><value>Bilgileriniz sadece bu talebi değerlendirmek ve size ulaşmak için kullanılır.</value></data>
+	<data name="Booking.Submit" xml:space="preserve"><value>Talebi gönder</value></data>
+	<data name="Booking.CustomerUnavailable" xml:space="preserve"><value>Bu e-posta adresiyle şu anda çevrimiçi talep alınamıyor. Lütfen bizimle doğrudan iletişime geçin.</value></data>
+	<data name="Booking.TooManyRequests" xml:space="preserve"><value>Kısa sürede çok fazla talep gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.</value></data>
+	<data name="Booking.RequestedTitle" xml:space="preserve"><value>Talebiniz alındı</value></data>
+	<data name="Booking.RequestedLead" xml:space="preserve"><value>Ev sahibi talebinizi inceleyip size e-posta ya da telefonla ulaşacak.</value></data>
+	<data name="Booking.BackToStays" xml:space="preserve"><value>Konaklamalara dön</value></data>
+	<data name="Booking.Stay" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Site.Favorites" xml:space="preserve"><value>Favoriler</value></data>
+	<data name="Site.Privacy" xml:space="preserve"><value>Gizlilik</value></data>
+	<data name="Seo.StaysDescription" xml:space="preserve"><value>Milano'nun semtlerinde daire, loft ve çatı katları: tarihe, misafir sayısına ve olanaklara göre filtreleyin, fiyatı hemen görün.</value></data>
+	<data name="Favorites.Title" xml:space="preserve"><value>Favoriler</value></data>
+	<data name="Favorites.Lead" xml:space="preserve"><value>Kaydettiğiniz konaklamalar yalnızca bu tarayıcıda saklanır.</value></data>
+	<data name="Favorites.Toggle" xml:space="preserve"><value>Favorilere kaydet: {0}</value></data>
+	<data name="Favorites.Save" xml:space="preserve"><value>Favorilere kaydet</value></data>
+	<data name="Favorites.Empty" xml:space="preserve"><value>Henüz favori konaklamanız yok. Beğendiğiniz konaklamaları kalp simgesiyle kaydedin.</value></data>
+	<data name="Favorites.Browse" xml:space="preserve"><value>Konaklamalara göz at</value></data>
+	<data name="Favorites.LoadError" xml:space="preserve"><value>Favoriler şu anda yüklenemedi. Lütfen sayfayı yenileyin.</value></data>
+	<data name="Favorites.NoScript" xml:space="preserve"><value>Favoriler tarayıcınızda saklandığı için bu sayfa JavaScript gerektirir.</value></data>
+	<data name="Privacy.Title" xml:space="preserve"><value>Gizlilik</value></data>
+	<data name="Privacy.Updated" xml:space="preserve"><value>Son güncelleme: 24 Aralık 2026</value></data>
+	<data name="Privacy.Intro" xml:space="preserve"><value>Stayora bir eğitim projesidir. Bu sayfa, sitenin hangi bilgileri neden kullandığını açıklar.</value></data>
+	<data name="Privacy.FormTitle" xml:space="preserve"><value>Rezervasyon talebi formu</value></data>
+	<data name="Privacy.FormText" xml:space="preserve"><value>Rezervasyon talebi gönderdiğinizde adınızı, soyadınızı, e-posta adresinizi ve ülkenizi, isterseniz telefon numaranızı ve notunuzu alırız. Bu bilgiler yalnızca talebinizi değerlendirmek ve sizinle iletişime geçmek için kullanılır, üçüncü kişilerle paylaşılmaz.</value></data>
+	<data name="Privacy.CookiesTitle" xml:space="preserve"><value>Çerezler</value></data>
+	<data name="Privacy.CookiesText" xml:space="preserve"><value>Site yalnızca çalışması için gereken çerezleri kullanır: seçtiğiniz dili hatırlayan dil çerezi, formları sahte isteklere karşı koruyan güvenlik çerezi ve bir sonraki sayfaya kısa bir bilgi taşıyan geçici çerez. Yönetim paneli ayrıca bir oturum çerezi kullanır. Reklam ya da analiz çerezi kullanılmaz.</value></data>
+	<data name="Privacy.FavoritesTitle" xml:space="preserve"><value>Favoriler</value></data>
+	<data name="Privacy.FavoritesText" xml:space="preserve"><value>Favorilere eklediğiniz konaklamalar tarayıcınızın yerel depolama alanında (localStorage) tutulur. Favoriler sayfası açılırken konaklama numaraları kartları göstermek için sunucuya gönderilir ama kaydedilmez. Tarayıcı verilerinizi silerek favorileri kaldırabilirsiniz.</value></data>
+	<data name="Privacy.ServicesTitle" xml:space="preserve"><value>Dış hizmetler</value></data>
+	<data name="Privacy.ServicesText" xml:space="preserve"><value>Konaklama ve semt fotoğrafları Unsplash'ten, harita görüntüleri OpenStreetMap sunucularından yüklenir. Bu görüntüleri içeren sayfaları açtığınızda tarayıcınız IP adresinizi bu hizmetlere iletir. Yazı tipleri sitenin kendi sunucusundan yüklenir.</value></data>
+	<data name="Privacy.RightsTitle" xml:space="preserve"><value>Haklarınız</value></data>
+	<data name="Privacy.RightsText" xml:space="preserve"><value>Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) gibi düzenlemeler, hakkınızdaki bilgilere erişmeyi, bunların düzeltilmesini ya da silinmesini isteme hakkı tanır. Stayora bir eğitim projesi olduğu için forma gerçek kişisel bilgilerinizi girmemenizi öneririz.</value></data>
+	<data name="Error.NotFoundTitle" xml:space="preserve"><value>Aradığınız sayfa bulunamadı</value></data>
+	<data name="Error.NotFoundText" xml:space="preserve"><value>Sayfa kaldırılmış, taşınmış ya da adres yanlış yazılmış olabilir.</value></data>
+	<data name="Error.GenericTitle" xml:space="preserve"><value>Bir şeyler ters gitti</value></data>
+	<data name="Error.GenericText" xml:space="preserve"><value>İsteğiniz şu anda işlenemedi. Lütfen biraz sonra tekrar deneyin.</value></data>
+	<data name="Error.RequestId" xml:space="preserve"><value>Destek için hata kodu: {0}</value></data>
+	<data name="Error.Home" xml:space="preserve"><value>Ana sayfaya dön</value></data>
 </root>

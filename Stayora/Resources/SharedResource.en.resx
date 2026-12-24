@@ -537,4 +537,186 @@
 	<data name="Dashboard.OccupancyChartNote" xml:space="preserve"><value>Active stays · dashed line: future months, reservations confirmed so far</value></data>
 	<data name="Dashboard.OccupancyChartLabel" xml:space="preserve"><value>Line chart of occupancy for the last 8 months and the next 3 months. Values are in the table below.</value></data>
 	<data name="Dashboard.OccupiedNights" xml:space="preserve"><value>Occupied / available nights</value></data>
+	<data name="Site.Tagline" xml:space="preserve"><value>Hand-picked stays in Milan</value></data>
+	<data name="Site.Description" xml:space="preserve"><value>From Brera to the Navigli, homes and apartments across Milan's neighbourhoods, chosen with guest reviews.</value></data>
+	<data name="Site.SkipToContent" xml:space="preserve"><value>Skip to content</value></data>
+	<data name="Site.FooterNav" xml:space="preserve"><value>Site links</value></data>
+	<data name="Site.Explore" xml:space="preserve"><value>Explore</value></data>
+	<data name="Site.Home" xml:space="preserve"><value>Home</value></data>
+	<data name="Site.AdminLogin" xml:space="preserve"><value>Admin sign-in</value></data>
+	<data name="Site.Copyright" xml:space="preserve"><value>© {0} Stayora. A training project; no real accommodation is offered.</value></data>
+	<data name="Site.PhotoCredit" xml:space="preserve"><value>Photos: Unsplash</value></data>
+	<data name="Site.MainNav" xml:space="preserve"><value>Main menu</value></data>
+	<data name="Site.Stays" xml:space="preserve"><value>Stays</value></data>
+	<data name="Home.HeroTitle" xml:space="preserve"><value>Live Milan like a local, not like a tourist.</value></data>
+	<data name="Home.HeroLead" xml:space="preserve"><value>Brera's galleries, the Navigli canals, the rooftops around the Duomo. Choose the neighbourhood you want to stay in and find your home there.</value></data>
+	<data name="Home.HeroAction" xml:space="preserve"><value>See all stays</value></data>
+	<data name="Home.DistrictsLabel" xml:space="preserve"><value>Featured neighbourhoods</value></data>
+	<data name="Home.CategoriesTitle" xml:space="preserve"><value>What kind of place would you like?</value></data>
+	<data name="Home.FeaturedTitle" xml:space="preserve"><value>Featured stays</value></data>
+	<data name="Home.FeaturedLead" xml:space="preserve"><value>Hand-picked homes, ranked by what guests say about them.</value></data>
+	<data name="Home.ReviewsTitle" xml:space="preserve"><value>What our guests say</value></data>
+	<data name="Home.SeeAll" xml:space="preserve"><value>All stays</value></data>
+	<data name="Stay.Count.One" xml:space="preserve"><value>{0} stay</value></data>
+	<data name="Stay.Count.Other" xml:space="preserve"><value>{0} stays</value></data>
+	<data name="Stay.FromPrice" xml:space="preserve"><value>from {0} / night</value></data>
+	<data name="Stay.Guests.One" xml:space="preserve"><value>{0} guest</value></data>
+	<data name="Stay.Guests.Other" xml:space="preserve"><value>{0} guests</value></data>
+	<data name="Stay.Bedrooms.One" xml:space="preserve"><value>{0} bedroom</value></data>
+	<data name="Stay.Bedrooms.Other" xml:space="preserve"><value>{0} bedrooms</value></data>
+	<data name="Stay.PerNight" xml:space="preserve"><value>/ night</value></data>
+	<data name="Stay.NoReviews" xml:space="preserve"><value>No reviews yet</value></data>
+	<data name="Stay.RatingLabel.One" xml:space="preserve"><value>{0} out of 5, {1} review</value></data>
+	<data name="Stay.RatingLabel.Other" xml:space="preserve"><value>{0} out of 5, {1} reviews</value></data>
+	<data name="Stay.Featured" xml:space="preserve"><value>Featured</value></data>
+	<data name="Stay.ListTitle" xml:space="preserve"><value>Stays in Milan</value></data>
+	<data name="Stay.FilterDistrict" xml:space="preserve"><value>Neighbourhood: {0}</value></data>
+	<data name="Stay.FilterCategory" xml:space="preserve"><value>Type: {0}</value></data>
+	<data name="Stay.ClearFilters" xml:space="preserve"><value>Clear filters</value></data>
+	<data name="Stay.Empty" xml:space="preserve"><value>No stays match this selection. Clear the filters to see all stays.</value></data>
+	<data name="Search.Label" xml:space="preserve"><value>Search stays</value></data>
+	<data name="Search.District" xml:space="preserve"><value>Neighbourhood</value></data>
+	<data name="Search.AnyDistrict" xml:space="preserve"><value>All neighbourhoods</value></data>
+	<data name="Search.CheckIn" xml:space="preserve"><value>Check-in</value></data>
+	<data name="Search.CheckOut" xml:space="preserve"><value>Check-out</value></data>
+	<data name="Search.Guests" xml:space="preserve"><value>Guests</value></data>
+	<data name="Search.AnyGuests" xml:space="preserve"><value>Any</value></data>
+	<data name="Search.Submit" xml:space="preserve"><value>Search</value></data>
+	<data name="Stay.Filters" xml:space="preserve"><value>Filters</value></data>
+	<data name="Stay.Category" xml:space="preserve"><value>Type of stay</value></data>
+	<data name="Stay.AnyCategory" xml:space="preserve"><value>All types</value></data>
+	<data name="Stay.Price" xml:space="preserve"><value>Price per night (€)</value></data>
+	<data name="Stay.MinPrice" xml:space="preserve"><value>Min</value></data>
+	<data name="Stay.MaxPrice" xml:space="preserve"><value>Max</value></data>
+	<data name="Stay.Amenities" xml:space="preserve"><value>Amenities</value></data>
+	<data name="Stay.Rating" xml:space="preserve"><value>Guest rating</value></data>
+	<data name="Stay.AnyRating" xml:space="preserve"><value>Any</value></data>
+	<data name="Stay.RatingAtLeast" xml:space="preserve"><value>{0} and above</value></data>
+	<data name="Stay.Apply" xml:space="preserve"><value>Show results</value></data>
+	<data name="Stay.SortLabel" xml:space="preserve"><value>Sort by</value></data>
+	<data name="Stay.Sort.Recommended" xml:space="preserve"><value>Recommended</value></data>
+	<data name="Stay.Sort.PriceLow" xml:space="preserve"><value>Price: low to high</value></data>
+	<data name="Stay.Sort.PriceHigh" xml:space="preserve"><value>Price: high to low</value></data>
+	<data name="Stay.Sort.Rating" xml:space="preserve"><value>Guest rating</value></data>
+	<data name="Stay.Sort.Newest" xml:space="preserve"><value>Newest</value></data>
+	<data name="Stay.TotalFor" xml:space="preserve"><value>{0}, {1} total</value></data>
+	<data name="Stay.FilterPrice" xml:space="preserve"><value>{0} – {1} / night</value></data>
+	<data name="Stay.FilterPriceMin" xml:space="preserve"><value>at least {0} / night</value></data>
+	<data name="Stay.FilterPriceMax" xml:space="preserve"><value>up to {0} / night</value></data>
+	<data name="Stay.RemoveFilter" xml:space="preserve"><value>Remove filter: {0}</value></data>
+	<data name="Stay.DatesIncomplete" xml:space="preserve"><value>Choose both check-in and check-out to search availability. The date filter was not applied.</value></data>
+	<data name="Stay.DatesPast" xml:space="preserve"><value>Check-in cannot be before today. The date filter was not applied.</value></data>
+	<data name="Stay.DatesOrder" xml:space="preserve"><value>Check-out must be after check-in. The date filter was not applied.</value></data>
+	<data name="Stay.DatesTooLong" xml:space="preserve"><value>You can search for up to {0} nights. The date filter was not applied.</value></data>
+	<data name="Stay.Pagination" xml:space="preserve"><value>Pages</value></data>
+	<data name="Stay.Previous" xml:space="preserve"><value>Previous</value></data>
+	<data name="Stay.Next" xml:space="preserve"><value>Next</value></data>
+	<data name="Stay.PageLabel" xml:space="preserve"><value>Page {0}</value></data>
+	<data name="Stay.ShowMap" xml:space="preserve"><value>Show map</value></data>
+	<data name="Stay.HideMap" xml:space="preserve"><value>Hide map</value></data>
+	<data name="Stay.MapTitle" xml:space="preserve"><value>Map</value></data>
+	<data name="Stay.MapLabel" xml:space="preserve"><value>Map of stays. The same stays are also in the list below.</value></data>
+	<data name="Stay.MapPerNight" xml:space="preserve"><value>/ night</value></data>
+	<data name="Stay.MapAttribution" xml:space="preserve"><value>© {0} contributors</value></data>
+	<data name="Stay.MapMissing.One" xml:space="preserve"><value>{0} stay has no location yet and is not shown on the map.</value></data>
+	<data name="Stay.MapMissing.Other" xml:space="preserve"><value>{0} stays have no location yet and are not shown on the map.</value></data>
+	<data name="Detail.Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+	<data name="Detail.ShowAllPhotos" xml:space="preserve"><value>All photos ({0})</value></data>
+	<data name="Detail.Photos" xml:space="preserve"><value>Photos</value></data>
+	<data name="Detail.PhotoAlt" xml:space="preserve"><value>{0}, photo {1} of {2}</value></data>
+	<data name="Detail.Close" xml:space="preserve"><value>Close</value></data>
+	<data name="Detail.Bedrooms.One" xml:space="preserve"><value>{0} bedroom</value></data>
+	<data name="Detail.Bedrooms.Other" xml:space="preserve"><value>{0} bedrooms</value></data>
+	<data name="Detail.Beds.One" xml:space="preserve"><value>{0} bed</value></data>
+	<data name="Detail.Beds.Other" xml:space="preserve"><value>{0} beds</value></data>
+	<data name="Detail.Bathrooms.One" xml:space="preserve"><value>{0} bathroom</value></data>
+	<data name="Detail.Bathrooms.Other" xml:space="preserve"><value>{0} bathrooms</value></data>
+	<data name="Detail.Area" xml:space="preserve"><value>{0} m²</value></data>
+	<data name="Detail.About" xml:space="preserve"><value>About this stay</value></data>
+	<data name="Detail.Location" xml:space="preserve"><value>Location</value></data>
+	<data name="Detail.LocationNote" xml:space="preserve"><value>The map shows an approximate location.</value></data>
+	<data name="Detail.MapLabel" xml:space="preserve"><value>Location map: {0}</value></data>
+	<data name="Detail.District" xml:space="preserve"><value>Get to know the neighbourhood</value></data>
+	<data name="Detail.Booking" xml:space="preserve"><value>Booking</value></data>
+	<data name="Detail.MoreInDistrict" xml:space="preserve"><value>Other stays in this neighbourhood</value></data>
+	<data name="Detail.Reviews" xml:space="preserve"><value>Guest reviews</value></data>
+	<data name="Detail.NoReviews" xml:space="preserve"><value>No reviews for this stay yet.</value></data>
+	<data name="Detail.OutOfFive" xml:space="preserve"><value>{0} out of 5</value></data>
+	<data name="Detail.Stars.One" xml:space="preserve"><value>{0} star</value></data>
+	<data name="Detail.Stars.Other" xml:space="preserve"><value>{0} stars</value></data>
+	<data name="Detail.ReviewCount.One" xml:space="preserve"><value>{0} review</value></data>
+	<data name="Detail.ReviewCount.Other" xml:space="preserve"><value>{0} reviews</value></data>
+	<data name="Detail.ShowingLatest" xml:space="preserve"><value>Showing the latest {0} reviews.</value></data>
+	<data name="Detail.FormerGuest" xml:space="preserve"><value>Guest</value></data>
+	<data name="Detail.Similar" xml:space="preserve"><value>Similar stays</value></data>
+	<data name="Stay.DatesTooFar" xml:space="preserve"><value>Check-in can be at most one year ahead. The date filter was not applied.</value></data>
+	<data name="Detail.DatesIncomplete" xml:space="preserve"><value>Choose both check-in and check-out to see the price.</value></data>
+	<data name="Detail.DatesPast" xml:space="preserve"><value>Check-in cannot be before today.</value></data>
+	<data name="Detail.DatesOrder" xml:space="preserve"><value>Check-out must be after check-in.</value></data>
+	<data name="Detail.DatesTooLong" xml:space="preserve"><value>You can choose up to {0} nights.</value></data>
+	<data name="Detail.DatesTooFar" xml:space="preserve"><value>Check-in can be at most one year ahead.</value></data>
+	<data name="Detail.DatesBooked" xml:space="preserve"><value>Some of the nights you chose are booked. Pick available nights from the calendar.</value></data>
+	<data name="Detail.QuoteLine" xml:space="preserve"><value>{0} × {1}</value></data>
+	<data name="Detail.Total" xml:space="preserve"><value>Total</value></data>
+	<data name="Detail.CheckPrice" xml:space="preserve"><value>Check price</value></data>
+	<data name="Detail.Recalculate" xml:space="preserve"><value>Recalculate</value></data>
+	<data name="Detail.Availability" xml:space="preserve"><value>Availability</value></data>
+	<data name="Detail.AvailabilityNote" xml:space="preserve"><value>Crossed-out days are booked for that night. One guest's check-out day can be another guest's check-in day.</value></data>
+	<data name="Detail.Booked" xml:space="preserve"><value>booked</value></data>
+	<data name="Detail.Available" xml:space="preserve"><value>Available</value></data>
+	<data name="Detail.BookedLegend" xml:space="preserve"><value>Booked</value></data>
+	<data name="Detail.SelectedNights" xml:space="preserve"><value>Your nights</value></data>
+	<data name="Detail.PreviousMonth" xml:space="preserve"><value>Previous month</value></data>
+	<data name="Detail.NextMonth" xml:space="preserve"><value>Next month</value></data>
+	<data name="Booking.Title" xml:space="preserve"><value>Booking request</value></data>
+	<data name="Booking.Lead" xml:space="preserve"><value>Your request goes to the host and becomes final once it is confirmed. No payment is taken now.</value></data>
+	<data name="Booking.Request" xml:space="preserve"><value>Request to book</value></data>
+	<data name="Booking.Change" xml:space="preserve"><value>Change dates</value></data>
+	<data name="Booking.Summary" xml:space="preserve"><value>Request summary</value></data>
+	<data name="Booking.Contact" xml:space="preserve"><value>Your contact details</value></data>
+	<data name="Booking.FirstName" xml:space="preserve"><value>First name</value></data>
+	<data name="Booking.LastName" xml:space="preserve"><value>Last name</value></data>
+	<data name="Booking.Email" xml:space="preserve"><value>Email</value></data>
+	<data name="Booking.Phone" xml:space="preserve"><value>Phone (optional)</value></data>
+	<data name="Booking.Country" xml:space="preserve"><value>Country</value></data>
+	<data name="Booking.Note" xml:space="preserve"><value>Note to the host (optional)</value></data>
+	<data name="Booking.NoteLength" xml:space="preserve"><value>The note can be at most {1} characters.</value></data>
+	<data name="Booking.Privacy" xml:space="preserve"><value>Your details are used only to handle this request and to contact you.</value></data>
+	<data name="Booking.Submit" xml:space="preserve"><value>Send request</value></data>
+	<data name="Booking.CustomerUnavailable" xml:space="preserve"><value>We can't take online requests for this email address at the moment. Please contact us directly.</value></data>
+	<data name="Booking.TooManyRequests" xml:space="preserve"><value>Too many requests in a short time. Please try again in a few minutes.</value></data>
+	<data name="Booking.RequestedTitle" xml:space="preserve"><value>Your request has been received</value></data>
+	<data name="Booking.RequestedLead" xml:space="preserve"><value>The host will review your request and contact you by email or phone.</value></data>
+	<data name="Booking.BackToStays" xml:space="preserve"><value>Back to stays</value></data>
+	<data name="Booking.Stay" xml:space="preserve"><value>Stay</value></data>
+	<data name="Site.Favorites" xml:space="preserve"><value>Favourites</value></data>
+	<data name="Site.Privacy" xml:space="preserve"><value>Privacy</value></data>
+	<data name="Seo.StaysDescription" xml:space="preserve"><value>Apartments, lofts and penthouses across Milan's neighbourhoods: filter by dates, guests and amenities and see the price right away.</value></data>
+	<data name="Favorites.Title" xml:space="preserve"><value>Favourites</value></data>
+	<data name="Favorites.Lead" xml:space="preserve"><value>The stays you save are kept only in this browser.</value></data>
+	<data name="Favorites.Toggle" xml:space="preserve"><value>Save to favourites: {0}</value></data>
+	<data name="Favorites.Save" xml:space="preserve"><value>Save to favourites</value></data>
+	<data name="Favorites.Empty" xml:space="preserve"><value>You have no favourite stays yet. Save the ones you like with the heart icon.</value></data>
+	<data name="Favorites.Browse" xml:space="preserve"><value>Browse stays</value></data>
+	<data name="Favorites.LoadError" xml:space="preserve"><value>Your favourites could not be loaded right now. Please refresh the page.</value></data>
+	<data name="Favorites.NoScript" xml:space="preserve"><value>Favourites are kept in your browser, so this page needs JavaScript.</value></data>
+	<data name="Privacy.Title" xml:space="preserve"><value>Privacy</value></data>
+	<data name="Privacy.Updated" xml:space="preserve"><value>Last updated: 24 December 2026</value></data>
+	<data name="Privacy.Intro" xml:space="preserve"><value>Stayora is a training project. This page explains which information the site uses and why.</value></data>
+	<data name="Privacy.FormTitle" xml:space="preserve"><value>Booking request form</value></data>
+	<data name="Privacy.FormText" xml:space="preserve"><value>When you send a booking request we receive your first name, last name, email address and country, and, if you choose, your phone number and note. This information is used only to handle your request and to contact you, and it is not shared with third parties.</value></data>
+	<data name="Privacy.CookiesTitle" xml:space="preserve"><value>Cookies</value></data>
+	<data name="Privacy.CookiesText" xml:space="preserve"><value>The site uses only the cookies it needs to work: a language cookie that remembers your chosen language, a security cookie that protects forms against forged requests and a short-lived cookie that carries a brief message to the next page. The admin panel also uses a session cookie. No advertising or analytics cookies are used.</value></data>
+	<data name="Privacy.FavoritesTitle" xml:space="preserve"><value>Favourites</value></data>
+	<data name="Privacy.FavoritesText" xml:space="preserve"><value>The stays you add to your favourites are kept in your browser's local storage (localStorage). When the favourites page opens, the stay numbers are sent to the server to display the cards, but they are not stored. You can remove your favourites by clearing your browser data.</value></data>
+	<data name="Privacy.ServicesTitle" xml:space="preserve"><value>External services</value></data>
+	<data name="Privacy.ServicesText" xml:space="preserve"><value>Stay and neighbourhood photos are loaded from Unsplash and map images from OpenStreetMap servers. When you open pages that show these images, your browser sends your IP address to these services. Fonts are loaded from the site's own server.</value></data>
+	<data name="Privacy.RightsTitle" xml:space="preserve"><value>Your rights</value></data>
+	<data name="Privacy.RightsText" xml:space="preserve"><value>Regulations such as the EU General Data Protection Regulation (GDPR) give you the right to access the information about you and to ask for it to be corrected or erased. Because Stayora is a training project, we recommend that you do not enter real personal information in the form.</value></data>
+	<data name="Error.NotFoundTitle" xml:space="preserve"><value>We couldn't find that page</value></data>
+	<data name="Error.NotFoundText" xml:space="preserve"><value>The page may have been removed or moved, or the address may be mistyped.</value></data>
+	<data name="Error.GenericTitle" xml:space="preserve"><value>Something went wrong</value></data>
+	<data name="Error.GenericText" xml:space="preserve"><value>Your request couldn't be processed right now. Please try again in a moment.</value></data>
+	<data name="Error.RequestId" xml:space="preserve"><value>Error code for support: {0}</value></data>
+	<data name="Error.Home" xml:space="preserve"><value>Back to the home page</value></data>
 </root>

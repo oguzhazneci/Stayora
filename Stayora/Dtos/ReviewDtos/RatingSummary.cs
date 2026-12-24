@@ -3,7 +3,10 @@
 public record RatingSummary(IReadOnlyDictionary<int, long> Distribution)
 {
     public const int PositiveMinRating = 4;
+    public const int WeightedPriorCount = 5;
 
+    // Bayesian average: pulls items with few reviews towards the overall average, so one 5-star review does not outrank many good ones.
+    public static double Weighted(double? average, long count, double overallAverage) => (count * (average ?? 0) + WeightedPriorCount * overallAverage) / (count + WeightedPriorCount);
     public static RatingSummary From(IEnumerable<(int Rating, long Count)> groups)
     {
         var distribution = Enumerable.Range(1, 5).ToDictionary(rating => rating, _ => 0L);

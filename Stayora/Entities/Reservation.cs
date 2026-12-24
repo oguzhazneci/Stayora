@@ -25,4 +25,7 @@ public class Reservation
     public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
 
     public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+
+    [BsonIgnoreIfNull]
+    public string? Note { get; set; }
 }
