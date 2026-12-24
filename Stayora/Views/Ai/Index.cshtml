@@ -1,0 +1,76 @@
+﻿@using Stayora.Models.Admin
+@model AiStatusViewModel
+@{
+    ViewData["Title"] = L["Nav.Ai"].Value;
+    ViewData["Subtitle"] = L["Ai.Subtitle"].Value;
+    Layout = "_AdminLayout";
+
+    var settings = Model.Settings;
+    var health = Model.Health;
+    string When(DateTimeOffset? value) => value is { } time ? ReviewDisplay.Date(time.UtcDateTime) : "–";
+}
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header bg-transparent py-3 px-4"><h2 class="h6 mb-0">@L["Ai.Settings"]</h2></div>
+            <div class="card-body p-4">
+                <dl class="st-detail-list mb-4">
+                    <dt>@L["Ai.Status"]</dt>
+                    <dd><span class="st-badge @Model.StatusClass">@L[Model.StatusKey]</span></dd>
+                    <dt>@L["Ai.Model"]</dt>
+                    <dd><code>@settings.Model</code></dd>
+                    <dt>@L["Ai.Timeout"]</dt>
+                    <dd>@L["Ai.TimeoutValue", settings.TimeoutSeconds]</dd>
+                    <dt>@L["Ai.AnalysisTimeout"]</dt>
+                    <dd>@L["Ai.TimeoutValue", settings.AnalysisTimeoutSeconds]</dd>
+                    <dt>@L["Ai.Pause"]</dt>
+                    <dd>@(settings.PauseSeconds > 0 ? L["Ai.TimeoutValue", settings.PauseSeconds].Value : L["Ai.PauseOff"].Value)</dd>
+                </dl>
+
+                @if (!Model.IsReady)
+                {
+                    <p class="text-body-secondary">@L["Ai.SetupHint"]</p>
+                }
+
+                <form method="post" asp-action="Test">
+                    <button type="submit" class="btn btn-primary">@L["Ai.Test"]</button>
+                </form>
+                <p class="small text-body-secondary mt-2 mb-0">@L["Ai.TestHint"]</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header bg-transparent py-3 px-4"><h2 class="h6 mb-0">@L["Ai.Health"]</h2></div>
+            <div class="card-body p-4">
+                <dl class="st-detail-list mb-3">
+                    <dt>@L["Ai.Succeeded"]</dt>
+                    <dd class="st-num">@health.Succeeded</dd>
+                    <dt>@L["Ai.Failed"]</dt>
+                    <dd class="st-num">@health.Failed</dd>
+                    <dt>@L["Ai.LastSuccess"]</dt>
+                    <dd>@When(health.LastSuccess)</dd>
+                    <dt>@L["Ai.LastFailure"]</dt>
+                    <dd>
+                        @if (health.LastFailure is { } failure)
+                        {
+                            <span>@L[$"Ai.FailureName.{failure}"]</span> <span class="text-body-secondary small">· @When(health.LastFailureAt)</span>
+                        }
+                        else
+                        {
+                            <span>–</span>
+                        }
+                    </dd>
+                    @if (health.PausedUntil is { } pausedUntil)
+                    {
+                        <dt>@L["Ai.PausedUntil"]</dt>
+                        <dd>@When(pausedUntil)</dd>
+                    }
+                </dl>
+                <p class="small text-body-secondary mb-0">@L["Ai.HealthHint"]</p>
+            </div>
+        </div>
+    </div>
+</div>

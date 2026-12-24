@@ -1,22 +1,43 @@
-﻿using System.Text.Json;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Localization;
 using Stayora.Dtos.SiteDtos;
 using Stayora.Localization;
 using Stayora.Models.Site;
 using Stayora.Services.Abstract;
+using Stayora.Services.Concrete;
+using System.Text.Json;
 
 namespace Stayora.Controllers;
 
-public class StayController(IStayCatalogService catalogService, IBookingService bookingService, IStringLocalizer<SharedResource> localizer, ILogger<StayController> logger) : Controller
+public class StayController(IStayCatalogService catalogService, IBookingService bookingService, IStayAssistantService assistantService, IStringLocalizer<SharedResource> localizer, ILogger<StayController> logger) : Controller
 {
     private const string ConfirmationKey = "BookingConfirmation";
+    public const string AssistantTextKey = "AssistantText";
+    public const string AssistantFailedKey = "AssistantFailed";
 
     [HttpGet("stays")]
     public async Task<IActionResult> Index([FromQuery] StayListQuery query)
     {
         return View(await catalogService.GetStayListAsync(query));
+    }
+
+    [HttpPost("stays/assistant")]
+    [ValidateAntiForgeryToken]
+    [EnableRateLimiting("assistant")]
+    public async Task<IActionResult> Assistant(string? text)
+    {
+        text = text?.Trim();
+        if (string.IsNullOrEmpty(text) || text.Length > StayAssistantService.MaxLength || !assistantService.IsAvailable) return RedirectToAction(nameof(Index));
+
+        TempData[AssistantTextKey] = text;
+        var result = await assistantService.InterpretAsync(text, HttpContext.RequestAborted);
+        if (result.Value is not { } query)
+        {
+            TempData[AssistantFailedKey] = true;
+            return RedirectToAction(nameof(Index));
+        }
+        return Redirect($"{Url.Action(nameof(Index))}{query.ToQueryString()}");
     }
 
     [HttpGet("stays/{id}")]

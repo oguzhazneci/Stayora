@@ -3,6 +3,8 @@
 @using Stayora.Infrastructure
 @using Stayora.Models.Admin
 @model StayListResult
+@using Stayora.Controllers
+@inject Stayora.Services.Abstract.IStayAssistantService Assistant
 @{
     ViewData["Title"] = L["Stay.ListTitle"].Value;
     ViewData["Description"] = L["Seo.StaysDescription"].Value;
@@ -27,6 +29,10 @@
 
     var sorts = new (StaySort Value, string Key)[] { (StaySort.Recommended, "Stay.Sort.Recommended"), (StaySort.PriceLow, "Stay.Sort.PriceLow"), (StaySort.PriceHigh, "Stay.Sort.PriceHigh"), (StaySort.Rating, "Stay.Sort.Rating"), (StaySort.Newest, "Stay.Sort.Newest") };
     var mapData = Model.MapPoints.Select(p => new { id = p.Stay.HouseId, title = p.Stay.Title.ToString(), district = p.Stay.DistrictName?.ToString(), price = CurrencyFormat.Euro(p.Stay.PricePerNight), image = p.Stay.ImageUrl is { } url ? ImageUrls.Sized(url, 320) : null, lat = p.Latitude, lng = p.Longitude });
+
+    var assistantText = TempData[StayController.AssistantTextKey] as string;
+    var assistantFailed = TempData[StayController.AssistantFailedKey] is true;
+    var assistantKey = assistantFailed ? "Assistant.Failed" : q.HasFilters || q.Sort != StaySort.Recommended ? "Assistant.Applied" : "Assistant.NoFilters";
 }
 
 <div class="sy-band">
@@ -50,10 +56,18 @@
                 </label>
             </div>
         </div>
+        @if (Assistant.IsAvailable)
+        {
+            <partial name="_AssistantForm" model="assistantText" />
+        }
     </div>
 </div>
 
 <div class="sy-container sy-section sy-after-band">
+    @if (assistantText is not null)
+    {
+        <p class="sy-notice" role="status">@L[assistantKey, assistantText]</p>
+    }
     @if (Model.DateErrorKey is not null)
     {
         <p class="sy-notice" role="alert">@L[Model.DateErrorKey, Stayora.Dtos.ReservationDtos.CreateReservationDto.MaxNights]</p>

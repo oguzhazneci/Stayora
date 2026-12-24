@@ -21,6 +21,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOptions<MongoDbSettings>().Bind(builder.Configuration.GetSection("MongoDbSettings")).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<CustomerSegmentSettings>().Bind(builder.Configuration.GetSection("CustomerSegments")).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<GeminiSettings>().Bind(builder.Configuration.GetSection(GeminiSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddSingleton<IAiTextService, GeminiTextService>();
+builder.Services.AddScoped<IStayAssistantService, StayAssistantService>();
+builder.Services.AddScoped<IReviewInsightService, ReviewInsightService>();
 builder.Services.AddSingleton<CustomerSegmentRules>();
 builder.Services.AddAutoMapper(cfg => cfg.LicenseKey = builder.Configuration["AutoMapper:LicenseKey"], typeof(Program));
 
@@ -57,6 +61,7 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.AddPolicy("login", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy("booking", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(10), QueueLimit = 0 }));
+    options.AddPolicy("assistant", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(10), QueueLimit = 0 }));
     options.OnRejected = async (context, cancellationToken) =>
     {
         var http = context.HttpContext;
@@ -64,7 +69,7 @@ builder.Services.AddRateLimiter(options =>
         if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter)) http.Response.Headers.RetryAfter = ((int)retryAfter.TotalSeconds).ToString();
         http.RequestServices.GetRequiredService<ILogger<Program>>().LogWarning("Rate limit exceeded for policy {Policy}.", policy);
         http.Response.ContentType = "text/plain; charset=utf-8";
-        await http.Response.WriteAsync(http.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>()[policy == "booking" ? "Booking.TooManyRequests" : "Account.TooManyAttempts"], cancellationToken);
+        await http.Response.WriteAsync(http.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>()[policy switch { "booking" => "Booking.TooManyRequests", "assistant" => "Assistant.TooManyRequests", _ => "Account.TooManyAttempts" }], cancellationToken);
     };
 });
 

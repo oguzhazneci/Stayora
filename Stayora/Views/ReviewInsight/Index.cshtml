@@ -1,0 +1,73 @@
+﻿@using Stayora.Dtos.ReviewDtos
+@using Stayora.Models.Admin
+@model List<ReviewInsightRow>
+@inject Stayora.Services.Abstract.IAiTextService Ai
+@{
+    ViewData["Title"] = L["Nav.ReviewInsights"].Value;
+    ViewData["Subtitle"] = L["ReviewInsight.Subtitle"].Value;
+    Layout = "_AdminLayout";
+    var pendingCount = Model.Count(r => r.ReviewCount > 0 && r.Status is InsightStatus.Missing or InsightStatus.Outdated);
+}
+
+@section PageActions {
+    @if (Ai.IsAvailable && pendingCount > 0)
+    {
+        <form asp-action="AnalyzePending" method="post" class="d-inline">
+            <button type="submit" class="btn btn-primary">@L["ReviewInsight.AnalyzePending", pendingCount]</button>
+        </form>
+    }
+}
+
+@if (!Ai.IsAvailable)
+{
+    <div class="alert alert-warning" role="status">@L["ReviewInsight.AiOff"]</div>
+}
+
+@if (Ai.IsAvailable && pendingCount > 0)
+{
+    <p class="small text-body-secondary">@L["ReviewInsight.BulkHint", Stayora.Services.ReviewInsightRules.MaxHousesPerBatch]</p>
+}
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table st-table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col" class="ps-4">@L["ReviewInsight.House"]</th>
+                    <th scope="col" class="text-end">@L["ReviewInsight.Reviews"]</th>
+                    <th scope="col" class="text-end">@L["ReviewInsight.Average"]</th>
+                    <th scope="col">@L["ReviewInsight.Status"]</th>
+                    <th scope="col">@L["ReviewInsight.GeneratedAt"]</th>
+                    <th scope="col" class="pe-4"><span class="visually-hidden">@L["ReviewInsight.Actions"]</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    var status = InsightDisplay.Status(row.Status);
+                    <tr>
+                        <td class="ps-4">
+                            <a asp-action="Detail" asp-route-id="@row.HouseId">@row.Title</a>
+                            @if (!row.IsActive)
+                            {
+                                <span class="st-badge st-badge-passive ms-1">@L["Common.Passive"]</span>
+                            }
+                        </td>
+                        <td class="text-end st-num">@row.ReviewCount</td>
+                        <td class="text-end st-num">@(row.Average?.ToString("0.0") ?? "–")</td>
+                        <td><span class="st-badge @status.CssClass">@L[status.LabelKey]</span></td>
+                        <td class="text-body-secondary small">@(row.GeneratedAt is { } generated ? ReviewDisplay.Date(generated) : "–")</td>
+                        <td class="pe-4 text-end">
+                            @if (Ai.IsAvailable && row.ReviewCount > 0)
+                            {
+                                <form asp-action="Analyze" asp-route-id="@row.HouseId" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">@L[row.Status == InsightStatus.Missing ? "ReviewInsight.Analyze" : "ReviewInsight.Reanalyze"]</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

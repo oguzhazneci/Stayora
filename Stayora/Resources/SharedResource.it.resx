@@ -719,4 +719,101 @@
 	<data name="Error.GenericText" xml:space="preserve"><value>Al momento non è stato possibile elaborare la richiesta. Riprova tra poco.</value></data>
 	<data name="Error.RequestId" xml:space="preserve"><value>Codice di errore per l'assistenza: {0}</value></data>
 	<data name="Error.Home" xml:space="preserve"><value>Torna alla home page</value></data>
+	<data name="Nav.Ai" xml:space="preserve"><value>Intelligenza artificiale</value></data>
+	<data name="Ai.Subtitle" xml:space="preserve"><value>Stato della connessione a Gemini</value></data>
+	<data name="Ai.Status" xml:space="preserve"><value>Stato</value></data>
+	<data name="Ai.StatusReady" xml:space="preserve"><value>Pronto</value></data>
+	<data name="Ai.StatusNoKey" xml:space="preserve"><value>Chiave non impostata</value></data>
+	<data name="Ai.StatusDisabled" xml:space="preserve"><value>Disattivato</value></data>
+	<data name="Ai.Model" xml:space="preserve"><value>Modello</value></data>
+	<data name="Ai.Timeout" xml:space="preserve"><value>Timeout (assistente)</value></data>
+	<data name="Ai.TimeoutValue" xml:space="preserve"><value>{0} secondi</value></data>
+	<data name="Ai.SetupHint" xml:space="preserve"><value>Le funzioni di intelligenza artificiale sono disattivate. In sviluppo la chiave si imposta nei User Secrets come Gemini:ApiKey, in produzione con la variabile d'ambiente Gemini__ApiKey. Il sito continua a funzionare anche senza chiave.</value></data>
+	<data name="Ai.Test" xml:space="preserve"><value>Verifica la connessione</value></data>
+	<data name="Ai.TestHint" xml:space="preserve"><value>Invia a Gemini una piccola richiesta senza dati personali.</value></data>
+	<data name="Ai.TestSucceeded" xml:space="preserve"><value>Gemini ha risposto ({0} ms).</value></data>
+	<data name="Ai.Failure.NotConfigured" xml:space="preserve"><value>L'intelligenza artificiale non è configurata: la chiave non è impostata o la funzione è disattivata.</value></data>
+	<data name="Ai.Failure.Timeout" xml:space="preserve"><value>Gemini non ha risposto in tempo.</value></data>
+	<data name="Ai.Failure.RateLimited" xml:space="preserve"><value>È stato raggiunto il limite di quota o di richieste di Gemini. Riprova più tardi.</value></data>
+	<data name="Ai.Failure.Unavailable" xml:space="preserve"><value>Gemini non è raggiungibile o ha rifiutato la richiesta. Controlla la chiave e la connessione.</value></data>
+	<data name="Ai.Failure.InvalidResponse" xml:space="preserve"><value>Gemini non ha risposto nel formato previsto.</value></data>
+	<data name="Assistant.Label" xml:space="preserve"><value>Descrivi con parole tue cosa stai cercando</value></data>
+	<data name="Assistant.Placeholder" xml:space="preserve"><value>Es. vicino ai canali dei Navigli, per 4 persone, sotto i 200 € a notte</value></data>
+	<data name="Assistant.Submit" xml:space="preserve"><value>Chiedi all'assistente</value></data>
+	<data name="Assistant.Busy" xml:space="preserve"><value>L'assistente sta pensando…</value></data>
+	<data name="Assistant.Note" xml:space="preserve"><value>Basato sull'intelligenza artificiale: il testo viene inviato a Google Gemini per essere trasformato in filtri. Non inserire dati personali.</value></data>
+	<data name="Assistant.Applied" xml:space="preserve"><value>L'assistente ha trasformato “{0}” nei filtri qui sotto. Puoi modificarli.</value></data>
+	<data name="Assistant.NoFilters" xml:space="preserve"><value>L'assistente non ha trovato filtri in “{0}”. Prova a essere più preciso o scegli tu i filtri.</value></data>
+	<data name="Assistant.Failed" xml:space="preserve"><value>Al momento l'assistente non può rispondere. Puoi scegliere tu i filtri.</value></data>
+	<data name="Assistant.TooManyRequests" xml:space="preserve"><value>Troppe domande all'assistente in poco tempo. Riprova tra qualche minuto.</value></data>
+	<data name="Privacy.AiTitle" xml:space="preserve"><value>Assistente per gli alloggi</value></data>
+	<data name="Privacy.AiText" xml:space="preserve"><value>Il testo che scrivi all'assistente viene inviato al servizio Gemini di Google per essere trasformato in filtri di ricerca. Il testo non viene salvato sul sito. Google può usare i contenuti inviati con l'uso gratuito per migliorare i propri prodotti, quindi non scrivere dati personali all'assistente.</value></data>
+	<data name="Nav.ReviewInsights" xml:space="preserve"><value>Analisi delle recensioni</value></data>
+	<data name="ReviewInsight.Subtitle" xml:space="preserve"><value>Analisi con l'intelligenza artificiale delle recensioni pubblicate</value></data>
+	<data name="ReviewInsight.AiOff" xml:space="preserve"><value>L'intelligenza artificiale non è configurata, quindi non è possibile fare nuove analisi. Le analisi salvate restano consultabili.</value></data>
+	<data name="ReviewInsight.House" xml:space="preserve"><value>Alloggio</value></data>
+	<data name="ReviewInsight.Reviews" xml:space="preserve"><value>Recensioni pubblicate</value></data>
+	<data name="ReviewInsight.Average" xml:space="preserve"><value>Media</value></data>
+	<data name="ReviewInsight.Status" xml:space="preserve"><value>Analisi</value></data>
+	<data name="ReviewInsight.GeneratedAt" xml:space="preserve"><value>Ultima analisi</value></data>
+	<data name="ReviewInsight.Actions" xml:space="preserve"><value>Azioni</value></data>
+	<data name="ReviewInsight.Status.Current" xml:space="preserve"><value>Aggiornata</value></data>
+	<data name="ReviewInsight.Status.Outdated" xml:space="preserve"><value>Non aggiornata</value></data>
+	<data name="ReviewInsight.Status.Missing" xml:space="preserve"><value>Non analizzato</value></data>
+	<data name="ReviewInsight.Status.NoReviews" xml:space="preserve"><value>Nessuna recensione pubblicata</value></data>
+	<data name="ReviewInsight.Analyze" xml:space="preserve"><value>Analizza</value></data>
+	<data name="ReviewInsight.Reanalyze" xml:space="preserve"><value>Analizza di nuovo</value></data>
+	<data name="ReviewInsight.Delete" xml:space="preserve"><value>Elimina l'analisi</value></data>
+	<data name="ReviewInsight.Analyzed" xml:space="preserve"><value>Le recensioni sono state analizzate.</value></data>
+	<data name="ReviewInsight.Deleted" xml:space="preserve"><value>L'analisi è stata eliminata.</value></data>
+	<data name="ReviewInsight.NotFound" xml:space="preserve"><value>Alloggio o analisi non trovati.</value></data>
+	<data name="ReviewInsight.NoReviews" xml:space="preserve"><value>Questo alloggio non ha recensioni pubblicate.</value></data>
+	<data name="ReviewInsight.Summary" xml:space="preserve"><value>Riepilogo</value></data>
+	<data name="ReviewInsight.Topics" xml:space="preserve"><value>Argomenti</value></data>
+	<data name="ReviewInsight.ReviewList" xml:space="preserve"><value>Recensioni pubblicate</value></data>
+	<data name="ReviewInsight.ModelUsed" xml:space="preserve"><value>Modello: {0}</value></data>
+	<data name="ReviewInsight.ReviewCount.One" xml:space="preserve"><value>{0} recensione</value></data>
+	<data name="ReviewInsight.ReviewCount.Other" xml:space="preserve"><value>{0} recensioni</value></data>
+	<data name="ReviewInsight.Mentions.One" xml:space="preserve"><value>in {0} recensione</value></data>
+	<data name="ReviewInsight.Mentions.Other" xml:space="preserve"><value>in {0} recensioni</value></data>
+	<data name="ReviewInsight.OutdatedHint" xml:space="preserve"><value>Le recensioni sono cambiate dopo l'analisi. Il riepilogo non viene mostrato ai visitatori: analizza di nuovo.</value></data>
+	<data name="ReviewInsight.PublicHint" xml:space="preserve"><value>Un riepilogo aggiornato viene mostrato nella pagina dell'alloggio quando ci sono almeno {0} recensioni pubblicate.</value></data>
+	<data name="ReviewInsight.Unclassified" xml:space="preserve"><value>Non classificata</value></data>
+	<data name="ReviewInsight.Topic.Cleanliness" xml:space="preserve"><value>Pulizia</value></data>
+	<data name="ReviewInsight.Topic.Location" xml:space="preserve"><value>Posizione</value></data>
+	<data name="ReviewInsight.Topic.Comfort" xml:space="preserve"><value>Comfort</value></data>
+	<data name="ReviewInsight.Topic.Host" xml:space="preserve"><value>Host</value></data>
+	<data name="ReviewInsight.Topic.Value" xml:space="preserve"><value>Rapporto qualità-prezzo</value></data>
+	<data name="ReviewInsight.Topic.Noise" xml:space="preserve"><value>Rumore</value></data>
+	<data name="ReviewInsight.Topic.Amenities" xml:space="preserve"><value>Servizi</value></data>
+	<data name="ReviewInsight.Topic.CheckIn" xml:space="preserve"><value>Check-in</value></data>
+	<data name="ReviewInsight.Topic.Other" xml:space="preserve"><value>Altro</value></data>
+	<data name="ReviewInsight.Sentiment.Positive" xml:space="preserve"><value>Positivo</value></data>
+	<data name="ReviewInsight.Sentiment.Neutral" xml:space="preserve"><value>Neutro</value></data>
+	<data name="ReviewInsight.Sentiment.Negative" xml:space="preserve"><value>Negativo</value></data>
+	<data name="ReviewInsight.Sentiment.Mixed" xml:space="preserve"><value>Misto</value></data>
+	<data name="Detail.ReviewSummary" xml:space="preserve"><value>Cosa dicono gli ospiti</value></data>
+	<data name="Detail.ReviewSummaryNote" xml:space="preserve"><value>Riassunto con l'intelligenza artificiale dalle recensioni pubblicate.</value></data>
+	<data name="Ai.Settings" xml:space="preserve"><value>Impostazioni</value></data>
+	<data name="Ai.AnalysisTimeout" xml:space="preserve"><value>Timeout (analisi delle recensioni)</value></data>
+	<data name="Ai.Pause" xml:space="preserve"><value>Pausa dopo un errore</value></data>
+	<data name="Ai.PauseOff" xml:space="preserve"><value>Disattivata</value></data>
+	<data name="Ai.StatusPaused" xml:space="preserve"><value>In pausa</value></data>
+	<data name="Ai.Health" xml:space="preserve"><value>Stato di funzionamento</value></data>
+	<data name="Ai.Succeeded" xml:space="preserve"><value>Richieste riuscite</value></data>
+	<data name="Ai.Failed" xml:space="preserve"><value>Richieste non riuscite</value></data>
+	<data name="Ai.LastSuccess" xml:space="preserve"><value>Ultima richiesta riuscita</value></data>
+	<data name="Ai.LastFailure" xml:space="preserve"><value>Ultimo errore</value></data>
+	<data name="Ai.PausedUntil" xml:space="preserve"><value>In pausa fino a</value></data>
+	<data name="Ai.HealthHint" xml:space="preserve"><value>I conteggi partono dall'avvio dell'applicazione e si azzerano al riavvio. Il pulsante di verifica termina la pausa e invia subito una nuova richiesta.</value></data>
+	<data name="Ai.FailureName.NotConfigured" xml:space="preserve"><value>Non configurata</value></data>
+	<data name="Ai.FailureName.Paused" xml:space="preserve"><value>In pausa</value></data>
+	<data name="Ai.FailureName.Timeout" xml:space="preserve"><value>Timeout</value></data>
+	<data name="Ai.FailureName.RateLimited" xml:space="preserve"><value>Limite di quota o di richieste</value></data>
+	<data name="Ai.FailureName.Unavailable" xml:space="preserve"><value>Non raggiungibile o rifiutata</value></data>
+	<data name="Ai.FailureName.InvalidResponse" xml:space="preserve"><value>Risposta non valida</value></data>
+	<data name="Ai.Failure.Paused" xml:space="preserve"><value>Gemini è in pausa per poco tempo dopo l'ultimo errore. Riprova tra poco.</value></data>
+	<data name="ReviewInsight.AnalyzePending" xml:space="preserve"><value>Analizza in sospeso ({0})</value></data>
+	<data name="ReviewInsight.BulkAnalyzed" xml:space="preserve"><value>{0} alloggi analizzati. Ancora in sospeso: {1}.</value></data>
+	<data name="ReviewInsight.BulkHint" xml:space="preserve"><value>Vengono analizzati al massimo {0} alloggi per volta. Se una richiesta non riesce, l'operazione si ferma e i restanti attendono la volta successiva.</value></data>
 </root>

@@ -719,4 +719,101 @@
 	<data name="Error.GenericText" xml:space="preserve"><value>İsteğiniz şu anda işlenemedi. Lütfen biraz sonra tekrar deneyin.</value></data>
 	<data name="Error.RequestId" xml:space="preserve"><value>Destek için hata kodu: {0}</value></data>
 	<data name="Error.Home" xml:space="preserve"><value>Ana sayfaya dön</value></data>
+	<data name="Nav.Ai" xml:space="preserve"><value>Yapay zekâ</value></data>
+	<data name="Ai.Subtitle" xml:space="preserve"><value>Gemini bağlantısının durumu</value></data>
+	<data name="Ai.Status" xml:space="preserve"><value>Durum</value></data>
+	<data name="Ai.StatusReady" xml:space="preserve"><value>Hazır</value></data>
+	<data name="Ai.StatusNoKey" xml:space="preserve"><value>Anahtar tanımlı değil</value></data>
+	<data name="Ai.StatusDisabled" xml:space="preserve"><value>Kapalı</value></data>
+	<data name="Ai.Model" xml:space="preserve"><value>Model</value></data>
+	<data name="Ai.Timeout" xml:space="preserve"><value>Zaman aşımı (asistan)</value></data>
+	<data name="Ai.TimeoutValue" xml:space="preserve"><value>{0} saniye</value></data>
+	<data name="Ai.SetupHint" xml:space="preserve"><value>Yapay zekâ özellikleri kapalı. Geliştirmede anahtar User Secrets'ta Gemini:ApiKey adıyla, yayında Gemini__ApiKey ortam değişkeniyle tanımlanır. Site anahtar olmadan da çalışmaya devam eder.</value></data>
+	<data name="Ai.Test" xml:space="preserve"><value>Bağlantıyı test et</value></data>
+	<data name="Ai.TestHint" xml:space="preserve"><value>Gemini'ye kişisel veri içermeyen küçük bir istek gönderir.</value></data>
+	<data name="Ai.TestSucceeded" xml:space="preserve"><value>Gemini yanıt verdi ({0} ms).</value></data>
+	<data name="Ai.Failure.NotConfigured" xml:space="preserve"><value>Yapay zekâ yapılandırılmamış: anahtar tanımlı değil ya da özellik kapalı.</value></data>
+	<data name="Ai.Failure.Timeout" xml:space="preserve"><value>Gemini belirlenen sürede yanıt vermedi.</value></data>
+	<data name="Ai.Failure.RateLimited" xml:space="preserve"><value>Gemini kota ya da istek sınırına ulaşıldı. Biraz sonra tekrar deneyin.</value></data>
+	<data name="Ai.Failure.Unavailable" xml:space="preserve"><value>Gemini'ye ulaşılamadı ya da istek reddedildi. Anahtarı ve bağlantıyı kontrol edin.</value></data>
+	<data name="Ai.Failure.InvalidResponse" xml:space="preserve"><value>Gemini beklenen biçimde yanıt vermedi.</value></data>
+	<data name="Assistant.Label" xml:space="preserve"><value>Ne aradığınızı kendi cümlelerinizle yazın</value></data>
+	<data name="Assistant.Placeholder" xml:space="preserve"><value>Örn. Navigli'de kanala yakın, 4 kişilik, gecesi 200 €'nun altında</value></data>
+	<data name="Assistant.Submit" xml:space="preserve"><value>Asistana sor</value></data>
+	<data name="Assistant.Busy" xml:space="preserve"><value>Asistan düşünüyor…</value></data>
+	<data name="Assistant.Note" xml:space="preserve"><value>Yapay zekâ destekli: metniniz filtrelere çevrilmek üzere Google Gemini'ye gönderilir. Kişisel bilgi yazmayın.</value></data>
+	<data name="Assistant.Applied" xml:space="preserve"><value>Asistan “{0}” isteğinizi aşağıdaki filtrelere çevirdi. Filtreleri değiştirebilirsiniz.</value></data>
+	<data name="Assistant.NoFilters" xml:space="preserve"><value>Asistan “{0}” isteğinden bir filtre çıkaramadı. Daha somut yazmayı ya da filtreleri kendiniz seçmeyi deneyin.</value></data>
+	<data name="Assistant.Failed" xml:space="preserve"><value>Asistan şu anda yanıt veremiyor. Filtreleri kendiniz seçebilirsiniz.</value></data>
+	<data name="Assistant.TooManyRequests" xml:space="preserve"><value>Asistana kısa sürede çok fazla soru soruldu. Lütfen birkaç dakika sonra tekrar deneyin.</value></data>
+	<data name="Privacy.AiTitle" xml:space="preserve"><value>Konaklama asistanı</value></data>
+	<data name="Privacy.AiText" xml:space="preserve"><value>Asistana yazdığınız metin, arama filtrelerine çevrilmesi için Google'ın Gemini hizmetine gönderilir. Metin sitede saklanmaz. Google ücretsiz kullanımda gönderilen içeriği ürünlerini geliştirmek için kullanabilir, bu yüzden asistana kişisel bilgi yazmayın.</value></data>
+	<data name="Nav.ReviewInsights" xml:space="preserve"><value>Yorum analizi</value></data>
+	<data name="ReviewInsight.Subtitle" xml:space="preserve"><value>Yayındaki yorumların yapay zekâ ile analizi</value></data>
+	<data name="ReviewInsight.AiOff" xml:space="preserve"><value>Yapay zekâ yapılandırılmadığı için yeni analiz yapılamıyor. Kayıtlı analizler görüntülenebilir.</value></data>
+	<data name="ReviewInsight.House" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="ReviewInsight.Reviews" xml:space="preserve"><value>Yayındaki yorum</value></data>
+	<data name="ReviewInsight.Average" xml:space="preserve"><value>Ortalama</value></data>
+	<data name="ReviewInsight.Status" xml:space="preserve"><value>Analiz</value></data>
+	<data name="ReviewInsight.GeneratedAt" xml:space="preserve"><value>Son analiz</value></data>
+	<data name="ReviewInsight.Actions" xml:space="preserve"><value>İşlemler</value></data>
+	<data name="ReviewInsight.Status.Current" xml:space="preserve"><value>Güncel</value></data>
+	<data name="ReviewInsight.Status.Outdated" xml:space="preserve"><value>Güncel değil</value></data>
+	<data name="ReviewInsight.Status.Missing" xml:space="preserve"><value>Analiz yok</value></data>
+	<data name="ReviewInsight.Status.NoReviews" xml:space="preserve"><value>Yayında yorum yok</value></data>
+	<data name="ReviewInsight.Analyze" xml:space="preserve"><value>Analiz et</value></data>
+	<data name="ReviewInsight.Reanalyze" xml:space="preserve"><value>Yeniden analiz et</value></data>
+	<data name="ReviewInsight.Delete" xml:space="preserve"><value>Analizi sil</value></data>
+	<data name="ReviewInsight.Analyzed" xml:space="preserve"><value>Yorumlar analiz edildi.</value></data>
+	<data name="ReviewInsight.Deleted" xml:space="preserve"><value>Analiz silindi.</value></data>
+	<data name="ReviewInsight.NotFound" xml:space="preserve"><value>Konaklama ya da analiz bulunamadı.</value></data>
+	<data name="ReviewInsight.NoReviews" xml:space="preserve"><value>Bu konaklamanın yayında yorumu yok.</value></data>
+	<data name="ReviewInsight.Summary" xml:space="preserve"><value>Özet</value></data>
+	<data name="ReviewInsight.Topics" xml:space="preserve"><value>Konular</value></data>
+	<data name="ReviewInsight.ReviewList" xml:space="preserve"><value>Yayındaki yorumlar</value></data>
+	<data name="ReviewInsight.ModelUsed" xml:space="preserve"><value>Model: {0}</value></data>
+	<data name="ReviewInsight.ReviewCount.One" xml:space="preserve"><value>{0} yorum</value></data>
+	<data name="ReviewInsight.ReviewCount.Other" xml:space="preserve"><value>{0} yorum</value></data>
+	<data name="ReviewInsight.Mentions.One" xml:space="preserve"><value>{0} yorumda</value></data>
+	<data name="ReviewInsight.Mentions.Other" xml:space="preserve"><value>{0} yorumda</value></data>
+	<data name="ReviewInsight.OutdatedHint" xml:space="preserve"><value>Analizden sonra yorumlar değişti. Özet ziyaretçilere gösterilmiyor, yeniden analiz edin.</value></data>
+	<data name="ReviewInsight.PublicHint" xml:space="preserve"><value>Güncel özet, en az {0} yayındaki yorum olduğunda konaklama sayfasında gösterilir.</value></data>
+	<data name="ReviewInsight.Unclassified" xml:space="preserve"><value>Sınıflandırılmadı</value></data>
+	<data name="ReviewInsight.Topic.Cleanliness" xml:space="preserve"><value>Temizlik</value></data>
+	<data name="ReviewInsight.Topic.Location" xml:space="preserve"><value>Konum</value></data>
+	<data name="ReviewInsight.Topic.Comfort" xml:space="preserve"><value>Konfor</value></data>
+	<data name="ReviewInsight.Topic.Host" xml:space="preserve"><value>Ev sahibi</value></data>
+	<data name="ReviewInsight.Topic.Value" xml:space="preserve"><value>Fiyat/performans</value></data>
+	<data name="ReviewInsight.Topic.Noise" xml:space="preserve"><value>Gürültü</value></data>
+	<data name="ReviewInsight.Topic.Amenities" xml:space="preserve"><value>Olanaklar</value></data>
+	<data name="ReviewInsight.Topic.CheckIn" xml:space="preserve"><value>Giriş süreci</value></data>
+	<data name="ReviewInsight.Topic.Other" xml:space="preserve"><value>Diğer</value></data>
+	<data name="ReviewInsight.Sentiment.Positive" xml:space="preserve"><value>Olumlu</value></data>
+	<data name="ReviewInsight.Sentiment.Neutral" xml:space="preserve"><value>Nötr</value></data>
+	<data name="ReviewInsight.Sentiment.Negative" xml:space="preserve"><value>Olumsuz</value></data>
+	<data name="ReviewInsight.Sentiment.Mixed" xml:space="preserve"><value>Karışık</value></data>
+	<data name="Detail.ReviewSummary" xml:space="preserve"><value>Misafirler ne diyor?</value></data>
+	<data name="Detail.ReviewSummaryNote" xml:space="preserve"><value>Yayındaki misafir yorumlarından yapay zekâ ile özetlendi.</value></data>
+	<data name="Ai.Settings" xml:space="preserve"><value>Ayarlar</value></data>
+	<data name="Ai.AnalysisTimeout" xml:space="preserve"><value>Zaman aşımı (yorum analizi)</value></data>
+	<data name="Ai.Pause" xml:space="preserve"><value>Hatadan sonra duraklama</value></data>
+	<data name="Ai.PauseOff" xml:space="preserve"><value>Kapalı</value></data>
+	<data name="Ai.StatusPaused" xml:space="preserve"><value>Duraklatıldı</value></data>
+	<data name="Ai.Health" xml:space="preserve"><value>Çalışma durumu</value></data>
+	<data name="Ai.Succeeded" xml:space="preserve"><value>Başarılı istek</value></data>
+	<data name="Ai.Failed" xml:space="preserve"><value>Başarısız istek</value></data>
+	<data name="Ai.LastSuccess" xml:space="preserve"><value>Son başarılı istek</value></data>
+	<data name="Ai.LastFailure" xml:space="preserve"><value>Son hata</value></data>
+	<data name="Ai.PausedUntil" xml:space="preserve"><value>Duraklama bitişi</value></data>
+	<data name="Ai.HealthHint" xml:space="preserve"><value>Sayılar uygulama başladığından beri tutulur ve yeniden başlatınca sıfırlanır. Test düğmesi duraklamayı kaldırıp hemen yeni bir istek gönderir.</value></data>
+	<data name="Ai.FailureName.NotConfigured" xml:space="preserve"><value>Yapılandırılmamış</value></data>
+	<data name="Ai.FailureName.Paused" xml:space="preserve"><value>Duraklatıldı</value></data>
+	<data name="Ai.FailureName.Timeout" xml:space="preserve"><value>Zaman aşımı</value></data>
+	<data name="Ai.FailureName.RateLimited" xml:space="preserve"><value>Kota ya da istek sınırı</value></data>
+	<data name="Ai.FailureName.Unavailable" xml:space="preserve"><value>Ulaşılamadı ya da reddedildi</value></data>
+	<data name="Ai.FailureName.InvalidResponse" xml:space="preserve"><value>Geçersiz yanıt</value></data>
+	<data name="Ai.Failure.Paused" xml:space="preserve"><value>Gemini son hatadan sonra kısa bir süre için duraklatıldı. Biraz sonra tekrar deneyin.</value></data>
+	<data name="ReviewInsight.AnalyzePending" xml:space="preserve"><value>Bekleyenleri analiz et ({0})</value></data>
+	<data name="ReviewInsight.BulkAnalyzed" xml:space="preserve"><value>{0} konaklama analiz edildi. Bekleyen: {1}.</value></data>
+	<data name="ReviewInsight.BulkHint" xml:space="preserve"><value>Tek seferde en fazla {0} konaklama analiz edilir. Bir hata olursa işlem durur, kalanlar bir sonraki denemeye kalır.</value></data>
 </root>

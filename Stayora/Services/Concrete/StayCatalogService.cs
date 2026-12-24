@@ -25,6 +25,7 @@ public class StayCatalogService : IStayCatalogService
     private readonly IMongoCollection<Amenity> _amenityCollection;
     private readonly IMongoCollection<Review> _reviewCollection;
     private readonly IMongoCollection<Reservation> _reservationCollection;
+    private readonly IMongoCollection<ReviewInsight> _insightCollection;
     private readonly string _customerCollectionName;
 
     public StayCatalogService(IMongoDatabase database, IOptions<MongoDbSettings> settings)
@@ -35,6 +36,7 @@ public class StayCatalogService : IStayCatalogService
         _amenityCollection = database.GetCollection<Amenity>(settings.Value.AmenityCollectionName);
         _reviewCollection = database.GetCollection<Review>(settings.Value.ReviewCollectionName);
         _reservationCollection = database.GetCollection<Reservation>(settings.Value.ReservationCollectionName);
+        _insightCollection = database.GetCollection<ReviewInsight>(settings.Value.ReviewInsightCollectionName);
         _customerCollectionName = settings.Value.AppUserCollectionName;
     }
 
@@ -54,16 +56,22 @@ public class StayCatalogService : IStayCatalogService
         return new HomePageDto(ToOptions(allDistricts.Select(d => new FilterOption(d.DistrictId!, d.DistrictName))), tiles, categories, Order(stays.Where(s => s.IsFeatured).ToList(), StaySort.Rating).Take(FeaturedCount).ToList(), reviewsTask.Result);
     }
 
-    public async Task<StayListResult> GetStayListAsync(StayListQuery query)
+    public async Task<StayFilterCatalog> GetFilterCatalogAsync()
     {
         var districtsTask = _districtCollection.Find(x => x.IsActive).ToListAsync();
         var categoriesTask = _categoryCollection.Find(x => x.IsActive).ToListAsync();
         var amenitiesTask = _amenityCollection.Find(x => x.IsActive).ToListAsync();
         await Task.WhenAll(districtsTask, categoriesTask, amenitiesTask);
 
-        var districts = ToOptions(districtsTask.Result.Select(d => new FilterOption(d.DistrictId!, d.DistrictName)));
+        var districts = ToOptions(districtsTask.Result.Select(d => new FilterOption(d.DistrictId!, d.DistrictName, Description: d.Description)));
         var categories = ToOptions(categoriesTask.Result.Select(c => new FilterOption(c.CategoryId!, c.CategoryName, c.Icon)));
         var amenities = ToOptions(amenitiesTask.Result.Select(a => new FilterOption(a.AmenityId!, a.AmenityName, a.Icon)));
+        return new StayFilterCatalog(districts, categories, amenities);
+    }
+
+    public async Task<StayListResult> GetStayListAsync(StayListQuery query)
+    {
+        var (districts, categories, amenities) = await GetFilterCatalogAsync();
 
         var (checkIn, checkOut, dateProblem) = StayDateRules.Validate(query.CheckIn, query.CheckOut, MilanTime.Today);
         var dateError = dateProblem is { } problem ? $"Stay.Dates{problem}" : null;
@@ -126,7 +134,8 @@ public class StayCatalogService : IStayCatalogService
         var reviewsTask = LoadStayReviewsAsync(id);
         var similarTask = LoadSimilarAsync(house);
         var bookedTask = LoadBookedRangesAsync(id, today);
-        await Task.WhenAll(districtTask, categoryTask, amenitiesTask, reviewsTask, similarTask, bookedTask);
+        var summaryTask = LoadReviewSummaryAsync(id);
+        await Task.WhenAll(districtTask, categoryTask, amenitiesTask, reviewsTask, similarTask, bookedTask, summaryTask);
 
         var district = districtTask.Result;
         var images = house.Images.Where(url => !string.IsNullOrWhiteSpace(url)).ToList();
@@ -143,7 +152,7 @@ public class StayCatalogService : IStayCatalogService
             Month = query.Month is null ? null : availability.Month.ToString("yyyy-MM", CultureInfo.InvariantCulture)
         };
 
-        return new StayDetailDto(house.HouseId!, house.Title, house.Description, house.DistrictId, district?.DistrictName, district?.Description, categoryTask.Result?.CategoryName, house.Address, house.Latitude, house.Longitude, house.PricePerNight, house.GuestCapacity, house.BedroomCount, house.BedCount, house.BathroomCount, house.SquareMeters, images, amenities, reviewsTask.Result, similarTask.Result, normalized, availability, quote, quoteError);
+        return new StayDetailDto(house.HouseId!, house.Title, house.Description, house.DistrictId, district?.DistrictName, district?.Description, categoryTask.Result?.CategoryName, house.Address, house.Latitude, house.Longitude, house.PricePerNight, house.GuestCapacity, house.BedroomCount, house.BedCount, house.BathroomCount, house.SquareMeters, images, amenities, reviewsTask.Result, similarTask.Result, normalized, availability, quote, quoteError, summaryTask.Result);
     }
 
     public async Task<BookingSummaryDto?> GetBookingSummaryAsync(string id, StayDetailQuery query)
@@ -231,6 +240,20 @@ public class StayCatalogService : IStayCatalogService
         var filter = builder.Eq(x => x.HouseId, houseId) & builder.Ne(x => x.Status, ReservationStatus.Cancelled) & builder.Gt(x => x.CheckOutDate, ToUtc(today));
         var reservations = await _reservationCollection.Find(filter).SortBy(x => x.CheckInDate).Project(x => new { x.CheckInDate, x.CheckOutDate }).ToListAsync();
         return reservations.Select(r => new BookedRange(DateOnly.FromDateTime(r.CheckInDate), DateOnly.FromDateTime(r.CheckOutDate))).ToList();
+    }
+
+    private async Task<LocalizedText?> LoadReviewSummaryAsync(string houseId)
+    {
+        var builder = Builders<Review>.Filter;
+        // "Published" here must match ReviewService.PublishedFilter: approved and visible.
+        var published = builder.Eq(x => x.HouseId, houseId) & builder.Eq(x => x.Status, ReviewStatus.Approved) & builder.Eq(x => x.IsActive, true);
+        var insightTask = _insightCollection.Find(x => x.HouseId == houseId).FirstOrDefaultAsync();
+        var idsTask = _reviewCollection.Find(published).Project(x => x.ReviewId!).ToListAsync();
+        await Task.WhenAll(insightTask, idsTask);
+
+        var insight = insightTask.Result;
+        if (insight is null || idsTask.Result.Count < ReviewInsightRules.MinReviewsForPublicSummary) return null;
+        return ReviewInsightRules.Status(idsTask.Result, insight.Fingerprint) == InsightStatus.Current ? insight.Summary : null;
     }
 
     private async Task<StayReviewsDto> LoadStayReviewsAsync(string houseId)

@@ -50,7 +50,7 @@ public class DataSeeder(IMongoDatabase database, IOptions<MongoDbSettings> optio
 
     private async Task DropCollectionsAsync()
     {
-        string[] names = [_settings.CategoryCollectionName, _settings.DistrictCollectionName, _settings.AmenityCollectionName, _settings.HouseCollectionName, _settings.AppUserCollectionName, _settings.ReservationCollectionName, _settings.ReviewCollectionName];
+        string[] names = [_settings.CategoryCollectionName, _settings.DistrictCollectionName, _settings.AmenityCollectionName, _settings.HouseCollectionName, _settings.AppUserCollectionName, _settings.ReservationCollectionName, _settings.ReviewCollectionName, _settings.ReviewInsightCollectionName];
         foreach (var name in names) await database.DropCollectionAsync(name);
     }
 

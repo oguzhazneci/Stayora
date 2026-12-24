@@ -1,0 +1,10 @@
+﻿@model string?
+
+<form method="post" asp-controller="Stay" asp-action="Assistant" class="sy-assistant" data-busy-text="@L["Assistant.Busy"]">
+    <label for="assistantText" class="sy-assistant-label">@L["Assistant.Label"]</label>
+    <div class="sy-assistant-row">
+        <input id="assistantText" name="text" type="text" maxlength="300" value="@Model" class="form-control" placeholder="@L["Assistant.Placeholder"]" aria-describedby="assistantNote" autocomplete="off" />
+        <button type="submit" class="sy-button sy-button-primary">@L["Assistant.Submit"]</button>
+    </div>
+    <p id="assistantNote" class="sy-assistant-note">@L["Assistant.Note"]</p>
+</form>

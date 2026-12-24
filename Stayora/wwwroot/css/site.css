@@ -1611,3 +1611,78 @@ main {
         order: 2;
     }
 }
+/* ---------- Konaklama asistanı ---------- */
+.sy-assistant {
+    display: grid;
+    gap: .5rem;
+}
+
+.sy-assistant-label {
+    font-weight: 600;
+}
+
+.sy-assistant-row {
+    display: flex;
+    gap: .5rem;
+}
+
+    .sy-assistant-row .form-control {
+        flex: 1;
+        min-height: 2.75rem;
+    }
+
+.sy-assistant-note {
+    margin: 0;
+    color: var(--sy-muted);
+    font-size: .875rem;
+}
+
+.sy-hero-grid > .sy-assistant {
+    grid-column: 1 / -1;
+}
+
+.sy-hero .sy-assistant-note {
+    color: var(--sy-persiana-muted);
+}
+
+.sy-page-head .sy-assistant {
+    max-width: 48rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .sy-assistant-row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .sy-hero .sy-assistant {
+        order: 1;
+    }
+}
+
+/* ---------- Yorum özeti ---------- */
+.sy-review-summary {
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--sy-naviglio);
+    border-radius: 0;
+    background: var(--sy-marmo);
+}
+
+    .sy-review-summary figcaption {
+        margin-bottom: .5rem;
+        font-weight: 700;
+    }
+
+    .sy-review-summary blockquote {
+        margin: 0 0 .5rem;
+        font-family: var(--sy-serif);
+        font-size: 1.1875rem;
+        line-height: 1.5;
+    }
+
+    .sy-review-summary .sy-map-note {
+        margin: 0;
+    }

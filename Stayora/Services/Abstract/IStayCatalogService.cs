@@ -10,4 +10,5 @@ public interface IStayCatalogService
     Task<BookingSummaryDto?> GetBookingSummaryAsync(string id, StayDetailQuery query);
     Task<IReadOnlyList<StayCardDto>> GetStayCardsAsync(IReadOnlyList<string> ids);
     Task<IReadOnlyList<string>> GetActiveStayIdsAsync();
+    Task<StayFilterCatalog> GetFilterCatalogAsync();
 }

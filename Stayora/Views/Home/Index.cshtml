@@ -2,6 +2,7 @@
 @using Stayora.Infrastructure
 @using Stayora.Models.Admin
 @model HomePageDto
+@inject Stayora.Services.Abstract.IStayAssistantService Assistant
 @{
     ViewData["OgImage"] = Model.Districts.FirstOrDefault(d => d.ImageUrl is not null)?.ImageUrl is { } heroImage ? ImageUrls.Sized(heroImage, 1200) : null;
 }
@@ -64,6 +65,12 @@
             </label>
             <button type="submit" class="sy-button sy-button-primary">@L["Search.Submit"]</button>
         </form>
+        
+        @if (Assistant.IsAvailable)
+        {
+            <partial name="_AssistantForm" model="(string?)null" />
+        }
+
     </div>
 </section>
 

@@ -262,6 +262,15 @@
                         </ul>
                     </div>
 
+                    @if (Model.ReviewSummary is { } summary)
+                    {
+                        <figure class="sy-review-summary">
+                            <figcaption>@L["Detail.ReviewSummary"]</figcaption>
+                            <blockquote>@summary</blockquote>
+                            <p class="sy-map-note">@L["Detail.ReviewSummaryNote"]</p>
+                        </figure>
+                    }
+
                     <ul class="sy-review-list">
                         @foreach (var review in reviews.Latest)
                         {

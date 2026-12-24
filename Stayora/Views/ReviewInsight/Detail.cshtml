@@ -1,0 +1,111 @@
+﻿@using Stayora.Dtos.ReviewDtos
+@using Stayora.Models.Admin
+@using Stayora.Services
+@model ReviewInsightDetail
+@inject Stayora.Services.Abstract.IAiTextService Ai
+@{
+    ViewData["Title"] = Model.Title.ToString();
+    ViewData["Subtitle"] = L["Nav.ReviewInsights"].Value;
+    Layout = "_AdminLayout";
+
+    var insight = Model.Insight;
+    var status = InsightDisplay.Status(Model.Status);
+    var returnUrl = $"{Context.Request.Path}";
+}
+
+@section PageActions {
+    @if (Ai.IsAvailable && Model.Reviews.Count > 0)
+    {
+        <form asp-action="Analyze" asp-route-id="@Model.HouseId" method="post" class="d-inline">
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <button type="submit" class="btn btn-primary">@L[insight is null ? "ReviewInsight.Analyze" : "ReviewInsight.Reanalyze"]</button>
+        </form>
+    }
+    @if (insight is not null)
+    {
+        <form asp-action="Delete" asp-route-id="@Model.HouseId" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-danger">@L["ReviewInsight.Delete"]</button>
+        </form>
+    }
+}
+
+<div class="row g-4">
+    <div class="col-xl-5">
+        <div class="card mb-4">
+            <div class="card-body p-4">
+                <p class="mb-2"><span class="st-badge @status.CssClass">@L[status.LabelKey]</span></p>
+                @if (insight is not null)
+                {
+                    <p class="small text-body-secondary mb-0">@ReviewDisplay.Date(insight.GeneratedAt) · @L["ReviewInsight.ModelUsed", insight.Model] · @L.Plural("ReviewInsight.ReviewCount", insight.ReviewCount)</p>
+                }
+                @if (Model.Status == InsightStatus.Outdated)
+                {
+                    <p class="small text-warning-emphasis mt-2 mb-0">@L["ReviewInsight.OutdatedHint"]</p>
+                }
+                <p class="small text-body-secondary mt-2 mb-0">@L["ReviewInsight.PublicHint", ReviewInsightRules.MinReviewsForPublicSummary]</p>
+            </div>
+        </div>
+
+        @if (insight is not null)
+        {
+            <div class="card mb-4">
+                <div class="card-header bg-transparent py-3 px-4"><h2 class="h6 mb-0">@L["ReviewInsight.Summary"]</h2></div>
+                <div class="card-body p-4">
+                    <dl class="st-detail-list mb-0">
+                        <dt>TR</dt>
+                        <dd lang="tr">@insight.Summary.Tr</dd>
+                        <dt>EN</dt>
+                        <dd lang="en">@insight.Summary.Get("en")</dd>
+                        <dt>IT</dt>
+                        <dd lang="it">@insight.Summary.Get("it")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-transparent py-3 px-4"><h2 class="h6 mb-0">@L["ReviewInsight.Topics"]</h2></div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var topic in insight.Topics)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-4">
+                            <span>@L[$"ReviewInsight.Topic.{topic.Topic}"] <small class="text-body-secondary">· @L.Plural("ReviewInsight.Mentions", topic.Mentions)</small></span>
+                            <span class="st-badge @InsightDisplay.SentimentClass(topic.Sentiment)">@L[$"ReviewInsight.Sentiment.{topic.Sentiment}"]</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+
+    <div class="col-xl-7">
+        <div class="card">
+            <div class="card-header bg-transparent py-3 px-4"><h2 class="h6 mb-0">@L["ReviewInsight.ReviewList"]</h2></div>
+            @if (Model.Reviews.Count == 0)
+            {
+                <div class="st-empty"><p class="mb-0 text-body-secondary">@L["ReviewInsight.NoReviews"]</p></div>
+            }
+            else
+            {
+                <ul class="list-unstyled mb-0">
+                    @foreach (var review in Model.Reviews)
+                    {
+                        <li class="st-review">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                <span class="small fw-semibold">@review.Rating/5 · @ReviewDisplay.Date(review.CreatedDate)</span>
+                                @if (review.Sentiment is { } sentiment)
+                                {
+                                    <span class="st-badge @InsightDisplay.SentimentClass(sentiment)">@L[$"ReviewInsight.Sentiment.{sentiment}"]</span>
+                                }
+                                else if (insight is not null)
+                                {
+                                    <span class="st-badge st-badge-passive">@L["ReviewInsight.Unclassified"]</span>
+                                }
+                            </div>
+                            <p class="st-review-text mb-0">@review.Comment</p>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>
