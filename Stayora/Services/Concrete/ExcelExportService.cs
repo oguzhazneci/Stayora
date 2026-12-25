@@ -23,7 +23,7 @@ public class ExcelExportService(IStringLocalizer<SharedResource> localizer) : IE
 
         WriteTable(workbook.AddWorksheet(localizer["Export.ReservationsSheet"]), reservations,
         [
-            new("Export.Reference", 14, x => ReservationReference.For(x.ReservationId)),
+            new("Export.Reference", 18, x => ReservationReference.For(x.ReservationId)),
             new("Reservation.House", 36, x => x.HouseTitle?.ToString() ?? unknownHouse),
             new("Reservation.Customer", 24, x => x.CustomerName ?? unknownCustomer),
             new("Reservation.CheckIn", 13, x => x.CheckInDate, DateFormat()),

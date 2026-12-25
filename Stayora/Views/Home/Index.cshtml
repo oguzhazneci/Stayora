@@ -131,14 +131,12 @@
                             <p class="sy-ai-note">@L["Review.TranslatedByAi"]</p>
                         }
                         <figcaption class="sy-quote-by">
-                            <strong>@(review.DisplayName ?? L["Common.UnknownCustomer"].Value)</strong>@if (!string.IsNullOrEmpty(review.CustomerCountry)) {
-                            <span>, @Countries.Name(L, review.CustomerCountry)</span>
-                        }
-                        @if (review.HouseTitle is not null)
-                        {
-                            <span class="d-block">@review.HouseTitle</span>
-                        }
-                    </figcaption>
+                            <strong>@(review.DisplayName ?? L["Common.UnknownCustomer"].Value)</strong>@if (!string.IsNullOrEmpty(review.CustomerCountry)) {<span>, @Countries.Name(L, review.CustomerCountry)</span>}
+                            @if (review.HouseTitle is not null)
+                            {
+                                <span class="d-block">@review.HouseTitle</span>
+                            }
+                        </figcaption>
                 </figure>
             }
         </div>

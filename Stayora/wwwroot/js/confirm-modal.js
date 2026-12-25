@@ -8,7 +8,8 @@
 
     document.addEventListener('click', event => {
         const trigger = event.target.closest('button[data-confirm]');
-        if (!trigger) return;
+        // An empty data-confirm means no question is needed; the form submits normally.
+        if (!trigger || !trigger.dataset.confirm?.trim()) return;
 
         event.preventDefault();
         pendingForm = trigger.form;
