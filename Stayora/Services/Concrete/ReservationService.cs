@@ -16,13 +16,17 @@ public class ReservationService : IReservationService
     private readonly IMongoCollection<House> _houseCollection;
     private readonly IMongoCollection<AppUser> _customerCollection;
     private readonly string _reviewCollectionName;
+    private readonly string _districtCollectionName;
+    private readonly IReservationNotifier _notifier;
 
-    public ReservationService(IMongoDatabase database, IOptions<MongoDbSettings> settings)
+    public ReservationService(IMongoDatabase database, IOptions<MongoDbSettings> settings, IReservationNotifier notifier)
     {
+        _notifier = notifier;
         _reservationCollection = database.GetCollection<Reservation>(settings.Value.ReservationCollectionName);
         _houseCollection = database.GetCollection<House>(settings.Value.HouseCollectionName);
         _customerCollection = database.GetCollection<AppUser>(settings.Value.AppUserCollectionName);
         _reviewCollectionName = settings.Value.ReviewCollectionName;
+        _districtCollectionName = settings.Value.DistrictCollectionName;
     }
 
     public async Task<List<ReservationListItemDto>> GetReservationListAsync(ReservationListQuery query)
@@ -55,6 +59,18 @@ public class ReservationService : IReservationService
     {
         if (!ObjectId.TryParse(id, out _)) return null;
         return (await QueryAsync(Builders<Reservation>.Filter.Eq(x => x.ReservationId, id))).FirstOrDefault();
+    }
+
+    public async Task<ReservationDocumentDto?> GetDocumentAsync(string id)
+    {
+        if (!ObjectId.TryParse(id, out _)) return null;
+
+        var houseLookup = $"{{ $lookup: {{ from: '{_houseCollection.CollectionNamespace.CollectionName}', localField: 'HouseId', foreignField: '_id', as: 'House' }} }}";
+        var districtLookup = $"{{ $lookup: {{ from: '{_districtCollectionName}', localField: 'House.DistrictId', foreignField: '_id', as: 'District' }} }}";
+        var customerLookup = $"{{ $lookup: {{ from: '{_customerCollection.CollectionNamespace.CollectionName}', localField: 'AppUserId', foreignField: '_id', as: 'Customer' }} }}";
+        const string project = "{ $project: { CheckInDate: 1, CheckOutDate: 1, GuestCount: 1, PricePerNight: 1, TotalPrice: 1, Status: 1, PaymentStatus: 1, CreatedDate: 1, Language: 1, HouseTitle: { $first: '$House.Title' }, HouseAddress: { $first: '$House.Address' }, DistrictName: { $first: '$District.DistrictName' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' }, CustomerEmail: { $first: '$Customer.Email' }, CustomerCountry: { $first: '$Customer.Country' } } }";
+
+        return await _reservationCollection.Aggregate().Match(x => x.ReservationId == id).AppendStage<BsonDocument>(houseLookup).AppendStage<BsonDocument>(districtLookup).AppendStage<BsonDocument>(customerLookup).AppendStage<ReservationDocumentDto>(project).FirstOrDefaultAsync();
     }
 
     public async Task<long> CountAwaitingCompletionAsync()
@@ -93,7 +109,7 @@ public class ReservationService : IReservationService
 
         // The nightly price is copied onto the reservation so later price changes do not alter it.
         var price = house!.PricePerNight;
-        var reservation = new Reservation { HouseId = house.HouseId!, AppUserId = customer!.AppUserId!, CheckInDate = ToUtc(checkIn), CheckOutDate = ToUtc(checkOut), GuestCount = dto.GuestCount!.Value, PricePerNight = price, TotalPrice = price * nights, Status = ReservationStatus.Pending, PaymentStatus = ReservationRules.PaymentFor(ReservationStatus.Pending, PaymentStatus.Unpaid), CreatedDate = DateTime.UtcNow, Note = string.IsNullOrWhiteSpace(dto.Note) ? null : dto.Note.Trim() };
+        var reservation = new Reservation { HouseId = house.HouseId!, AppUserId = customer!.AppUserId!, CheckInDate = ToUtc(checkIn), CheckOutDate = ToUtc(checkOut), GuestCount = dto.GuestCount!.Value, PricePerNight = price, TotalPrice = price * nights, Status = ReservationStatus.Pending, PaymentStatus = ReservationRules.PaymentFor(ReservationStatus.Pending, PaymentStatus.Unpaid), CreatedDate = DateTime.UtcNow, Note = string.IsNullOrWhiteSpace(dto.Note) ? null : dto.Note.Trim(), Language = dto.Language };
         await _reservationCollection.InsertOneAsync(reservation);
         return new CreateReservationResult(reservation.ReservationId, []);
     }
@@ -111,7 +127,11 @@ public class ReservationService : IReservationService
 
         // The status we validated against is part of the filter: if it changed in the meantime, nothing is updated.
         var result = await _reservationCollection.UpdateOneAsync(x => x.ReservationId == id && x.Status == reservation.Status, update);
-        return result.ModifiedCount > 0 ? StatusChangeOutcome.Changed : StatusChangeOutcome.Conflict;
+        if (result.ModifiedCount == 0) return StatusChangeOutcome.Conflict;
+
+        if (target == ReservationStatus.Confirmed) _notifier.Notify(ReservationEmail.Confirmed, id);
+        else if (target == ReservationStatus.Cancelled) _notifier.Notify(ReservationEmail.Cancelled, id);
+        return StatusChangeOutcome.Changed;
     }
 
     private async Task<List<ReservationListItemDto>> QueryAsync(FilterDefinition<Reservation> filter)

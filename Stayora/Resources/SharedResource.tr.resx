@@ -816,4 +816,48 @@
 	<data name="ReviewInsight.AnalyzePending" xml:space="preserve"><value>Bekleyenleri analiz et ({0})</value></data>
 	<data name="ReviewInsight.BulkAnalyzed" xml:space="preserve"><value>{0} konaklama analiz edildi. Bekleyen: {1}.</value></data>
 	<data name="ReviewInsight.BulkHint" xml:space="preserve"><value>Tek seferde en fazla {0} konaklama analiz edilir. Bir hata olursa işlem durur, kalanlar bir sonraki denemeye kalır.</value></data>
+	<data name="Export.Excel" xml:space="preserve"><value>Excel'e aktar</value></data>
+	<data name="Export.ReservationsSheet" xml:space="preserve"><value>Rezervasyonlar</value></data>
+	<data name="Export.SummarySheet" xml:space="preserve"><value>Aylık özet</value></data>
+	<data name="Export.CustomersSheet" xml:space="preserve"><value>Müşteriler</value></data>
+	<data name="Export.Reference" xml:space="preserve"><value>Rezervasyon no</value></data>
+	<data name="Export.Nights" xml:space="preserve"><value>Gece</value></data>
+	<data name="Export.Payment" xml:space="preserve"><value>Ödeme</value></data>
+	<data name="Export.Note" xml:space="preserve"><value>Not</value></data>
+	<data name="Export.Month" xml:space="preserve"><value>Ay (çıkışa göre)</value></data>
+	<data name="Export.CompletedStays" xml:space="preserve"><value>Tamamlanan konaklama</value></data>
+	<data name="Export.SoldNights" xml:space="preserve"><value>Satılan gece</value></data>
+	<data name="Export.Revenue" xml:space="preserve"><value>Gelir (tamamlanan)</value></data>
+	<data name="Export.ExpectedRevenue" xml:space="preserve"><value>Beklenen gelir (onaylı)</value></data>
+	<data name="Export.Cancelled" xml:space="preserve"><value>İptal</value></data>
+	<data name="Export.Total" xml:space="preserve"><value>Toplam</value></data>
+	<data name="Export.PdfLabel" xml:space="preserve"><value>{0} rezervasyon belgesini indir (PDF)</value></data>
+	<data name="Pdf.Title" xml:space="preserve"><value>Rezervasyon belgesi</value></data>
+	<data name="Pdf.IssuedOn" xml:space="preserve"><value>Düzenlenme: {0}</value></data>
+	<data name="Pdf.Guest" xml:space="preserve"><value>Misafir</value></data>
+	<data name="Pdf.Stay" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Pdf.Footer" xml:space="preserve"><value>Stayora · Milano — Bu belge {0} tarihinde otomatik olarak oluşturuldu.</value></data>
+	<data name="Pdf.PendingNote" xml:space="preserve"><value>Talep henüz onaylanmadı; bu belge yalnızca bilgi amaçlıdır.</value></data>
+	<data name="Pdf.CancelledNote" xml:space="preserve"><value>Bu rezervasyon iptal edildi.</value></data>
+	<data name="Booking.Reference" xml:space="preserve"><value>Rezervasyon no</value></data>
+	<data name="Email.Greeting" xml:space="preserve"><value>Merhaba {0},</value></data>
+	<data name="Email.AdminGreeting" xml:space="preserve"><value>Merhaba,</value></data>
+	<data name="Email.Signature" xml:space="preserve"><value>Stayora ekibi</value></data>
+	<data name="Email.Footer" xml:space="preserve"><value>Bu e-posta Stayora rezervasyon sistemi tarafından otomatik olarak gönderildi.</value></data>
+	<data name="Email.RequestReceived.Subject" xml:space="preserve"><value>Rezervasyon talebiniz alındı ({0})</value></data>
+	<data name="Email.RequestReceived.Body" xml:space="preserve"><value>Talebiniz bize ulaştı. Müsaitliği kontrol edip en kısa sürede size dönüş yapacağız. Bu aşamada sizden herhangi bir ödeme alınmadı.</value></data>
+	<data name="Email.AdminNewRequest.Subject" xml:space="preserve"><value>Yeni rezervasyon talebi: {1} ({0})</value></data>
+	<data name="Email.AdminNewRequest.Body" xml:space="preserve"><value>{0} adlı misafirden {1} için yeni bir talep geldi. Yönetim panelindeki Rezervasyonlar sayfasından onaylayabilir ya da iptal edebilirsiniz.</value></data>
+	<data name="Email.Confirmed.Subject" xml:space="preserve"><value>Rezervasyonunuz onaylandı ({0})</value></data>
+	<data name="Email.Confirmed.Body" xml:space="preserve"><value>Konaklamanız onaylandı. Rezervasyon belgeniz bu e-postanın ekinde PDF olarak yer alıyor. Milano'da görüşmek üzere!</value></data>
+	<data name="Email.Cancelled.Subject" xml:space="preserve"><value>Rezervasyonunuz iptal edildi ({0})</value></data>
+	<data name="Email.Cancelled.Body" xml:space="preserve"><value>Aşağıdaki rezervasyon iptal edildi. Bunun bir hata olduğunu düşünüyorsanız bu e-postayı yanıtlayarak bize yazabilirsiniz.</value></data>
+	<data name="Translation.Fill" xml:space="preserve"><value>Boş çevirileri yapay zekâyla doldur</value></data>
+	<data name="Translation.Working" xml:space="preserve"><value>Çevriliyor…</value></data>
+	<data name="Translation.Filled" xml:space="preserve"><value>{0} alan dolduruldu. Kaydetmeden önce kontrol edin.</value></data>
+	<data name="Translation.NothingToFill" xml:space="preserve"><value>Doldurulacak boş çeviri yok: Türkçe metni yazın ya da İngilizce/İtalyanca alanlardan birini boşaltın.</value></data>
+	<data name="Review.TranslatedByAi" xml:space="preserve"><value>Yapay zekâ ile çevrildi</value></data>
+	<data name="Review.TranslatePending" xml:space="preserve"><value>Yorumları çevir</value></data>
+	<data name="Review.TranslatePendingHint" xml:space="preserve"><value>Yayındaki, henüz çevrilmemiş yorumlar Türkçe, İngilizce ve İtalyancaya çevrilir; tek seferde en fazla {0} yorum.</value></data>
+	<data name="Review.TranslatedBulk" xml:space="preserve"><value>{0} yorum çevrildi. Çevrilmeyi bekleyen: {1}.</value></data>
 </root>

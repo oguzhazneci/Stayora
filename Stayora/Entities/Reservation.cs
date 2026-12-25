@@ -28,4 +28,8 @@ public class Reservation
 
     [BsonIgnoreIfNull]
     public string? Note { get; set; }
+
+    // The language the visitor booked in; e-mails to the guest use it.
+    [BsonIgnoreIfNull]
+    public string? Language { get; set; }
 }

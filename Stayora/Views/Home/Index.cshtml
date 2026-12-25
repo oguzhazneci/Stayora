@@ -125,7 +125,11 @@
                     <figure class="sy-quote">
                         <p class="sy-stars" aria-hidden="true">@(new string('★', review.Rating))</p>
                         <p class="visually-hidden">@L[review.Rating == 1 ? "Stay.RatingLabel.One" : "Stay.RatingLabel.Other", review.Rating, 1]</p>
-                        <blockquote class="sy-quote-text">@review.Comment</blockquote>
+                        <blockquote class="sy-quote-text">@review.DisplayComment</blockquote>
+                        @if (review.IsTranslated)
+                        {
+                            <p class="sy-ai-note">@L["Review.TranslatedByAi"]</p>
+                        }
                         <figcaption class="sy-quote-by">
                             <strong>@(review.DisplayName ?? L["Common.UnknownCustomer"].Value)</strong>@if (!string.IsNullOrEmpty(review.CustomerCountry)) {
                             <span>, @Countries.Name(L, review.CustomerCountry)</span>

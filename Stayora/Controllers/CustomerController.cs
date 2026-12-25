@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Stayora.Dtos.CustomerDtos;
+using Stayora.Infrastructure;
 using Stayora.Localization;
 using Stayora.Models.Admin;
 using Stayora.Services.Abstract;
@@ -8,11 +9,18 @@ using Stayora.Settings;
 
 namespace Stayora.Controllers;
 
-public class CustomerController(ICustomerService customerService, IOptions<CustomerSegmentSettings> segmentOptions) : AdminBaseController
+public class CustomerController(ICustomerService customerService, IOptions<CustomerSegmentSettings> segmentOptions, IExcelExportService excelExportService) : AdminBaseController
 {
     public async Task<IActionResult> CustomerList([FromQuery] CustomerListQuery query)
     {
         return View(new CustomerListViewModel(query, await customerService.GetCustomerListAsync(query), segmentOptions.Value));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ExportExcel([FromQuery] CustomerListQuery query)
+    {
+        var workbook = excelExportService.CreateCustomerWorkbook((await customerService.GetCustomerListAsync(query)).Customers);
+        return File(workbook, ExcelContentType, $"stayora-customers-{MilanTime.Today:yyyyMMdd}.xlsx");
     }
 
     [HttpGet]
@@ -35,7 +43,7 @@ public class CustomerController(ICustomerService customerService, IOptions<Custo
         await ValidateAsync(createCustomerDto);
         if (!ModelState.IsValid) return View(createCustomerDto);
 
-        await customerService.CreateCustomerAsync(createCustomerDto);
+        if (await customerService.CreateCustomerAsync(createCustomerDto) == CustomerSaveResult.EmailTaken) return EmailTaken(createCustomerDto);
         Success("Customer.Created", createCustomerDto.FullName);
         return RedirectToAction(nameof(CustomerList));
     }
@@ -57,8 +65,9 @@ public class CustomerController(ICustomerService customerService, IOptions<Custo
         await ValidateAsync(updateCustomerDto, updateCustomerDto.CustomerId);
         if (!ModelState.IsValid) return View(updateCustomerDto);
 
-        var updated = await customerService.UpdateCustomerAsync(updateCustomerDto);
-        Notify(updated, "Customer.Updated", "Customer.NotFound", updateCustomerDto.FullName);
+        var result = await customerService.UpdateCustomerAsync(updateCustomerDto);
+        if (result == CustomerSaveResult.EmailTaken) return EmailTaken(updateCustomerDto);
+        Notify(result == CustomerSaveResult.Saved, "Customer.Updated", "Customer.NotFound", updateCustomerDto.FullName);
         return RedirectToAction(nameof(CustomerList));
     }
 
@@ -77,6 +86,12 @@ public class CustomerController(ICustomerService customerService, IOptions<Custo
         var changed = await customerService.SetActiveAsync(id, isActive);
         Notify(changed, isActive ? "Common.Activated" : "Common.Deactivated", "Customer.NotFound");
         return RedirectToLocal(returnUrl, nameof(CustomerList));
+    }
+
+    private ViewResult EmailTaken(CreateCustomerDto dto)
+    {
+        ModelState.AddModelError(nameof(dto.Email), Localizer["Customer.EmailTaken"]);
+        return View(dto);
     }
 
     private async Task ValidateAsync(CreateCustomerDto dto, string? customerId = null)

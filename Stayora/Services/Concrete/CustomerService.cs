@@ -6,6 +6,7 @@ using MongoDB.Driver;
 using Stayora.Dtos;
 using Stayora.Dtos.CustomerDtos;
 using Stayora.Entities;
+using Stayora.Infrastructure;
 using Stayora.Localization;
 using Stayora.Services.Abstract;
 using Stayora.Settings;
@@ -88,21 +89,37 @@ public class CustomerService : ICustomerService
         return await _customerCollection.Find(filter).AnyAsync();
     }
 
-    public async Task CreateCustomerAsync(CreateCustomerDto dto)
+    // EmailExistsAsync runs before saving; the unique index catches a duplicate that slips in between the check and the write.
+    public async Task<CustomerSaveResult> CreateCustomerAsync(CreateCustomerDto dto)
     {
-        await _customerCollection.InsertOneAsync(_mapper.Map<AppUser>(dto));
+        try
+        {
+            await _customerCollection.InsertOneAsync(_mapper.Map<AppUser>(dto));
+            return CustomerSaveResult.Saved;
+        }
+        catch (MongoWriteException e) when (e.IsDuplicateKey())
+        {
+            return CustomerSaveResult.EmailTaken;
+        }
     }
 
-    public async Task<bool> UpdateCustomerAsync(UpdateCustomerDto dto)
+    public async Task<CustomerSaveResult> UpdateCustomerAsync(UpdateCustomerDto dto)
     {
-        if (!ObjectId.TryParse(dto.CustomerId, out _)) return false;
+        if (!ObjectId.TryParse(dto.CustomerId, out _)) return CustomerSaveResult.NotFound;
 
         var existing = await _customerCollection.Find(x => x.AppUserId == dto.CustomerId).FirstOrDefaultAsync();
-        if (existing is null) return false;
+        if (existing is null) return CustomerSaveResult.NotFound;
 
         _mapper.Map(dto, existing);
-        var result = await _customerCollection.ReplaceOneAsync(x => x.AppUserId == existing.AppUserId, existing);
-        return result.MatchedCount > 0;
+        try
+        {
+            var result = await _customerCollection.ReplaceOneAsync(x => x.AppUserId == existing.AppUserId, existing);
+            return result.MatchedCount > 0 ? CustomerSaveResult.Saved : CustomerSaveResult.NotFound;
+        }
+        catch (MongoWriteException e) when (e.IsDuplicateKey())
+        {
+            return CustomerSaveResult.EmailTaken;
+        }
     }
 
     public async Task<DeletionResult> DeleteCustomerAsync(string id)

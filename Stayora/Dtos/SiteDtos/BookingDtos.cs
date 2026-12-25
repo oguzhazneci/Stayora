@@ -5,7 +5,7 @@ namespace Stayora.Dtos.SiteDtos;
 
 public record BookingSummaryDto(string HouseId, LocalizedText Title, LocalizedText? DistrictName, string? ImageUrl, decimal PricePerNight, int GuestCapacity, int Guests, StayQuoteDto? Quote);
 
-public record BookingConfirmation(string HouseTitle, DateOnly CheckIn, DateOnly CheckOut, int Guests, int Nights, decimal Total);
+public record BookingConfirmation(string Reference, string HouseTitle, DateOnly CheckIn, DateOnly CheckOut, int Guests, int Nights, decimal Total);
 
 public class BookingRequestDto
 {

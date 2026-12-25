@@ -10,6 +10,8 @@ namespace Stayora.Controllers;
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public abstract class AdminBaseController : Controller
 {
+    protected const string ExcelContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
     private IStringLocalizer<SharedResource>? _localizer;
 
     protected IStringLocalizer<SharedResource> Localizer => _localizer ??= HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
@@ -23,7 +25,6 @@ public abstract class AdminBaseController : Controller
         if (succeeded) Success(successKey, args);
         else Error(errorKey, args);
     }
-
 
     protected void AddViolations(IEnumerable<RuleViolation> violations)
     {

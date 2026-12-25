@@ -21,4 +21,7 @@ public class Review
 
     [BsonRepresentation(BsonType.String)]
     public ReviewStatus Status { get; set; } = ReviewStatus.Pending;
+
+    [BsonIgnoreIfNull]
+    public LocalizedText? Translation { get; set; }
 }

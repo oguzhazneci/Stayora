@@ -11,6 +11,7 @@
     @if (Model is not null)
     {
         <dl class="sy-pricing sy-confirmation">
+            <div><dt>@L["Booking.Reference"]</dt><dd>@Model.Reference</dd></div>
             <div><dt>@L["Booking.Stay"]</dt><dd>@Model.HouseTitle</dd></div>
             <div><dt>@L["Reservation.Dates"]</dt><dd>@Model.CheckIn.ToString("d MMM") – @Model.CheckOut.ToString("d MMM yyyy")</dd></div>
             <div><dt>@L["Search.Guests"]</dt><dd>@L.Plural("Stay.Guests", Model.Guests)</dd></div>

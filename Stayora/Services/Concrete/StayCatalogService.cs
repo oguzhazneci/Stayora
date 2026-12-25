@@ -262,8 +262,7 @@ public class StayCatalogService : IStayCatalogService
         // "Published" here must match ReviewService.PublishedFilter: approved and visible.
         var published = builder.Eq(x => x.HouseId, houseId) & builder.Eq(x => x.Status, ReviewStatus.Approved) & builder.Eq(x => x.IsActive, true);
         var customerLookup = $"{{ $lookup: {{ from: '{_customerCollectionName}', localField: 'AppUserId', foreignField: '_id', as: 'Customer' }} }}";
-        const string project = "{ $project: { _id: 0, Comment: 1, Rating: 1, CreatedDate: 1, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' } } }";
-
+        const string project = "{ $project: { _id: 0, Comment: 1, Translation: 1, Rating: 1, CreatedDate: 1, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' } } }";
         var countsTask = _reviewCollection.Aggregate().Match(published).Group(x => x.Rating, g => new { Rating = g.Key, Count = g.Count() }).ToListAsync();
         var latestTask = _reviewCollection.Aggregate().Match(published).SortByDescending(x => x.CreatedDate).Limit(StayReviewsDto.LatestCount).AppendStage<BsonDocument>(customerLookup).AppendStage<StayReviewDto>(project).ToListAsync();
         await Task.WhenAll(countsTask, latestTask);
@@ -327,8 +326,7 @@ public class StayCatalogService : IStayCatalogService
     {
         var houseLookup = $"{{ $lookup: {{ from: '{_houseCollection.CollectionNamespace.CollectionName}', localField: 'HouseId', foreignField: '_id', as: 'House' }} }}";
         var customerLookup = $"{{ $lookup: {{ from: '{_customerCollectionName}', localField: 'AppUserId', foreignField: '_id', as: 'Customer' }} }}";
-        const string project = "{ $project: { Comment: 1, Rating: 1, HouseTitle: { $first: '$House.Title' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' }, CustomerCountry: { $first: '$Customer.Country' } } }";
-
+        const string project = "{ $project: { Comment: 1, Translation: 1, Rating: 1, HouseTitle: { $first: '$House.Title' }, CustomerFirstName: { $first: '$Customer.FirstName' }, CustomerLastName: { $first: '$Customer.LastName' }, CustomerCountry: { $first: '$Customer.Country' } } }";
         return await _reviewCollection.Aggregate().Match(x => x.IsActive && x.Status == ReviewStatus.Approved && x.Rating >= RatingSummary.PositiveMinRating).SortByDescending(x => x.CreatedDate).Limit(count).AppendStage<BsonDocument>(houseLookup).AppendStage<BsonDocument>(customerLookup).AppendStage<ReviewQuoteDto>(project).ToListAsync();
     }
 

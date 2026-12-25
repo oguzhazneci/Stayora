@@ -5,10 +5,11 @@ using Stayora.Entities;
 using Stayora.Models.Admin;
 using Stayora.Services;
 using Stayora.Services.Abstract;
+using Stayora.Services.Concrete;
 
 namespace Stayora.Controllers;
 
-public class ReviewController(IReviewService reviewService, IHouseService houseService, IReservationService reservationService) : AdminBaseController
+public class ReviewController(IReviewService reviewService, IHouseService houseService, IReservationService reservationService, IReviewTranslationService translationService) : AdminBaseController
 {
     public async Task<IActionResult> ReviewList([FromQuery] ReviewListQuery query)
     {
@@ -54,6 +55,16 @@ public class ReviewController(IReviewService reviewService, IHouseService houseS
 
         ViewData["Reservation"] = reservation;
         return View(createReviewDto);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> TranslatePending()
+    {
+        var result = await translationService.TranslatePendingAsync(ReviewTranslationService.BatchSize, HttpContext.RequestAborted);
+        if (result.Translated > 0 || result.Failure is null) Success("Review.TranslatedBulk", result.Translated, result.Remaining);
+        if (result.Failure is { } failure) Error($"Ai.Failure.{failure}");
+        return RedirectToAction(nameof(ReviewList));
     }
 
     [HttpPost]

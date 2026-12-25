@@ -15,6 +15,7 @@
 }
 
 @section PageActions {
+    <a class="btn btn-outline-primary" href="@Url.Action("ExportExcel")@Context.Request.QueryString">@L["Export.Excel"]</a>
     <a class="btn btn-primary" asp-action="CreateReservation">@L["Reservation.New"]</a>
 }
 
@@ -135,6 +136,7 @@
                                 }
                             </td>
                             <td class="pe-4 text-end text-nowrap">
+                                <a class="btn btn-sm btn-light" asp-action="Pdf" asp-route-id="@item.ReservationId" aria-label="@L["Export.PdfLabel", ReservationReference.For(item.ReservationId)]" title="@L["Export.PdfLabel", ReservationReference.For(item.ReservationId)]">PDF</a>
                                 @foreach (var next in ReservationRules.NextStatuses(item.Status))
                                 {
                                     if (next == ReservationStatus.Completed && !awaitsCompletion) continue;

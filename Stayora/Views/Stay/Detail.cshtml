@@ -277,7 +277,11 @@
                             <li>
                                 <p class="sy-review-head"><strong>@(review.DisplayName ?? L["Detail.FormerGuest"].Value)</strong> <span>@review.CreatedDate.ToString("MMMM yyyy")</span></p>
                                 <p class="sy-review-stars"><span aria-hidden="true">@Stars(review.Rating)</span><span class="visually-hidden">@L["Detail.OutOfFive", review.Rating]</span></p>
-                                <p class="sy-description">@review.Comment</p>
+                                <p class="sy-description">@review.DisplayComment</p>
+                                @if (review.IsTranslated)
+                                {
+                                    <p class="sy-ai-note">@L["Review.TranslatedByAi"]</p>
+                                }
                             </li>
                         }
                     </ul>

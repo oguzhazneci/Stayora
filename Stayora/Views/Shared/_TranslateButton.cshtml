@@ -1,0 +1,10 @@
+﻿@using Microsoft.Extensions.Options
+@using Stayora.Settings
+@inject IOptions<GeminiSettings> GeminiOptions
+@if (GeminiOptions.Value.IsConfigured)
+{
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <button type="button" class="btn btn-sm btn-outline-primary" data-translate-url="@Url.Action("Translate", "Ai")" data-msg-working="@L["Translation.Working"]" data-msg-done="@L["Translation.Filled"]" data-msg-nothing="@L["Translation.NothingToFill"]" data-msg-error="@L["Ai.Failure.Unavailable"]">@L["Translation.Fill"]</button>
+        <span class="small text-body-secondary" data-translate-status role="status" aria-live="polite"></span>
+    </div>
+}

@@ -530,6 +530,12 @@ main {
     line-height: 1.45;
 }
 
+.sy-ai-note {
+    margin: -.75rem 0 1rem;
+    font-size: .8125rem;
+    color: var(--sy-muted);
+}
+
 .sy-quote-by {
     color: var(--sy-muted);
 }
@@ -1549,6 +1555,7 @@ main {
         color: var(--sy-tram-light);
     }
 
+    .sy-band-naviglio .sy-ai-note,
     .sy-band-naviglio .sy-quote-by,
     .sy-band-naviglio .sy-quote-by strong {
         color: var(--sy-naviglio-text);

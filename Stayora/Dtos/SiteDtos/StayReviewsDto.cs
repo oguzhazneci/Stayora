@@ -1,10 +1,18 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
+using Stayora.Entities;
 
 namespace Stayora.Dtos.SiteDtos;
 
 public class StayReviewDto
 {
     public string Comment { get; init; } = string.Empty;
+    public LocalizedText? Translation { get; init; }
+
+    [BsonIgnore]
+    public string DisplayComment => Translation?.ToString() is { Length: > 0 } text ? text : Comment;
+
+    [BsonIgnore]
+    public bool IsTranslated => DisplayComment != Comment;
     public int Rating { get; init; }
     public DateTime CreatedDate { get; init; }
     public string? CustomerFirstName { get; init; }

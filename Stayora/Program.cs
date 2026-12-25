@@ -22,9 +22,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOptions<MongoDbSettings>().Bind(builder.Configuration.GetSection("MongoDbSettings")).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<CustomerSegmentSettings>().Bind(builder.Configuration.GetSection("CustomerSegments")).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddOptions<GeminiSettings>().Bind(builder.Configuration.GetSection(GeminiSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
+builder.Services.AddOptions<EmailSettings>().Bind(builder.Configuration.GetSection(EmailSettings.SectionName)).ValidateDataAnnotations().ValidateOnStart();
 builder.Services.AddSingleton<IAiTextService, GeminiTextService>();
+builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
+builder.Services.AddSingleton<ReservationNotifier>();
+builder.Services.AddSingleton<IReservationNotifier>(sp => sp.GetRequiredService<ReservationNotifier>());
+builder.Services.AddScoped<ReservationEmailComposer>();
+builder.Services.AddHostedService<ReservationEmailWorker>();
 builder.Services.AddScoped<IStayAssistantService, StayAssistantService>();
 builder.Services.AddScoped<IReviewInsightService, ReviewInsightService>();
+builder.Services.AddScoped<ITranslationService, TranslationService>();
+builder.Services.AddScoped<IReviewTranslationService, ReviewTranslationService>();
+if (builder.Environment.IsDevelopment()) builder.Services.AddHostedService<ReviewTranslationWarmup>();
 builder.Services.AddSingleton<CustomerSegmentRules>();
 builder.Services.AddAutoMapper(cfg => cfg.LicenseKey = builder.Configuration["AutoMapper:LicenseKey"], typeof(Program));
 
@@ -42,8 +51,12 @@ builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IStayCatalogService, StayCatalogService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<IExcelExportService, ExcelExportService>();
+builder.Services.AddScoped<IReservationPdfService, ReservationPdfService>();
+PdfSetup.Configure();
 builder.Services.AddSingleton<IPasswordHasher<Admin>, PasswordHasher<Admin>>();
 builder.Services.AddScoped<DataSeeder>();
+builder.Services.AddSingleton<MongoIndexes>();
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
 {
@@ -98,6 +111,9 @@ if (app.Environment.IsDevelopment())
     using var scope = app.Services.CreateScope();
     await scope.ServiceProvider.GetRequiredService<DataSeeder>().SeedAsync(app.Configuration.GetValue<bool>("Seed:Reset"));
 }
+
+// After seeding, because a reset drops the collections together with their indexes.
+await app.Services.GetRequiredService<MongoIndexes>().EnsureAsync();
 
 if (!app.Environment.IsDevelopment())
 {

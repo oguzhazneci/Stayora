@@ -816,4 +816,48 @@
 	<data name="ReviewInsight.AnalyzePending" xml:space="preserve"><value>Analizza in sospeso ({0})</value></data>
 	<data name="ReviewInsight.BulkAnalyzed" xml:space="preserve"><value>{0} alloggi analizzati. Ancora in sospeso: {1}.</value></data>
 	<data name="ReviewInsight.BulkHint" xml:space="preserve"><value>Vengono analizzati al massimo {0} alloggi per volta. Se una richiesta non riesce, l'operazione si ferma e i restanti attendono la volta successiva.</value></data>
+	<data name="Export.Excel" xml:space="preserve"><value>Esporta in Excel</value></data>
+	<data name="Export.ReservationsSheet" xml:space="preserve"><value>Prenotazioni</value></data>
+	<data name="Export.SummarySheet" xml:space="preserve"><value>Riepilogo mensile</value></data>
+	<data name="Export.CustomersSheet" xml:space="preserve"><value>Clienti</value></data>
+	<data name="Export.Reference" xml:space="preserve"><value>N. prenotazione</value></data>
+	<data name="Export.Nights" xml:space="preserve"><value>Notti</value></data>
+	<data name="Export.Payment" xml:space="preserve"><value>Pagamento</value></data>
+	<data name="Export.Note" xml:space="preserve"><value>Nota</value></data>
+	<data name="Export.Month" xml:space="preserve"><value>Mese (per partenza)</value></data>
+	<data name="Export.CompletedStays" xml:space="preserve"><value>Soggiorni completati</value></data>
+	<data name="Export.SoldNights" xml:space="preserve"><value>Notti vendute</value></data>
+	<data name="Export.Revenue" xml:space="preserve"><value>Ricavi (completati)</value></data>
+	<data name="Export.ExpectedRevenue" xml:space="preserve"><value>Ricavi attesi (confermati)</value></data>
+	<data name="Export.Cancelled" xml:space="preserve"><value>Cancellate</value></data>
+	<data name="Export.Total" xml:space="preserve"><value>Totale</value></data>
+	<data name="Export.PdfLabel" xml:space="preserve"><value>Scarica il documento di prenotazione {0} (PDF)</value></data>
+	<data name="Pdf.Title" xml:space="preserve"><value>Documento di prenotazione</value></data>
+	<data name="Pdf.IssuedOn" xml:space="preserve"><value>Emesso il: {0}</value></data>
+	<data name="Pdf.Guest" xml:space="preserve"><value>Ospite</value></data>
+	<data name="Pdf.Stay" xml:space="preserve"><value>Alloggio</value></data>
+	<data name="Pdf.Footer" xml:space="preserve"><value>Stayora · Milano — Documento generato automaticamente il {0}.</value></data>
+	<data name="Pdf.PendingNote" xml:space="preserve"><value>La richiesta non è ancora confermata; questo documento ha solo valore informativo.</value></data>
+	<data name="Pdf.CancelledNote" xml:space="preserve"><value>Questa prenotazione è stata cancellata.</value></data>
+	<data name="Booking.Reference" xml:space="preserve"><value>N. prenotazione</value></data>
+	<data name="Email.Greeting" xml:space="preserve"><value>Ciao {0},</value></data>
+	<data name="Email.AdminGreeting" xml:space="preserve"><value>Ciao,</value></data>
+	<data name="Email.Signature" xml:space="preserve"><value>Il team di Stayora</value></data>
+	<data name="Email.Footer" xml:space="preserve"><value>Questa e-mail è stata inviata automaticamente dal sistema di prenotazione Stayora.</value></data>
+	<data name="Email.RequestReceived.Subject" xml:space="preserve"><value>Abbiamo ricevuto la tua richiesta di prenotazione ({0})</value></data>
+	<data name="Email.RequestReceived.Body" xml:space="preserve"><value>La tua richiesta ci è arrivata. Verificheremo la disponibilità e ti risponderemo il prima possibile. In questa fase non è stato effettuato alcun pagamento.</value></data>
+	<data name="Email.AdminNewRequest.Subject" xml:space="preserve"><value>Nuova richiesta di prenotazione: {1} ({0})</value></data>
+	<data name="Email.AdminNewRequest.Body" xml:space="preserve"><value>{0} ha inviato una nuova richiesta per {1}. Puoi confermarla o cancellarla nella pagina Prenotazioni del pannello di amministrazione.</value></data>
+	<data name="Email.Confirmed.Subject" xml:space="preserve"><value>La tua prenotazione è confermata ({0})</value></data>
+	<data name="Email.Confirmed.Body" xml:space="preserve"><value>Il tuo soggiorno è confermato. Il documento di prenotazione è allegato a questa e-mail in PDF. Ci vediamo a Milano!</value></data>
+	<data name="Email.Cancelled.Subject" xml:space="preserve"><value>La tua prenotazione è stata cancellata ({0})</value></data>
+	<data name="Email.Cancelled.Body" xml:space="preserve"><value>La prenotazione qui sotto è stata cancellata. Se pensi che si tratti di un errore, puoi rispondere a questa e-mail.</value></data>
+	<data name="Translation.Fill" xml:space="preserve"><value>Compila le traduzioni vuote con l'IA</value></data>
+	<data name="Translation.Working" xml:space="preserve"><value>Traduzione in corso…</value></data>
+	<data name="Translation.Filled" xml:space="preserve"><value>{0} campi compilati. Controllali prima di salvare.</value></data>
+	<data name="Translation.NothingToFill" xml:space="preserve"><value>Nessuna traduzione vuota da compilare: scrivi il testo turco o svuota un campo inglese/italiano.</value></data>
+	<data name="Review.TranslatedByAi" xml:space="preserve"><value>Tradotto con l'IA</value></data>
+	<data name="Review.TranslatePending" xml:space="preserve"><value>Traduci recensioni</value></data>
+	<data name="Review.TranslatePendingHint" xml:space="preserve"><value>Le recensioni pubblicate senza traduzione vengono tradotte in turco, inglese e italiano; al massimo {0} recensioni per volta.</value></data>
+	<data name="Review.TranslatedBulk" xml:space="preserve"><value>{0} recensioni tradotte. In attesa: {1}.</value></data>
 </root>

@@ -2,6 +2,7 @@
 @using Stayora.Entities
 @using Stayora.Models.Admin
 @using Stayora.Services
+@using Stayora.Services.Concrete
 @using Stayora.ViewComponents
 @model ReviewListViewModel
 @{
@@ -18,6 +19,12 @@
         (ReviewFilter.Published, "Review.Filter.Published"),
         (ReviewFilter.Hidden, "Review.Filter.Hidden")
     };
+}
+
+@section PageActions {
+    <form asp-action="TranslatePending" method="post">
+        <button type="submit" class="btn btn-outline-primary" title="@L["Review.TranslatePendingHint", ReviewTranslationService.BatchSize]">@L["Review.TranslatePending"]</button>
+    </form>
 }
 
 @await Component.InvokeAsync(typeof(ReviewStatisticsViewComponent))

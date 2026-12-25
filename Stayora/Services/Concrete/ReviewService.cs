@@ -4,6 +4,7 @@ using MongoDB.Driver;
 using Stayora.Dtos;
 using Stayora.Dtos.ReviewDtos;
 using Stayora.Entities;
+using Stayora.Infrastructure;
 using Stayora.Services.Abstract;
 using Stayora.Settings;
 
@@ -73,8 +74,15 @@ public class ReviewService : IReviewService
         if (!ReviewRules.CanBeReviewed(reservation.Status, hasReview)) return [RuleViolation.Of(string.Empty, "Review.ReservationNotEligible")];
 
         // House and customer come from the reservation, never from the form.
-        await _reviewCollection.InsertOneAsync(new Review { ReservationId = reservation.ReservationId, HouseId = reservation.HouseId, AppUserId = reservation.AppUserId, Rating = dto.Rating!.Value, Comment = dto.Comment!.Trim(), Status = ReviewStatus.Pending, IsActive = true, CreatedDate = DateTime.UtcNow });
-        return [];
+        try
+        {
+            await _reviewCollection.InsertOneAsync(new Review { ReservationId = reservation.ReservationId, HouseId = reservation.HouseId, AppUserId = reservation.AppUserId, Rating = dto.Rating!.Value, Comment = dto.Comment!.Trim(), Status = ReviewStatus.Pending, IsActive = true, CreatedDate = DateTime.UtcNow });
+            return [];
+        }
+        catch (MongoWriteException e) when (e.IsDuplicateKey())
+        {
+            return [RuleViolation.Of(string.Empty, "Review.ReservationNotEligible")];
+        }
     }
 
     public async Task<ModerationOutcome> ChangeStatusAsync(string id, ReviewStatus target)

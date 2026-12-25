@@ -11,6 +11,13 @@ public class ReviewQuoteDto
     public string ReviewId { get; set; } = string.Empty;
 
     public string Comment { get; set; } = string.Empty;
+    public LocalizedText? Translation { get; set; }
+
+    [BsonIgnore]
+    public string DisplayComment => Translation?.ToString() is { Length: > 0 } text ? text : Comment;
+
+    [BsonIgnore]
+    public bool IsTranslated => DisplayComment != Comment;
     public int Rating { get; set; }
     public LocalizedText? HouseTitle { get; set; }
     public string? CustomerFirstName { get; set; }

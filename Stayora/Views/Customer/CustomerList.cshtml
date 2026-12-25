@@ -14,6 +14,7 @@
 }
 
 @section PageActions {
+    <a class="btn btn-outline-primary" href="@Url.Action("ExportExcel")@Context.Request.QueryString">@L["Export.Excel"]</a>
     <a class="btn btn-primary" asp-action="CreateCustomer">@L["Customer.New"]</a>
 }
 

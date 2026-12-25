@@ -418,5 +418,355 @@
     "comment": "Bina ve daire çok güzel. Isıtma ilk gece çalışmadı ama ertesi sabah hemen tamir edildi.",
     "daysAfterCheckout": 1,
     "status": "Pending"
+  },
+  {
+    "reservation": "r245",
+    "rating": 1,
+    "comment": "Rezervasyondan iki gün önce iletişim kurmak çok zor oldu, girişte daire hazır değildi. Hayal kırıklığı.",
+    "daysAfterCheckout": 8,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r253",
+    "rating": 4,
+    "comment": "Tramvay durağı kapının önünde, şehrin her yerine kolayca ulaştık. Gece tramvay sesi biraz duyuluyor.",
+    "daysAfterCheckout": 7,
+    "status": "Pending"
+  },
+  {
+    "reservation": "r195",
+    "rating": 2,
+    "comment": "Üst kattaki komşuların gürültüsü yüzünden iki gece iyi uyuyamadık. Ev sahibi özür diledi.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r227",
+    "rating": 4,
+    "comment": "Mutfak tam donanımlıydı, birkaç akşam kendimiz yemek yaptık. Wi-Fi hızlı ve sorunsuzdu.",
+    "daysAfterCheckout": 9,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r190",
+    "rating": 4,
+    "comment": "Bisiklet kiralama noktası hemen yanında, kanallar boyunca bisikletle gezdik. Ev de rahattı.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r229",
+    "rating": 4,
+    "comment": "Konum ve temizlik çok iyiydi. Duş biraz küçük ama birkaç gecelik konaklama için sorun olmadı.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r206",
+    "rating": 5,
+    "comment": "Pencereden gün batımını izlemek büyüleyiciydi. Her köşesi özenle dekore edilmiş.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r232",
+    "rating": 4,
+    "comment": "Konum, temizlik ve iletişim çok iyi. Yatak biraz sertti ama genel olarak memnun kaldık.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r210",
+    "rating": 5,
+    "comment": "Sanat galerileri ve kafelerle dolu bir mahallede, akşam yürüyüşleri harikaydı. Ev çok şık.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r240",
+    "rating": 5,
+    "comment": "Milano'ya ilk gelişimizdi ve ev sahibinin tavsiyeleriyle şehri çok iyi tanıdık. Teşekkürler!",
+    "daysAfterCheckout": 7,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r132",
+    "rating": 5,
+    "comment": "Check-in'den check-out'a kadar her şey sorunsuzdu. Ev sahibi mesajlara dakikalar içinde döndü.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r164",
+    "rating": 5,
+    "comment": "Terasta akşam yemeği yemek unutulmazdı. Mutfakta ihtiyacımız olan her şey vardı.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r248",
+    "rating": 5,
+    "comment": "Temizlik standartları çok yüksekti. Çarşaflar ve havlular otel kalitesindeydi.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r108",
+    "rating": 2,
+    "comment": "Fotoğraflar daireyi olduğundan büyük gösteriyor. Fiyatına göre beklentimizi karşılamadı.",
+    "daysAfterCheckout": 8,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r205",
+    "rating": 5,
+    "comment": "Aperitivo için çevrede harika yerler var. Daire de sessiz ve çok konforluydu, kesinlikle tavsiye ederim.",
+    "daysAfterCheckout": 8,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r173",
+    "rating": 4,
+    "comment": "Sessiz bir avluya bakıyor, şehrin gürültüsünden uzak. Market biraz uzak, onu bilin.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r166",
+    "rating": 5,
+    "comment": "Tasarım haftası için geldik, fuara ulaşım çok kolaydı. Akşamları dönünce eve gelmek keyifliydi.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r141",
+    "rating": 3,
+    "comment": "Daire güzel ama dördüncü katta ve asansör yok. Bunu ilanda daha açık belirtmek gerekirdi.",
+    "daysAfterCheckout": 1,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r146",
+    "rating": 5,
+    "comment": "Ev sahibi çok misafirperverdi, gelişte bizi küçük bir hoş geldin sepetiyle karşıladı.",
+    "daysAfterCheckout": 9,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r223",
+    "rating": 4,
+    "comment": "Temiz, düzenli ve tam ilandaki gibi. Giriş talimatları çok açıktı, hiç zorlanmadık.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r224",
+    "rating": 3,
+    "comment": "Genel olarak iyiydi ama Wi-Fi sık sık koptu. Uzaktan çalışacaksanız buna dikkat edin.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r185",
+    "rating": 4,
+    "comment": "Çamaşır makinesi uzun konaklamada çok işe yaradı. Mutfak eşyaları biraz eksikti ama idare ettik.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r105",
+    "rating": 5,
+    "comment": "Metroya birkaç dakika yürüme mesafesinde, şehri gezmek için ideal bir üs oldu. Tekrar geliriz.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r157",
+    "rating": 4,
+    "comment": "Fiyatına göre çok iyi bir seçenek. Asansör küçük, büyük valizlerle sırayla çıkmak gerekti.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r131",
+    "rating": 5,
+    "comment": "Balayımız için seçtik ve çok doğru bir karar oldu. Romantik ve huzurlu bir ev.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r220",
+    "rating": 4,
+    "comment": "Yataklar çok rahattı, iyi uyuduk. Mahallede gece de açık birkaç market var, çok işimize yaradı.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r117",
+    "rating": 4,
+    "comment": "Kısa bir şehir tatili için ideal. Çevrede çok sayıda restoran var, akşamları hiç zorlanmadık.",
+    "daysAfterCheckout": 6,
+    "status": "Pending"
+  },
+  {
+    "reservation": "r243",
+    "rating": 4,
+    "comment": "Garaj olmadığı için arabayı biraz uzağa park ettik. Onun dışında her şey çok iyiydi.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r152",
+    "rating": 3,
+    "comment": "Daire temizdi ama mobilyalar biraz yıpranmış. Kısa konaklama için yeterli.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r200",
+    "rating": 5,
+    "comment": "İş seyahati için mükemmeldi. Çalışma masası ve hızlı internet sayesinde toplantılarımı rahatça yaptım.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r155",
+    "rating": 5,
+    "comment": "Fotoğraflardakinden bile güzel. Her şey tertemizdi, ev sahibi giriş saatimize göre esneklik gösterdi.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r180",
+    "rating": 3,
+    "comment": "Daire güzel ama sokak tarafındaki yatak odası gece epey gürültülüydü. Kulak tıkacı getirin.",
+    "daysAfterCheckout": 2,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r231",
+    "rating": 1,
+    "comment": "Girişte anahtar teslimiyle ilgili ciddi bir karışıklık oldu, bir saat kapıda bekledik. Daire de ilandaki kadar temiz değildi.",
+    "daysAfterCheckout": 9,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r254",
+    "rating": 4,
+    "comment": "Sabahları balkonda kahve içmek tatilin en güzel anıydı. Banyo biraz eski ama temizdi.",
+    "daysAfterCheckout": 8,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r207",
+    "rating": 5,
+    "comment": "Ev sahibinin bıraktığı restoran önerileri harikaydı, hepsine gittik. Ev de çok konforluydu.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r216",
+    "rating": 4,
+    "comment": "Duomo'ya yürüyerek gidilebiliyor ama sokak sakin. Tek eksiği bulaşık makinesinin olmamasıydı.",
+    "daysAfterCheckout": 7,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r097",
+    "rating": 2,
+    "comment": "İlanda yazan klima çalışmıyordu ve ağustos sıcağında çok zorlandık. Ev sahibi ilgilendi ama çözülemedi.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r106",
+    "rating": 4,
+    "comment": "Ev sahibi geç girişimiz için anahtar kutusu bıraktı, çok pratik oldu. Daire sıcak ve rahattı.",
+    "daysAfterCheckout": 3,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r181",
+    "rating": 3,
+    "comment": "Konum güzel ama ısıtma yetersizdi, kasım akşamları ev serin kaldı. Ekstra battaniye istedik.",
+    "daysAfterCheckout": 10,
+    "status": "Rejected"
+  },
+  {
+    "reservation": "r121",
+    "rating": 5,
+    "comment": "Moda haftası boyunca kaldım. Merkezi konum ve sessiz yatak odası tam aradığım gibiydi.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r092",
+    "rating": 5,
+    "comment": "Milano'da kaldığımız en iyi yer. Sessiz, aydınlık ve çok şık döşenmiş.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r094",
+    "rating": 4,
+    "comment": "Kahvaltı için mahallede çok iyi bir fırın var, ev sahibinin önerisiydi. Daire de temiz ve rahattı.",
+    "daysAfterCheckout": 10,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r226",
+    "rating": 3,
+    "comment": "Fiyatı biraz yüksek buldum. Daire güzel ama aynı fiyata daha geniş seçenekler var.",
+    "daysAfterCheckout": 10,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r218",
+    "rating": 4,
+    "comment": "Merkez istasyondan ulaşım kolaydı. Daire küçük ama akıllıca düzenlenmiş, eksik bir şey yoktu.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r127",
+    "rating": 5,
+    "comment": "Ev sahibi Milano hakkında mini bir rehber hazırlamış, çok faydalı oldu. Daire de kusursuzdu.",
+    "daysAfterCheckout": 6,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r203",
+    "rating": 5,
+    "comment": "Sakin, konforlu ve çok iyi konumda. Bir dahaki Milano ziyaretimde ilk tercihim burası olacak.",
+    "daysAfterCheckout": 10,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r095",
+    "rating": 4,
+    "comment": "Aydınlık ve ferah bir ev. Havlular ve temel banyo malzemeleri hazırdı, düşünceli bir ev sahibi.",
+    "daysAfterCheckout": 4,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r170",
+    "rating": 5,
+    "comment": "Arkadaş grubuyla kaldık, herkese yetecek kadar yatak ve banyo vardı. Çok keyifli bir hafta geçirdik.",
+    "daysAfterCheckout": 5,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r133",
+    "rating": 5,
+    "comment": "Çocuklarla kaldık, alan genişti ve herkes rahat etti. Ev sahibi bebek yatağını bile hazırlamıştı.",
+    "daysAfterCheckout": 8,
+    "status": "Approved"
+  },
+  {
+    "reservation": "r154",
+    "rating": 5,
+    "comment": "Üçüncü kez kalıyoruz ve her seferinde aynı özen var. Milano'daki evimiz gibi oldu.",
+    "daysAfterCheckout": 8,
+    "status": "Approved"
   }
 ]

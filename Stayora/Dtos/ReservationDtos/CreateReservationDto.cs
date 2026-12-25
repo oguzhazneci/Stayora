@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Stayora.Dtos.ReservationDtos;
 
@@ -25,4 +26,7 @@ public class CreateReservationDto
 
     [StringLength(1000)]
     public string? Note { get; set; }
+
+    [BindNever]
+    public string? Language { get; set; }
 }

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Localization;
 using Stayora.Dtos.SiteDtos;
 using Stayora.Localization;
 using Stayora.Models.Site;
+using Stayora.Services;
 using Stayora.Services.Abstract;
 using Stayora.Services.Concrete;
 using System.Text.Json;
@@ -78,7 +79,7 @@ public class StayController(IStayCatalogService catalogService, IBookingService 
             var result = await bookingService.RequestAsync(id, dto);
             if (result.ReservationId is not null)
             {
-                TempData[ConfirmationKey] = JsonSerializer.Serialize(new BookingConfirmation(summary.Title.ToString(), quote.CheckIn, quote.CheckOut, dto.Guests!.Value, quote.Nights, quote.Total));
+                TempData[ConfirmationKey] = JsonSerializer.Serialize(new BookingConfirmation(ReservationReference.For(result.ReservationId), summary.Title.ToString(), quote.CheckIn, quote.CheckOut, dto.Guests!.Value, quote.Nights, quote.Total));
                 return RedirectToAction(nameof(Requested));
             }
             foreach (var violation in result.Violations) ModelState.AddModelError(string.Empty, localizer[violation.MessageKey, violation.Args]);
